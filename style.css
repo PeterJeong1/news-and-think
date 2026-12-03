@@ -173,15 +173,19 @@ button { font: inherit; color: inherit; }
 /* Toolbar */
 .toolbar {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30;
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
-  max-width: calc(100vw - 24px);
+  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; justify-content: center;
+  max-width: calc(100vw - 24px); width: max-content;
   background: var(--ink); color: var(--bg); padding: 8px; border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
 }
 .toolbar[hidden], .pen-tools[hidden] { display: none; }
-.pen-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pen-tools { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+@media (max-width: 900px) {
+  .toolbar { flex-wrap: wrap; }
+  .pen-tools { flex-wrap: wrap; justify-content: center; order: 5; width: 100%; }
+}
 .tb {
-  min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 0; cursor: pointer;
+  min-height: 44px; padding: 8px 11px; border-radius: 10px; border: 0; cursor: pointer;
   background: transparent; color: var(--bg); font-weight: 700; font-size: 0.95rem; white-space: nowrap;
 }
 .tb:hover { background: rgba(127,127,127,0.25); }
@@ -189,8 +193,8 @@ button { font: inherit; color: inherit; }
 .done-btn.on { background: var(--ok); color: #fff; }
 .tb.warn { background: #e03131; color: #fff; }
 .tb-sep { width: 1px; height: 28px; background: rgba(127,127,127,0.4); }
-.swatch { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; padding: 0; }
-.swatch[aria-pressed=true] { border-color: var(--bg); box-shadow: 0 0 0 2px var(--ink) inset; }
+.swatch { width: 30px; height: 30px; margin: 0 3px; border-radius: 50%; border: 2px solid rgba(127,127,127,0.6); cursor: pointer; padding: 0; }
+.swatch[aria-pressed=true] { outline: 3px solid var(--bg); outline-offset: 2px; }
 
 /* Memo */
 .memo {

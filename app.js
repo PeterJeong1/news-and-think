@@ -133,7 +133,7 @@
       hasInk(l.id) ? `<span class="tag">필기</span>` : "",
     ].join("");
     return `<li><a class="row ${done ? "is-done" : ""}" href="#lesson-${esc(l.id)}">
-        <span class="row-date"><b>${esc(fmtDate(l.date, { day: "numeric" }))}</b>${esc(fmtDate(l.date, { weekday: "short" }))}</span>
+        <span class="row-date"><b>${new Date(l.date + "T00:00:00").getDate()}</b>${esc(fmtDate(l.date, { weekday: "short" }))}</span>
         <span class="row-body">
           <span class="row-title">${esc(l.title)}</span>
           <span class="row-sum">${esc(l.summary || "")}</span>
