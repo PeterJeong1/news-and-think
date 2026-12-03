@@ -20,8 +20,9 @@ LESSONS_DIR = ROOT / "data" / "lessons"
 INDEX = ROOT / "data" / "lessons.json"
 KST = timezone(timedelta(hours=9))
 
+CATEGORIES = ROOT / "data" / "categories.json"
 REQUIRED = {
-    "source_name": str, "source_url": str, "source_title": str, "title": str,
+    "category": str, "source_name": str, "source_url": str, "source_title": str, "title": str,
     "summary": str, "parts": list, "glossary": list, "questions": list,
 }
 MARK = re.compile(r"\[\[([^\[\]]+)\]\]")
@@ -34,6 +35,10 @@ def check(lesson: dict) -> list[str]:
             problems.append(f'"{key}" is missing or empty.')
     if problems:
         return problems
+
+    keys = [c["key"] for c in json.loads(CATEGORIES.read_text(encoding="utf-8"))]
+    if lesson["category"] not in keys:
+        problems.append(f'"category" must be one of: {", ".join(keys)}.')
 
     parts = lesson["parts"]
     if not 3 <= len(parts) <= 4:
@@ -116,7 +121,8 @@ def main() -> None:
 
     index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else []
     index = [e for e in index if e["id"] != lesson_id]
-    index.insert(0, {"id": lesson_id, "date": today, "title": out["title"], "source_name": out["source_name"]})
+    index.insert(0, {"id": lesson_id, "date": today, "category": out["category"], "title": out["title"],
+                     "summary": out["summary"], "source_name": out["source_name"]})
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"ADDED {dest.relative_to(ROOT)}: {out['title']} ({len(glossary)} glossary items)")

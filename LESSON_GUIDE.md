@@ -48,6 +48,9 @@ detail. Read the full article. If you cannot read it, choose another one.
   word harder than the one being explained, and it matches the meaning used in this article. The
   `example` is a new short sentence, not taken from the article. The `pos` is a short label such as
   noun, verb, adjective, adverb, phrasal verb or idiom.
+- **Category:** pick the one key from `data/categories.json` that fits best: world, politics,
+  economy, science, environment, health, sports or culture. If you were asked for a category, choose a
+  story that fits it. Over time, try to cover all the categories.
 - **Summary:** one or two simple sentences about what the story is about.
 - **Title:** your own clear headline.
 - **Questions:** exactly 5, in simple English a 13-year-old understands. They must go to the heart of
@@ -65,6 +68,7 @@ Write the lesson as JSON to a new file, `data/lessons/new.json`, with exactly th
 
 ```json
 {
+  "category": "science",
   "source_name": "BBC News",
   "source_url": "https://www.bbc.com/news/articles/...",
   "source_title": "Original headline",

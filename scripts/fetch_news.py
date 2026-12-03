@@ -24,15 +24,23 @@ LESSONS_DIR = ROOT / "data" / "lessons"
 FEEDS = {
     "BBC News": [
         "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "https://feeds.bbci.co.uk/news/politics/rss.xml",
+        "https://feeds.bbci.co.uk/news/business/rss.xml",
         "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
         "https://feeds.bbci.co.uk/news/technology/rss.xml",
         "https://feeds.bbci.co.uk/news/health/rss.xml",
+        "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "https://feeds.bbci.co.uk/sport/rss.xml",
     ],
     "ABC News": [
         "https://abcnews.go.com/abcnews/topstories",
         "https://abcnews.go.com/abcnews/internationalheadlines",
+        "https://abcnews.go.com/abcnews/politicsheadlines",
+        "https://abcnews.go.com/abcnews/moneyheadlines",
         "https://abcnews.go.com/abcnews/technologyheadlines",
         "https://abcnews.go.com/abcnews/healthheadlines",
+        "https://abcnews.go.com/abcnews/entertainmentheadlines",
+        "https://abcnews.go.com/abcnews/sportsheadlines",
     ],
 }
 SKIP = ("/videos/", "/video/", "/live/", "/av/", "/sounds/")
@@ -71,6 +79,7 @@ def list_stories() -> None:
             except Exception as err:
                 print(f"(could not read {feed}: {err})")
                 continue
+            print(f"### {feed}")
             for item in root.iter("item"):
                 url = (item.findtext("link") or "").strip().split("?")[0]
                 if not url or url in seen or url in used or any(s in url for s in SKIP):

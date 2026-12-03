@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>News & Think — 영어 뉴스 읽고 생각하기</title>
+  <title>News & Think</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -12,36 +12,87 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <h1 class="logo">News <span>&amp;</span> Think</h1>
-      <label class="picker">
-        <span class="sr-only">기사 고르기</span>
-        <select id="lesson-select" aria-label="기사 고르기"></select>
-      </label>
+      <a class="logo" href="#">News <span>&amp;</span> Think</a>
+      <nav class="crumbs" id="crumbs" aria-label="현재 위치"></nav>
     </div>
   </header>
 
-  <main class="wrap" id="main">
-    <p class="status" id="status">기사를 불러오는 중…</p>
+  <main id="main">
+    <p class="wrap status" id="status">불러오는 중…</p>
 
-    <article id="lesson" hidden>
-      <p class="meta" id="meta"></p>
-      <h2 class="title" id="title"></h2>
-      <p class="summary" id="summary"></p>
-      <p class="hint">형광펜 단어에 마우스를 올리거나 눌러 보세요. Hover over or tap a highlighted word to see what it means.</p>
+    <!-- Landing: categories -->
+    <section id="view-home" class="view" hidden>
+      <div class="hero">
+        <div class="wrap">
+          <h1 class="hero-title">Read the news.<br>Think for yourself.</h1>
+          <p class="hero-sub">BBC·ABC 등 원어 뉴스를 함께 읽고, 생각하고, 이야기해요. 주제를 골라 보세요.</p>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="latest" id="latest"></div>
+        <h2 class="section-title">주제 Topics</h2>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
 
-      <div id="parts"></div>
+    <!-- Category: lessons by date -->
+    <section id="view-category" class="view wrap" hidden>
+      <div class="cat-head" id="cat-head"></div>
+      <div class="filters" role="group" aria-label="보기">
+        <button class="chip" data-filter="all">전체</button>
+        <button class="chip" data-filter="todo">아직 안 한 것</button>
+        <button class="chip" data-filter="done">완료한 것</button>
+      </div>
+      <div id="cat-list"></div>
+    </section>
 
-      <section class="questions">
-        <h3>Let's Think &amp; Talk</h3>
-        <ol id="questions"></ol>
-      </section>
+    <!-- Lesson -->
+    <section id="view-lesson" class="view" hidden>
+      <article id="lesson" class="wrap lesson">
+        <p class="meta" id="meta"></p>
+        <h2 class="title" id="title"></h2>
+        <p class="summary" id="summary"></p>
+        <p class="hint">형광펜 단어에 마우스를 올리거나 눌러 보세요. Hover over or tap a highlighted word to see what it means.</p>
+        <div id="parts"></div>
+        <section class="questions">
+          <h3>Let's Think &amp; Talk</h3>
+          <ol id="questions"></ol>
+        </section>
+        <p class="source" id="source"></p>
+        <canvas id="ink" aria-hidden="true"></canvas>
+      </article>
 
-      <p class="source" id="source"></p>
-    </article>
+      <aside class="memo" id="memo" hidden aria-label="메모">
+        <div class="memo-head">
+          <strong>메모 Notes</strong>
+          <span class="memo-saved" id="memo-saved"></span>
+          <button class="icon-btn" id="memo-close" aria-label="메모 닫기">닫기</button>
+        </div>
+        <textarea id="memo-text" placeholder="수업 중 떠오른 생각, 학생의 답, 다음 시간에 할 것…"></textarea>
+      </aside>
+
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="수업 도구">
+        <button class="tb done-btn" id="btn-done">수업 완료 표시</button>
+        <span class="tb-sep"></span>
+        <button class="tb" id="btn-pen" aria-pressed="false">펜</button>
+        <div class="pen-tools" id="pen-tools" hidden>
+          <button class="tb tool" data-tool="pen" aria-pressed="true">펜</button>
+          <button class="tb tool" data-tool="marker" aria-pressed="false">형광펜</button>
+          <button class="tb tool" data-tool="eraser" aria-pressed="false">지우개</button>
+          <button class="swatch" data-color="#111318" aria-label="검정" aria-pressed="false"></button>
+          <button class="swatch" data-color="#e03131" aria-label="빨강" aria-pressed="true"></button>
+          <button class="swatch" data-color="#2340ff" aria-label="파랑" aria-pressed="false"></button>
+          <button class="tb" id="btn-undo">되돌리기</button>
+          <button class="tb" id="btn-clear">모두 지우기</button>
+        </div>
+        <span class="tb-sep"></span>
+        <button class="tb" id="btn-memo" aria-pressed="false">메모</button>
+      </div>
+    </section>
   </main>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
-
   <script src="app.js"></script>
 </body>
 </html>
