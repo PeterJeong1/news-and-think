@@ -1,0 +1,344 @@
+{
+    "id":  "2026-12-03-spotify-wrapped-2026-old-hits-k-pop-and-who-really",
+    "date":  "2026-12-03",
+    "category":  "culture",
+    "source_name":  "BBC News",
+    "source_url":  "https://www.bbc.co.uk/news/articles/c6jrej28x8xro",
+    "source_title":  "Spotify Wrapped: What this year\u0027s streaming stats tell us about the state of music",
+    "title":  "Spotify Wrapped 2026: Old Hits, K-pop and Who Really Controls Our Playlists",
+    "summary":  "Spotify, Apple and Amazon have shared their music stats for 2026, and they do not agree on who the biggest star was. The BBC\u0027s music correspondent looks at what the numbers say about old songs, K-pop and our own listening habits.",
+    "parts":  [
+                  {
+                      "heading":  "Who was the biggest star of 2026?",
+                      "paragraphs":  [
+                                         "Spotify has just [[launched]] Wrapped, its [[eagerly awaited]] [[personalised]] [[round-up]] of the songs, artists and [[genres]] each user played most this year. But the BBC\u0027s music [[correspondent]], Mark Savage, says there is no single answer to who was the world\u0027s [[most-streamed]] artist in 2026.",
+                                         "Spotify\u0027s top artist was Bad Bunny, for the second year running, but its [[rivals]] disagree. Apple Music chose Drake, and Amazon Music gave the [[title]] to Taylor Swift. This is partly about [[demographics]]: Spotify is the biggest service in Latin America, where Bad Bunny is hugely popular, while Amazon\u0027s listeners [[tend to]] be older [[millennials]] who grew up with Swift.",
+                                         "The [[platforms]] also disagree in strange ways. Amazon\u0027s fifth biggest act was Mrs Green Apple, a Japanese rock [[trio]] with an anime-style sound. They had a big year, with a million-selling hits album and two [[sold-out]] fan club shows in Tokyo. Yet their success did not show up on Spotify or Apple, even though those services are bigger in Japan."
+                                     ]
+                  },
+                  {
+                      "heading":  "Old songs keep winning",
+                      "paragraphs":  [
+                                         "Ella Langley\u0027s country hit Choosin\u0027 Texas was the top song on Apple, YouTube and Amazon, and in the US it is now the longest-running number one single ever. Deezer users, who are more likely to live in Europe, preferred Olivia Dean\u0027s Man I Need, so Nashville\u0027s sound may not always [[travel well]].",
+                                         "Everywhere, it was hard for new music to [[break through]] now that almost every hit ever made is on our phones. Most of the year\u0027s biggest songs came out in 2025 or earlier. In Spotify\u0027s top 10, only BTS\u0027s Swim was released in 2026, and the most-played track was Djo\u0027s End of Beginning from 2022. Justin Bieber and Nicki Minaj\u0027s 2012 song Beauty and a Beat got a [[boost]] after Bieber [[headlined]] the Coachella festival.",
+                                         "The Goo Goo Dolls\u0027 Iris, written for a 1998 film, made a [[comeback]] thanks to a social media [[trend]] in which people post photos of themselves from the 1990s with the song playing. It has now been streamed almost four billion times on Spotify. Michael Jackson\u0027s [[back catalogue]] also enjoyed a big [[revival]] after a [[biopic]] about him came out this year."
+                                     ]
+                  },
+                  {
+                      "heading":  "K-pop and new hits fight back",
+                      "paragraphs":  [
+                                         "Some newer music did [[challenge]] the classics. K-pop [[giants]] BTS returned from [[military service]] with Arirang, a [[critically acclaimed]] album with a strong hip-hop sound. It was the top album of the year on Deezer, second on Spotify and ninth on Amazon, while Apple did not share its album [[figures]].",
+                                         "Shakira and Burna Boy\u0027s World Cup [[anthem]] Dai Dai and Olivia Rodrigo\u0027s Grammy-nominated album were also big hits, and Taylor Swift\u0027s 2025 album The Life of a Showgirl was streamed even more this year than last year."
+                                     ]
+                  },
+                  {
+                      "heading":  "Is Wrapped taking the magic out of music?",
+                      "paragraphs":  [
+                                         "For Savage, the real fun of Wrapped is discovering your own listening [[habits]]. His were [[shaped]] by his job, because he listens to a lot of a musician\u0027s older work before interviewing them. His Top 10 included Olivia Rodrigo, U2, Gorillaz and the K-pop group Le Sserafim. He streamed 62,000 minutes of music this year, about three hours a day.",
+                                         "Still, he worries that [[gamifying]] music, or turning it into a game with scores and prizes, takes away its magic. Some fans play their favourites until they are bored, just to get a badge saying they are in the top 0.1% of listeners. These services also collect our data all the time, and Spotify even holds a [[patent]] for technology that suggests songs from users\u0027 voice commands, based on their [[emotional state]], gender, age or [[accent]].",
+                                         "In the end, Savage says, \"you don\u0027t need an app to tell you who your favourite artist is.\" And because the same stars, such as Drake, Taylor Swift, Bad Bunny and The Weeknd, [[dominate]] these lists year after year, he suggests that we may really be learning how little control we have over the [[algorithm]]."
+                                     ]
+                  }
+              ],
+    "glossary":  [
+                     {
+                         "word":  "launched",
+                         "pos":  "verb",
+                         "definition":  "started or made something new available to the public",
+                         "example":  "The company launched a new phone last week."
+                     },
+                     {
+                         "word":  "eagerly awaited",
+                         "pos":  "adjective",
+                         "definition":  "that many people are excited about and waiting for",
+                         "example":  "The eagerly awaited movie opens on Friday."
+                     },
+                     {
+                         "word":  "personalised",
+                         "pos":  "adjective",
+                         "definition":  "made for one person, using their own information",
+                         "example":  "I got a personalised birthday card with my name on it."
+                     },
+                     {
+                         "word":  "round-up",
+                         "pos":  "noun",
+                         "definition":  "a short report that brings together the main facts or items",
+                         "example":  "The teacher gave us a round-up of the week\u0027s lessons."
+                     },
+                     {
+                         "word":  "genres",
+                         "pos":  "noun",
+                         "definition":  "kinds or styles of music, films or books, such as rock or hip-hop",
+                         "example":  "My favourite music genres are pop and jazz."
+                     },
+                     {
+                         "word":  "correspondent",
+                         "pos":  "noun",
+                         "definition":  "a reporter who writes or speaks about one special subject or place",
+                         "example":  "The sports correspondent talked about the big game."
+                     },
+                     {
+                         "word":  "most-streamed",
+                         "pos":  "adjective",
+                         "definition":  "played online the most times, without downloading",
+                         "example":  "This was the most-streamed song in Korea last month."
+                     },
+                     {
+                         "word":  "rivals",
+                         "pos":  "noun",
+                         "definition":  "people or companies that compete with each other",
+                         "example":  "The two shops are rivals on the same street."
+                     },
+                     {
+                         "word":  "title",
+                         "pos":  "noun",
+                         "definition":  "a name given to the winner or the best one",
+                         "example":  "She won the title of best singer."
+                     },
+                     {
+                         "word":  "demographics",
+                         "pos":  "noun",
+                         "definition":  "facts about the people in a group, such as their age and where they live",
+                         "example":  "The app studies the demographics of its users."
+                     },
+                     {
+                         "word":  "tend to",
+                         "pos":  "phrasal verb",
+                         "definition":  "usually do or be something",
+                         "example":  "I tend to feel sleepy after lunch."
+                     },
+                     {
+                         "word":  "millennials",
+                         "pos":  "noun",
+                         "definition":  "people born from about the early 1980s to the late 1990s",
+                         "example":  "Many millennials grew up with the first smartphones."
+                     },
+                     {
+                         "word":  "platforms",
+                         "pos":  "noun",
+                         "definition":  "online services or apps where people use or share things",
+                         "example":  "She posts her dance videos on many platforms."
+                     },
+                     {
+                         "word":  "trio",
+                         "pos":  "noun",
+                         "definition":  "a group of three people, especially musicians",
+                         "example":  "The trio played guitar, piano and drums."
+                     },
+                     {
+                         "word":  "sold-out",
+                         "pos":  "adjective",
+                         "definition":  "with no tickets left because all of them were bought",
+                         "example":  "The band played to a sold-out hall."
+                     },
+                     {
+                         "word":  "travel well",
+                         "pos":  "idiom",
+                         "definition":  "stay popular or good when it goes to another country or place",
+                         "example":  "Some jokes do not travel well to other countries."
+                     },
+                     {
+                         "word":  "break through",
+                         "pos":  "phrasal verb",
+                         "definition":  "become successful and noticed after it was hard to do",
+                         "example":  "The young singer finally broke through with her third song."
+                     },
+                     {
+                         "word":  "boost",
+                         "pos":  "noun",
+                         "definition":  "a sudden help that makes something bigger or more popular",
+                         "example":  "The TV show gave a boost to the small restaurant."
+                     },
+                     {
+                         "word":  "headlined",
+                         "pos":  "verb",
+                         "definition":  "was the main and most important act at a concert or festival",
+                         "example":  "A famous rapper headlined the music festival."
+                     },
+                     {
+                         "word":  "comeback",
+                         "pos":  "noun",
+                         "definition":  "a return to being popular or successful again",
+                         "example":  "Old video games are making a comeback."
+                     },
+                     {
+                         "word":  "trend",
+                         "pos":  "noun",
+                         "definition":  "something that many people are doing or talking about at the same time",
+                         "example":  "There is a new dance trend on social media."
+                     },
+                     {
+                         "word":  "back catalogue",
+                         "pos":  "noun",
+                         "definition":  "all the music an artist made in the past",
+                         "example":  "After the concert, I listened to the band\u0027s whole back catalogue."
+                     },
+                     {
+                         "word":  "revival",
+                         "pos":  "noun",
+                         "definition":  "the time when something becomes popular again",
+                         "example":  "There is a revival of old-style cameras among young people."
+                     },
+                     {
+                         "word":  "biopic",
+                         "pos":  "noun",
+                         "definition":  "a film about the life of a real person",
+                         "example":  "We watched a biopic about a famous scientist."
+                     },
+                     {
+                         "word":  "challenge",
+                         "pos":  "verb",
+                         "definition":  "try to win against someone or something that is strong",
+                         "example":  "The new team wants to challenge the champions."
+                     },
+                     {
+                         "word":  "giants",
+                         "pos":  "noun",
+                         "definition":  "very big, famous and successful people or groups",
+                         "example":  "The two tech giants make most of the world\u0027s phones."
+                     },
+                     {
+                         "word":  "military service",
+                         "pos":  "noun",
+                         "definition":  "time that a person must spend working in the army or navy",
+                         "example":  "My uncle did his military service when he was 21."
+                     },
+                     {
+                         "word":  "critically acclaimed",
+                         "pos":  "adjective",
+                         "definition":  "praised a lot by people whose job is to review films, music or books",
+                         "example":  "The critically acclaimed book won many prizes."
+                     },
+                     {
+                         "word":  "figures",
+                         "pos":  "noun",
+                         "definition":  "official numbers about something",
+                         "example":  "The school shared its figures on how many students passed."
+                     },
+                     {
+                         "word":  "anthem",
+                         "pos":  "noun",
+                         "definition":  "a famous, powerful song linked to a group or an event",
+                         "example":  "Everyone sang the team\u0027s anthem at the stadium."
+                     },
+                     {
+                         "word":  "habits",
+                         "pos":  "noun",
+                         "definition":  "things you do often, usually without thinking",
+                         "example":  "Reading before bed is one of my good habits."
+                     },
+                     {
+                         "word":  "shaped",
+                         "pos":  "verb",
+                         "definition":  "had a strong effect on how something turned out",
+                         "example":  "Her trip to Japan shaped her love of art."
+                     },
+                     {
+                         "word":  "gamifying",
+                         "pos":  "verb",
+                         "definition":  "adding game parts such as points, badges or levels to something",
+                         "example":  "The app is gamifying English study with daily rewards."
+                     },
+                     {
+                         "word":  "patent",
+                         "pos":  "noun",
+                         "definition":  "an official right that says only one person or company can use or sell an invention",
+                         "example":  "The inventor got a patent for her new bike lock."
+                     },
+                     {
+                         "word":  "emotional state",
+                         "pos":  "noun",
+                         "definition":  "how a person is feeling at a certain time, such as happy or sad",
+                         "example":  "Music can change your emotional state quickly."
+                     },
+                     {
+                         "word":  "accent",
+                         "pos":  "noun",
+                         "definition":  "the special way people from one place say words",
+                         "example":  "He speaks English with a Korean accent."
+                     },
+                     {
+                         "word":  "dominate",
+                         "pos":  "verb",
+                         "definition":  "be the strongest or most common part of something",
+                         "example":  "Two teams dominate the football league every year."
+                     },
+                     {
+                         "word":  "algorithm",
+                         "pos":  "noun",
+                         "definition":  "a set of computer rules that decides what to show or suggest to you",
+                         "example":  "The video app\u0027s algorithm keeps showing me cat videos."
+                     }
+                 ],
+    "quiz":  [
+                 {
+                     "question":  "What is the main idea of the article?",
+                     "options":  [
+                                     "Spotify Wrapped proves that Bad Bunny is the best singer in history.",
+                                     "The music services\u0027 2026 stats do not agree, old songs are still very strong, and the writer has some worries about Wrapped.",
+                                     "BTS has decided to stop making music after military service.",
+                                     "Apple Music now has more users than Spotify around the world."
+                                 ],
+                     "answer":  1,
+                     "explanation":  "The article compares the different services\u0027 results, shows how popular older songs are, and ends with the writer\u0027s doubts about Wrapped."
+                 },
+                 {
+                     "question":  "Which artist did Amazon Music name as its artist of the year?",
+                     "options":  [
+                                     "Taylor Swift",
+                                     "Bad Bunny",
+                                     "Mrs Green Apple",
+                                     "Drake"
+                                 ],
+                     "answer":  0,
+                     "explanation":  "Amazon Music gave the title to Taylor Swift, while Apple chose Drake and Spotify\u0027s top artist was Bad Bunny."
+                 },
+                 {
+                     "question":  "How many minutes of music did Mark Savage stream this year?",
+                     "options":  [
+                                     "26,000",
+                                     "6,200",
+                                     "62,000",
+                                     "620,000"
+                                 ],
+                     "answer":  2,
+                     "explanation":  "He streamed 62,000 minutes, which is about three hours a day."
+                 },
+                 {
+                     "question":  "The article says the song Iris \"has made a comeback\". What does \"comeback\" mean here?",
+                     "options":  [
+                                     "It became popular again.",
+                                     "It was taken off Spotify.",
+                                     "It was recorded again by a new singer.",
+                                     "It was played at the Coachella festival."
+                                 ],
+                     "answer":  0,
+                     "explanation":  "Iris is an old song from 1998 that became popular again this year."
+                 },
+                 {
+                     "question":  "Why did Iris by The Goo Goo Dolls become popular again?",
+                     "options":  [
+                                     "It was nominated for a Grammy award.",
+                                     "People shared photos of themselves from the 1990s with the song playing in a social media trend.",
+                                     "It was used in the new Spider-Man film.",
+                                     "Justin Bieber sang it at the Coachella festival."
+                                 ],
+                     "answer":  1,
+                     "explanation":  "A social media trend, where people post 1990s photos of themselves with the song in the background, brought it back."
+                 }
+             ],
+    "questions":  [
+                      {
+                          "question":  "Some fans play their favourite songs again and again just to get a \"top 0.1%\" badge. What is the difference between truly loving something and chasing a score for it?",
+                          "follow_up":  "Have you ever done something mainly for points, a badge or a streak? Did it change how much you enjoyed it?"
+                      },
+                      {
+                          "question":  "Spotify, Apple and Amazon each named a different \"biggest\" artist of the year. If numbers can tell different stories, how can we decide what is really true or really the best?",
+                          "follow_up":  "Is the most popular song always the best song? Give a reason or an example."
+                      },
+                      {
+                          "question":  "The writer says we may have little control over the algorithm. When you choose a favourite song or K-pop group, how much of that choice is really yours?",
+                          "follow_up":  "Think about how you found your favourite music: by yourself, through friends, or through an app. Does it matter which one it was?"
+                      }
+                  ]
+}

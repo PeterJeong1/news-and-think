@@ -68,16 +68,60 @@
       "follow_up": "Should students have a say in this, or only adults? Why?"
     },
     {
-      "question": "In Los Angeles, AI was turned off for students, but teachers can still use it. Is it fair to have different rules for young people and adults?",
-      "follow_up": "When does a different rule protect you, and when does it just feel unfair?"
-    },
-    {
       "question": "If AI can give you an answer in seconds, why should we still learn to think for ourselves?",
       "follow_up": "Think of something you learned the hard way. Would it mean the same to you if AI had done it for you?"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What do the parents want the court to do?",
+      "options": [
+        "Make Google pay them a lot of money",
+        "Order Google to remove its Gemini AI from its education products",
+        "Stop schools from using Chromebooks",
+        "Close Google Classroom for one year"
+      ],
+      "answer": 1,
+      "explanation": "The parents are not asking for money. They want Gemini AI taken out of Google's education products."
     },
     {
-      "question": "Imagine your school decides tomorrow: no AI for one year. Would you feel protected or held back? What does your answer tell you about what you value in learning?",
-      "follow_up": "What is one thing you never want a machine to do for you, and why?"
+      "question": "About how many US classrooms use Chromebooks?",
+      "options": ["About 20%", "About 50%", "About 65%", "About 80%"],
+      "answer": 3,
+      "explanation": "The article says Chromebooks are used in about 80% of US classrooms."
+    },
+    {
+      "question": "What did Los Angeles schools turn off on students' school laptops?",
+      "options": [
+        "Google AI Mode and AI Overview",
+        "Google Docs",
+        "All internet searches",
+        "Google Classroom"
+      ],
+      "answer": 0,
+      "explanation": "LA turned off AI Mode at the start of the school year and AI Overview last month."
+    },
+    {
+      "question": "Lawmakers said students were treated like \"guinea pigs.\" What does that mean here?",
+      "options": [
+        "Students are kept as pets at school",
+        "Students are very small and cute",
+        "Students are used to test something new",
+        "Students are too lazy to learn"
+      ],
+      "answer": 2,
+      "explanation": "Being a guinea pig means being used to test something that is still being improved."
+    },
+    {
+      "question": "Why are some schools now looking at other search engines?",
+      "options": [
+        "Google's search engine has become too expensive",
+        "Google says it cannot take AI out of its search products",
+        "Students like other search engines more",
+        "Google stopped working in New York"
+      ],
+      "answer": 1,
+      "explanation": "Google said it is not possible to remove AI from its search, so some schools are considering other providers."
     }
   ]
 }

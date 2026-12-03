@@ -2,7 +2,7 @@
 
 This repository is a static site (GitHub Pages) where a teacher and a 13-year-old Korean student
 (first year of middle school, reading above grade level) read a news story in English together and
-then discuss five questions. Your job is to add **one** new lesson, following every step below.
+then do a 5-question quiz and discuss three thinking questions. Your job is to add **one** new lesson, following every step below.
 
 ## 1. Find candidate stories
 
@@ -53,7 +53,12 @@ detail. Read the full article. If you cannot read it, choose another one.
   story that fits it. Over time, try to cover all the categories.
 - **Summary:** one or two simple sentences about what the story is about.
 - **Title:** your own clear headline.
-- **Questions:** exactly 5, in simple English a 13-year-old understands. They must go to the heart of
+- **Quiz:** exactly 5 multiple-choice comprehension questions in simple English, as
+  `{"question", "options": [4 strings], "answer": <0-3>, "explanation"}`. One option is clearly correct
+  and the wrong ones are plausible. Spread the correct answers across positions. Use only facts from
+  the article. Cover different things: the main idea, a detail, a number or fact, a word's meaning in
+  context, and why something happened. The `explanation` is one short sentence based on the article.
+- **Questions:** exactly 3 critical-thinking questions, in simple English a 13-year-old understands. They must go to the heart of
   this story and connect it to the student's own life, values and choices. Make them
   thought-provoking and a little philosophical, about things like fairness, responsibility, freedom,
   what makes a good life, what we owe each other or the future, and how we know what is true. Do not
@@ -76,6 +81,7 @@ Write the lesson as JSON to a new file, `data/lessons/new.json`, with exactly th
   "summary": "...",
   "parts": [ { "heading": "...", "paragraphs": ["...", "..."] } ],
   "glossary": [ { "word": "drought", "pos": "noun", "definition": "...", "example": "..." } ],
+  "quiz": [ { "question": "...", "options": ["...", "...", "...", "..."], "answer": 2, "explanation": "..." } ],
   "questions": [ { "question": "...", "follow_up": "..." } ]
 }
 ```
@@ -96,4 +102,4 @@ If `data/lessons.json` still lists the sample lesson `sample-teen-sleep`, remove
 
 Commit only the files under `data/`, with the message `New lesson: <title>`, and push to `main`.
 GitHub Pages publishes the site from `main`. Finally, report the lesson's title, its source and the
-five questions.
+three questions.

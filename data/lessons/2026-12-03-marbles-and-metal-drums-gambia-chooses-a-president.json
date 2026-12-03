@@ -1,0 +1,349 @@
+{
+    "id":  "2026-12-03-marbles-and-metal-drums-gambia-chooses-a-president",
+    "date":  "2026-12-03",
+    "category":  "world",
+    "source_name":  "ABC News",
+    "source_url":  "https://abcnews.com/International/wireStory/gambians-prepare-vote-marbles-president-seeks-term-138593321",
+    "source_title":  "Gambians prepare to vote with marbles as president seeks a third term",
+    "title":  "Marbles and Metal Drums: Gambia Chooses a President",
+    "summary":  "Gambia is about to choose its president in an election where people vote by dropping marbles into drums. President Adama Barrow is expected to win a third term, but voters are worried about jobs, prices and limits on presidential power.",
+    "parts":  [
+                  {
+                      "heading":  "Gambia gets ready to vote",
+                      "paragraphs":  [
+                                         "On Saturday, people in Gambia will [[head to the polls]] to choose their president. Most people expect the [[incumbent]], Adama Barrow, to win a third term, even though many voters are unhappy about rising living costs and about democratic [[reforms]] that have [[stalled]].",
+                                         "Gambia is a small country in West Africa, and it is almost completely surrounded by Senegal. Barrow, the [[candidate]] of the National People\u0027s Party, is up against six [[challengers]], and about 1.15 million people have [[registered]] to vote. There will be no [[runoff]]: the person with the most votes becomes president, even if they do not win an [[absolute majority]]."
+                                     ]
+                  },
+                  {
+                      "heading":  "Voting with marbles",
+                      "paragraphs":  [
+                                         "Gambia has an unusual way of voting. Each voter drops a marble into a metal [[drum]] that carries a picture of the candidate they want. The country chose this system decades ago to make voting easier for people who could not read.",
+                                         "When voting ends, [[officials]] open the drums at each [[polling station]] and count the marbles on trays, while people from each candidate\u0027s team watch. There are 1,773 polling stations around the country. Candidates must stop [[campaigning]] on Thursday, two days before the vote, and the results are expected one day after the election."
+                                     ]
+                  },
+                  {
+                      "heading":  "A debate about power",
+                      "paragraphs":  [
+                                         "Barrow first won in 2016, when he beat Yahya Jammeh, an [[authoritarian]] ruler who had led the country for 22 years. During Jammeh\u0027s time in charge, there were many serious [[human rights abuses]]. Barrow took power in 2017 and won again in 2021.",
+                                         "Now Barrow wants another five-year term. Some people have [[criticized]] this, because he once promised to bring in [[term limits]] for presidents. His government tried to change the 1997 [[constitution]] to add such limits, but [[parliament]] did not pass the changes in 2020 or in 2025. Barrow blames the [[opposition]] and says he still wants these reforms.",
+                                         "One of the main challengers, Ousainou Darboe of the United Democratic Party, has put limiting the president\u0027s power at the center of his message. Darboe, a [[veteran]] opposition leader, has promised to serve only one term and to bring in term limits if he wins. Another key challenger is Talib Ahmed Bensouda, a former mayor of the busy Kanifing area. He is focusing on jobs for young people and the cost of living. He connects youth [[unemployment]] with dangerous [[migration]] journeys, and he wants private companies to put money into fixing [[electricity shortages]]. Former Vice President Isatou Touray, who is running as an [[independent]], is the only woman in the race."
+                                     ]
+                  },
+                  {
+                      "heading":  "What voters care about",
+                      "paragraphs":  [
+                                         "Ebrima Ceesay, a researcher at the University of Birmingham who studies Gambia\u0027s political history, says Barrow [[has an edge]]. He points to the support of Barrow\u0027s ruling [[coalition]] and to the power of already being president. International groups have also sent [[observers]] to watch the vote. One of them, ECOWAS, a group of West African countries, said last month that the mood before the election was fairly peaceful, and the candidates signed a [[pact]] promising to avoid violence and to solve [[disputes]] in legal ways.",
+                                         "For many voters, the biggest worries are rising food prices, [[unreliable]] electricity and a lack of jobs, especially for young Gambians. In September, long power [[outages]] led to violent protests against the government. Assan Badgie, 28, believes youth unemployment should come first for the next president. His family has lost contact with his twin brother, who left Gambia by boat for Spain to look for a better life. \"Without clear alternatives, young people will continue to make [[desperate]] attempts to chase their dreams in Europe,\" Badgie told The Associated Press.",
+                                         "Almost ten years after Jammeh went into [[exile]] in Equatorial Guinea, many people are still calling for [[accountability]]. A [[truth commission]] recorded serious abuses during his rule, but in October, UN human rights experts said that the work to [[prosecute]] those responsible and [[compensate]] the [[victims]] is not finished yet."
+                                     ]
+                  }
+              ],
+    "glossary":  [
+                     {
+                         "word":  "head to the polls",
+                         "pos":  "idiom",
+                         "definition":  "to go and vote in an election",
+                         "example":  "Millions of people will head to the polls next week."
+                     },
+                     {
+                         "word":  "incumbent",
+                         "pos":  "noun",
+                         "definition":  "the person who has an important job now, such as the president right now",
+                         "example":  "The incumbent mayor wants to keep her job."
+                     },
+                     {
+                         "word":  "reforms",
+                         "pos":  "noun",
+                         "definition":  "changes that are made to make a system better",
+                         "example":  "The school made reforms to its homework rules."
+                     },
+                     {
+                         "word":  "stalled",
+                         "pos":  "verb",
+                         "definition":  "stopped moving forward or making progress",
+                         "example":  "Work on the new park stalled because there was no money."
+                     },
+                     {
+                         "word":  "candidate",
+                         "pos":  "noun",
+                         "definition":  "a person who tries to get chosen in an election",
+                         "example":  "There are three candidates for class president."
+                     },
+                     {
+                         "word":  "challengers",
+                         "pos":  "noun",
+                         "definition":  "people who try to beat the person who has a job or title now",
+                         "example":  "The champion faced two strong challengers this year."
+                     },
+                     {
+                         "word":  "registered",
+                         "pos":  "verb",
+                         "definition":  "put your name on an official list",
+                         "example":  "I registered for the swimming class online."
+                     },
+                     {
+                         "word":  "runoff",
+                         "pos":  "noun",
+                         "definition":  "a second vote between the top two people when no one won enough votes the first time",
+                         "example":  "Nobody got half the votes, so there will be a runoff."
+                     },
+                     {
+                         "word":  "absolute majority",
+                         "pos":  "noun",
+                         "definition":  "more than half of all the votes",
+                         "example":  "She won an absolute majority, with 60% of the votes."
+                     },
+                     {
+                         "word":  "drum",
+                         "pos":  "noun",
+                         "definition":  "a large round container, often made of metal",
+                         "example":  "The farmer keeps water in an old metal drum."
+                     },
+                     {
+                         "word":  "officials",
+                         "pos":  "noun",
+                         "definition":  "people who do important work for a government or group",
+                         "example":  "City officials closed the road for the festival."
+                     },
+                     {
+                         "word":  "polling station",
+                         "pos":  "noun",
+                         "definition":  "a place where people go to vote",
+                         "example":  "The polling station near my house is in a school."
+                     },
+                     {
+                         "word":  "campaigning",
+                         "pos":  "verb",
+                         "definition":  "doing things to get people to vote for you",
+                         "example":  "She spent the week campaigning for class president."
+                     },
+                     {
+                         "word":  "authoritarian",
+                         "pos":  "adjective",
+                         "definition":  "controlling people strictly and not letting them have much freedom",
+                         "example":  "The authoritarian leader did not allow free newspapers."
+                     },
+                     {
+                         "word":  "human rights abuses",
+                         "pos":  "noun",
+                         "definition":  "very bad treatment of people that takes away their basic rights, like safety and freedom",
+                         "example":  "The report talked about human rights abuses in prisons."
+                     },
+                     {
+                         "word":  "criticized",
+                         "pos":  "verb",
+                         "definition":  "said what is bad or wrong about someone or something",
+                         "example":  "Many fans criticized the new team uniform."
+                     },
+                     {
+                         "word":  "term limits",
+                         "pos":  "noun",
+                         "definition":  "rules that say how many times or how long a person can hold a job like president",
+                         "example":  "Because of term limits, the president cannot run again."
+                     },
+                     {
+                         "word":  "constitution",
+                         "pos":  "noun",
+                         "definition":  "the most important set of laws and rules for how a country is run",
+                         "example":  "The constitution says everyone is equal."
+                     },
+                     {
+                         "word":  "parliament",
+                         "pos":  "noun",
+                         "definition":  "the group of people chosen to make a country\u0027s laws",
+                         "example":  "Parliament voted on the new law yesterday."
+                     },
+                     {
+                         "word":  "opposition",
+                         "pos":  "noun",
+                         "definition":  "the political groups that are not in power and are against the government",
+                         "example":  "The opposition did not like the new tax plan."
+                     },
+                     {
+                         "word":  "veteran",
+                         "pos":  "adjective",
+                         "definition":  "having done a job or activity for a very long time",
+                         "example":  "A veteran teacher helped the new teachers."
+                     },
+                     {
+                         "word":  "unemployment",
+                         "pos":  "noun",
+                         "definition":  "the state of not having a job",
+                         "example":  "Unemployment went down after the new factory opened."
+                     },
+                     {
+                         "word":  "migration",
+                         "pos":  "noun",
+                         "definition":  "moving from one country or place to live in another",
+                         "example":  "Bird migration happens every autumn."
+                     },
+                     {
+                         "word":  "electricity shortages",
+                         "pos":  "noun",
+                         "definition":  "times when there is not enough electric power for everyone",
+                         "example":  "Electricity shortages made the city dark at night."
+                     },
+                     {
+                         "word":  "independent",
+                         "pos":  "noun",
+                         "definition":  "a person in an election who does not belong to any political party",
+                         "example":  "He is running as an independent, not for a party."
+                     },
+                     {
+                         "word":  "has an edge",
+                         "pos":  "idiom",
+                         "definition":  "is in a better position and more likely to win",
+                         "example":  "Our team has an edge because we practiced more."
+                     },
+                     {
+                         "word":  "coalition",
+                         "pos":  "noun",
+                         "definition":  "a group of parties or people who work together for the same goal",
+                         "example":  "Three parties formed a coalition to run the city."
+                     },
+                     {
+                         "word":  "observers",
+                         "pos":  "noun",
+                         "definition":  "people sent to watch an event and check that it is fair",
+                         "example":  "Observers watched the vote to make sure no one cheated."
+                     },
+                     {
+                         "word":  "pact",
+                         "pos":  "noun",
+                         "definition":  "a serious agreement between people or groups",
+                         "example":  "The two friends made a pact to study together every day."
+                     },
+                     {
+                         "word":  "disputes",
+                         "pos":  "noun",
+                         "definition":  "serious disagreements or arguments",
+                         "example":  "The neighbors had disputes about the noise."
+                     },
+                     {
+                         "word":  "unreliable",
+                         "pos":  "adjective",
+                         "definition":  "not working well all the time, so you cannot trust it",
+                         "example":  "My old phone is unreliable and often turns off."
+                     },
+                     {
+                         "word":  "outages",
+                         "pos":  "noun",
+                         "definition":  "times when a service like electricity stops working",
+                         "example":  "The storm caused outages across the town."
+                     },
+                     {
+                         "word":  "desperate",
+                         "pos":  "adjective",
+                         "definition":  "doing something risky because you feel you have no other choice",
+                         "example":  "The lost hiker made a desperate call for help."
+                     },
+                     {
+                         "word":  "exile",
+                         "pos":  "noun",
+                         "definition":  "living in another country because you cannot or may not live in your own",
+                         "example":  "The old king lived in exile for many years."
+                     },
+                     {
+                         "word":  "accountability",
+                         "pos":  "noun",
+                         "definition":  "making people answer for what they did and accept the results",
+                         "example":  "The parents asked for accountability after the bus accident."
+                     },
+                     {
+                         "word":  "truth commission",
+                         "pos":  "noun",
+                         "definition":  "an official group that finds out and writes down what really happened during a bad time in a country",
+                         "example":  "The truth commission spoke to hundreds of families."
+                     },
+                     {
+                         "word":  "prosecute",
+                         "pos":  "verb",
+                         "definition":  "to take someone to court because they may have broken the law",
+                         "example":  "The police decided to prosecute the driver."
+                     },
+                     {
+                         "word":  "compensate",
+                         "pos":  "verb",
+                         "definition":  "to give someone money or help because they were hurt or lost something",
+                         "example":  "The company will compensate customers for the broken phones."
+                     },
+                     {
+                         "word":  "victims",
+                         "pos":  "noun",
+                         "definition":  "people who were hurt or harmed by something bad",
+                         "example":  "Volunteers helped the victims of the flood."
+                     }
+                 ],
+    "quiz":  [
+                 {
+                     "question":  "What is this article mainly about?",
+                     "options":  [
+                                     "A school that teaches adults in Gambia how to read",
+                                     "A new marble game that is popular in West Africa",
+                                     "Gambia and Senegal joining together to become one country",
+                                     "Gambia\u0027s presidential election and what voters are worried about"
+                                 ],
+                     "answer":  3,
+                     "explanation":  "The article explains Gambia\u0027s coming presidential election, the candidates and voters\u0027 main concerns."
+                 },
+                 {
+                     "question":  "How do people in Gambia vote?",
+                     "options":  [
+                                     "They raise their hands at a big meeting.",
+                                     "They press a button on a computer.",
+                                     "They write a name on a piece of paper.",
+                                     "They drop a marble into a drum with a candidate\u0027s picture on it."
+                                 ],
+                     "answer":  3,
+                     "explanation":  "Each voter drops a marble into a metal drum that shows the picture of the candidate they want."
+                 },
+                 {
+                     "question":  "About how many people have registered to vote in Gambia?",
+                     "options":  [
+                                     "About 1,773",
+                                     "About 11.5 million",
+                                     "About 1.15 million",
+                                     "About 22,000"
+                                 ],
+                     "answer":  2,
+                     "explanation":  "The article says about 1.15 million people have registered to vote; 1,773 is the number of polling stations."
+                 },
+                 {
+                     "question":  "The article says some democratic reforms have \"stalled\". What does \"stalled\" mean here?",
+                     "options":  [
+                                     "became more popular",
+                                     "got faster",
+                                     "were finished early",
+                                     "stopped making progress"
+                                 ],
+                     "answer":  3,
+                     "explanation":  "The plans to change the constitution failed in parliament, so the reforms have stopped moving forward."
+                 },
+                 {
+                     "question":  "Why did Gambia start using marbles for voting?",
+                     "options":  [
+                                     "Because computers often broke down on election day.",
+                                     "So that children could help their parents vote.",
+                                     "To make voting easier for people who could not read.",
+                                     "Marbles are cheaper than paper."
+                                 ],
+                     "answer":  2,
+                     "explanation":  "The country chose the marble system decades ago so that people who could not read could vote easily."
+                 }
+             ],
+    "questions":  [
+                      {
+                          "question":  "Barrow once promised term limits, but now he wants a third term. Is it ever okay to change your mind about a promise you made?",
+                          "follow_up":  "Think of a promise you could not keep. How did you explain it, and was that fair to the other person?"
+                      },
+                      {
+                          "question":  "Should there be a limit on how long one person can lead, even if people keep voting for them? Which is more important: the freedom to choose, or protection from too much power?",
+                          "follow_up":  "Imagine your class president could stay for all three years. What could go well, and what could go wrong?"
+                      },
+                      {
+                          "question":  "Many Gambians still want answers about wrongs that happened years ago. Why is it important to face the past, even when it is painful? Can a person or a country really move forward without doing that?",
+                          "follow_up":  "Think of a time someone said sorry to you, or you said sorry. What changed after that?"
+                      }
+                  ]
+}

@@ -1,0 +1,356 @@
+{
+    "id":  "2026-12-03-ultraprocessed-food-is-the-problem-the-food-or-the",
+    "date":  "2026-12-03",
+    "category":  "health",
+    "source_name":  "ABC News",
+    "source_url":  "https://abcnews.com/Health/wireStory/food-processed-debate-ultraprocessed-food-138615042",
+    "source_title":  "Is it the food or how it\u0027s processed? The debate over ultraprocessed food",
+    "title":  "Ultraprocessed Food: Is the Problem the Food or the Factory?",
+    "summary":  "Ultraprocessed foods make up most of what young Americans eat, and they have been linked to many health problems. But scientists still disagree about why, and about what advice to give.",
+    "parts":  [
+                  {
+                      "heading":  "Food that is everywhere",
+                      "paragraphs":  [
+                                         "Most Americans eat [[ultraprocessed]] foods every day, often at every meal, without realizing it. Sweet cereals at breakfast, frozen pizza at dinner, and snacks like potato chips, soda and ice cream in between are all examples. Together, these foods make up more than half of the US [[diet]]. For children and teenagers, the number is even higher: almost two-thirds of everything they eat.",
+                                         "This worries health experts, because these foods have been [[linked to]] many health problems, including [[obesity]], [[diabetes]], heart disease, [[depression]] and [[dementia]]. But [[nutrition]] science is difficult. So far, most studies have found connections between these foods and poor health, not [[proof]] that the foods are the cause.",
+                                         "Food [[manufacturers]] see things differently. They say [[processing]] makes food safer and easier to get, and that it is a cheap and [[convenient]] way to give people a healthy diet with many kinds of food. And even if the science were clear, it would be hard to give useful advice, because so much of the food sold in the US is ultraprocessed."
+                                     ]
+                  },
+                  {
+                      "heading":  "Measuring how much food is changed",
+                      "paragraphs":  [
+                                         "Almost all food is processed in some way, such as by freezing, grinding, [[fermentation]] or [[pasteurization]]. In 2009, a Brazilian public health researcher, Carlos Monteiro, and his [[colleagues]] suggested a new way to put foods into groups. Their system does not look at the [[nutrients]] in a food. Instead, it looks at how much processing the food goes through.",
+                                         "Their [[scale]] has four levels. At the top are foods made by [[industrial]] methods, with [[ingredients]] such as [[additives]], colors and [[preservatives]] that nobody could copy in a home kitchen. These foods are often designed to be cheap and so delicious that people find them hard to stop eating, which [[tempts]] them to eat more.",
+                                         "Still, the amount of processing alone does not decide whether a food is good or bad for you. [[Whole-grain]] bread, yogurt, tofu and [[baby formula]] are all highly processed, for example, but they are also [[nutritious]]."
+                                     ]
+                  },
+                  {
+                      "heading":  "What the research shows",
+                      "paragraphs":  [
+                                         "Many studies suggest that diets full of ultraprocessed food go together with worse health. However, studies like these cannot show that the food itself causes the harm. Something else about the people who eat it, such as their [[genetics]] or their habits, might be [[responsible]]. As a group, these foods also tend to have more [[sodium]], [[saturated fat]] and sugar, and less [[fiber]] and [[protein]]. Nobody knows yet if those differences alone explain the effects.",
+                                         "One small but [[influential]] study, carried out by the US National Institutes of Health and published in 2019, compared the two kinds of diet directly. Twenty adults lived at a research center for a month. For two weeks they ate ultraprocessed meals, and for two weeks they ate unprocessed meals. Both diets were matched for [[calories]], sugar, fat and fiber, and the [[participants]] could eat as much as they wanted.",
+                                         "On the ultraprocessed diet, people ate about 500 more calories a day than on the unprocessed one, and they [[put on]] about 1 kilogram (2 pounds) on average. On the unprocessed diet, they lost about 1 kilogram."
+                                     ]
+                  },
+                  {
+                      "heading":  "So what should we eat?",
+                      "paragraphs":  [
+                                         "Scientists say a lot more research still has to be done. A study of just 20 people over one month cannot tell us the [[long-term]] [[impact]] of the food we choose. In countries like the US, highly processed foods are also hard to avoid, and choosing is hard because the group called ultraprocessed is so wide. Besides, many people do not have the time or the money to cook most of their meals [[from scratch]].",
+                                         "So experts give simpler advice: be [[mindful]] of what is inside your food. Read the labels and make choices based on what we already know. That means eating less food with added sugar, a lot of sodium or a lot of saturated fat, and eating more fruit, vegetables and [[lean]] protein that has been processed as little as possible."
+                                     ]
+                  }
+              ],
+    "glossary":  [
+                     {
+                         "word":  "ultraprocessed",
+                         "pos":  "adjective",
+                         "definition":  "made in a factory with many steps and many added things, so it is very different from the original food",
+                         "example":  "Instant noodles are an ultraprocessed food."
+                     },
+                     {
+                         "word":  "diet",
+                         "pos":  "noun",
+                         "definition":  "all the food that a person or group usually eats",
+                         "example":  "A good diet has lots of fruit and vegetables."
+                     },
+                     {
+                         "word":  "linked to",
+                         "pos":  "phrase",
+                         "definition":  "connected with something in some way",
+                         "example":  "Too much screen time is linked to poor sleep."
+                     },
+                     {
+                         "word":  "obesity",
+                         "pos":  "noun",
+                         "definition":  "the state of being so heavy that it is bad for your health",
+                         "example":  "Doctors say obesity is growing among children."
+                     },
+                     {
+                         "word":  "diabetes",
+                         "pos":  "noun",
+                         "definition":  "an illness in which the body cannot control the amount of sugar in the blood",
+                         "example":  "My grandfather checks his blood every day because he has diabetes."
+                     },
+                     {
+                         "word":  "depression",
+                         "pos":  "noun",
+                         "definition":  "an illness that makes a person feel very sad and tired for a long time",
+                         "example":  "She talked to a doctor when she felt signs of depression."
+                     },
+                     {
+                         "word":  "dementia",
+                         "pos":  "noun",
+                         "definition":  "an illness, mostly in old people, that makes them slowly lose their memory and thinking skills",
+                         "example":  "Her grandmother has dementia and sometimes forgets her name."
+                     },
+                     {
+                         "word":  "nutrition",
+                         "pos":  "noun",
+                         "definition":  "the study of food and how it keeps the body healthy",
+                         "example":  "We learned about nutrition in health class."
+                     },
+                     {
+                         "word":  "proof",
+                         "pos":  "noun",
+                         "definition":  "facts that show something is true",
+                         "example":  "Do you have any proof that he took your pen?"
+                     },
+                     {
+                         "word":  "manufacturers",
+                         "pos":  "noun",
+                         "definition":  "companies that make products, usually in large numbers in factories",
+                         "example":  "Car manufacturers are making more electric cars."
+                     },
+                     {
+                         "word":  "processing",
+                         "pos":  "noun",
+                         "definition":  "changing food in a factory, for example by cooking, mixing or adding things to it",
+                         "example":  "Processing turns milk into cheese."
+                     },
+                     {
+                         "word":  "convenient",
+                         "pos":  "adjective",
+                         "definition":  "easy and quick to use, so it saves you time",
+                         "example":  "The bus stop is convenient because it is near my house."
+                     },
+                     {
+                         "word":  "fermentation",
+                         "pos":  "noun",
+                         "definition":  "a natural change in food caused by tiny living things, used to make foods like kimchi and yogurt",
+                         "example":  "Fermentation gives kimchi its sour taste."
+                     },
+                     {
+                         "word":  "pasteurization",
+                         "pos":  "noun",
+                         "definition":  "heating milk or juice to kill bad germs so it is safe to drink",
+                         "example":  "Pasteurization helps milk stay fresh for longer."
+                     },
+                     {
+                         "word":  "colleagues",
+                         "pos":  "noun",
+                         "definition":  "people who work together with you",
+                         "example":  "My mom had lunch with her colleagues."
+                     },
+                     {
+                         "word":  "nutrients",
+                         "pos":  "noun",
+                         "definition":  "the things in food, such as vitamins, that your body needs to grow and stay healthy",
+                         "example":  "Spinach is full of nutrients."
+                     },
+                     {
+                         "word":  "scale",
+                         "pos":  "noun",
+                         "definition":  "a system of levels used to measure or compare things",
+                         "example":  "Rate the movie on a scale of one to ten."
+                     },
+                     {
+                         "word":  "industrial",
+                         "pos":  "adjective",
+                         "definition":  "done in factories with large machines",
+                         "example":  "Bread is made by industrial methods in that big building."
+                     },
+                     {
+                         "word":  "ingredients",
+                         "pos":  "noun",
+                         "definition":  "the things that are mixed together to make a food",
+                         "example":  "Eggs, flour and sugar are the main ingredients of a cake."
+                     },
+                     {
+                         "word":  "additives",
+                         "pos":  "noun",
+                         "definition":  "things added to food to change its taste, look or how long it lasts",
+                         "example":  "This juice has no additives."
+                     },
+                     {
+                         "word":  "preservatives",
+                         "pos":  "noun",
+                         "definition":  "things added to food to stop it from going bad quickly",
+                         "example":  "Fresh bread has no preservatives, so eat it soon."
+                     },
+                     {
+                         "word":  "tempts",
+                         "pos":  "verb",
+                         "definition":  "makes someone want to do or have something, even if it is not good for them",
+                         "example":  "The smell of fried chicken tempts me every time I walk past."
+                     },
+                     {
+                         "word":  "Whole-grain",
+                         "pos":  "adjective",
+                         "definition":  "made with the whole seed of a grain, so it keeps more of its healthy parts",
+                         "example":  "Whole-grain rice is brown, not white."
+                     },
+                     {
+                         "word":  "baby formula",
+                         "pos":  "noun",
+                         "definition":  "a powder mixed with water that babies drink instead of their mother\u0027s milk",
+                         "example":  "Her dad made a bottle of baby formula at night."
+                     },
+                     {
+                         "word":  "nutritious",
+                         "pos":  "adjective",
+                         "definition":  "full of the things your body needs to be healthy",
+                         "example":  "Soup with vegetables is a nutritious lunch."
+                     },
+                     {
+                         "word":  "genetics",
+                         "pos":  "noun",
+                         "definition":  "the qualities you get from your parents through your body, such as eye color or height",
+                         "example":  "Being tall may come from your genetics."
+                     },
+                     {
+                         "word":  "responsible",
+                         "pos":  "adjective",
+                         "definition":  "being the reason that something happens",
+                         "example":  "The heavy rain was responsible for the late train."
+                     },
+                     {
+                         "word":  "sodium",
+                         "pos":  "noun",
+                         "definition":  "a part of salt; too much of it can be bad for your heart",
+                         "example":  "Instant soup often has a lot of sodium."
+                     },
+                     {
+                         "word":  "saturated fat",
+                         "pos":  "noun",
+                         "definition":  "a kind of fat found in foods like butter and meat that can be bad for your heart if you eat too much",
+                         "example":  "Fried snacks are high in saturated fat."
+                     },
+                     {
+                         "word":  "fiber",
+                         "pos":  "noun",
+                         "definition":  "the part of plant foods that helps your stomach and body work well",
+                         "example":  "Apples and beans have a lot of fiber."
+                     },
+                     {
+                         "word":  "protein",
+                         "pos":  "noun",
+                         "definition":  "a part of food, found in meat, eggs and beans, that helps your body grow and build muscles",
+                         "example":  "Athletes eat lots of protein."
+                     },
+                     {
+                         "word":  "influential",
+                         "pos":  "adjective",
+                         "definition":  "having a big effect on how people think or act",
+                         "example":  "She wrote an influential book about the ocean."
+                     },
+                     {
+                         "word":  "calories",
+                         "pos":  "noun",
+                         "definition":  "units that measure how much energy food gives your body",
+                         "example":  "A can of cola has about 140 calories."
+                     },
+                     {
+                         "word":  "participants",
+                         "pos":  "noun",
+                         "definition":  "people who take part in an activity or study",
+                         "example":  "All the participants in the race got a T-shirt."
+                     },
+                     {
+                         "word":  "put on",
+                         "pos":  "phrasal verb",
+                         "definition":  "to gain weight",
+                         "example":  "He put on a few kilos during the holidays."
+                     },
+                     {
+                         "word":  "long-term",
+                         "pos":  "adjective",
+                         "definition":  "lasting for or happening over a long time",
+                         "example":  "Exercise has long-term benefits for your health."
+                     },
+                     {
+                         "word":  "impact",
+                         "pos":  "noun",
+                         "definition":  "a strong effect that something has",
+                         "example":  "The new park had a big impact on our town."
+                     },
+                     {
+                         "word":  "from scratch",
+                         "pos":  "idiom",
+                         "definition":  "from the very beginning, using basic ingredients",
+                         "example":  "My aunt makes pasta sauce from scratch."
+                     },
+                     {
+                         "word":  "mindful",
+                         "pos":  "adjective",
+                         "definition":  "paying careful attention to something",
+                         "example":  "Be mindful of how much time you spend on your phone."
+                     },
+                     {
+                         "word":  "lean",
+                         "pos":  "adjective",
+                         "definition":  "(of meat) having very little fat",
+                         "example":  "Chicken breast is a lean meat."
+                     }
+                 ],
+    "quiz":  [
+                 {
+                     "question":  "What is the main idea of the article?",
+                     "options":  [
+                                     "Food companies have agreed to stop making ultraprocessed food.",
+                                     "Most Americans now cook all their meals at home.",
+                                     "Scientists have proved that all processed food is bad for you.",
+                                     "Ultraprocessed foods are very common and linked to health problems, but scientists are still not sure why."
+                                 ],
+                     "answer":  3,
+                     "explanation":  "The article says these foods are everywhere and linked to health problems, but research has found connections, not proof."
+                 },
+                 {
+                     "question":  "According to the article, which food is highly processed but still nutritious?",
+                     "options":  [
+                                     "Frozen pizza",
+                                     "Yogurt",
+                                     "Potato chips",
+                                     "Soda"
+                                 ],
+                     "answer":  1,
+                     "explanation":  "The article names whole-grain bread, yogurt, tofu and baby formula as highly processed but nutritious."
+                 },
+                 {
+                     "question":  "In the 2019 NIH study, how many more calories a day did people eat on the ultraprocessed diet?",
+                     "options":  [
+                                     "About 2,000",
+                                     "About 200",
+                                     "About 1,000",
+                                     "About 500"
+                                 ],
+                     "answer":  3,
+                     "explanation":  "People ate about 500 more calories a day on the ultraprocessed diet."
+                 },
+                 {
+                     "question":  "The article says many people cannot cook their meals \"from scratch.\" What does \"from scratch\" mean here?",
+                     "options":  [
+                                     "In a restaurant kitchen",
+                                     "With help from a cooking app",
+                                     "From the beginning, using basic ingredients",
+                                     "Very quickly, in a few minutes"
+                                 ],
+                     "answer":  2,
+                     "explanation":  "Cooking from scratch means making a meal yourself from basic ingredients, which takes time and money."
+                 },
+                 {
+                     "question":  "Why do scientists say much more research is needed after the NIH study?",
+                     "options":  [
+                                     "The study had only 20 people and lasted only one month.",
+                                     "The study only looked at children.",
+                                     "Food companies paid for the study.",
+                                     "The people in the study did not eat any processed food."
+                                 ],
+                     "answer":  0,
+                     "explanation":  "A study of just 20 people over one month cannot show the long-term impact of food choices."
+                 }
+             ],
+    "questions":  [
+                      {
+                          "question":  "Some ultraprocessed foods are made so delicious that people find them hard to stop eating. If a snack is designed to make you want more, is eating too much of it still your own free choice?",
+                          "follow_up":  "Think of a snack you find hard to stop eating. Who is more responsible, you or the company that made it? Why?"
+                      },
+                      {
+                          "question":  "Scientists have found links between these foods and poor health, but not proof. When we are not sure something is harmful, should we change how we live now, or wait until we know for certain?",
+                          "follow_up":  "Can you remember a time you acted on something you were not sure was true? Was it a good choice?"
+                      },
+                      {
+                          "question":  "Is a good life one where you always choose what is healthiest, or is there also room for things that are simply fun and delicious?",
+                          "follow_up":  "How do you find the balance between enjoying today and taking care of your future self? Give an example from your own life."
+                      }
+                  ]
+}

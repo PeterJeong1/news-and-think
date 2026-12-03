@@ -1,10 +1,10 @@
 [
-  { "key": "world",       "ko": "시사·세계",  "en": "World & Society",  "color": "#2340ff", "blurb": "지금 세계에서 일어나는 일" },
-  { "key": "politics",    "ko": "정치",       "en": "Politics",         "color": "#c2185b", "blurb": "규칙과 권력, 그리고 선택" },
-  { "key": "economy",     "ko": "경제",       "en": "Economy & Money",  "color": "#0a8f5a", "blurb": "돈, 일, 회사 이야기" },
-  { "key": "science",     "ko": "과학·기술",  "en": "Science & Tech",   "color": "#6a3df0", "blurb": "AI, 우주, 새로운 발견" },
-  { "key": "environment", "ko": "환경",       "en": "Environment",      "color": "#2e7d32", "blurb": "기후, 동물, 지구의 미래" },
-  { "key": "health",      "ko": "건강·생활",  "en": "Health & Life",    "color": "#e8590c", "blurb": "몸과 마음, 일상의 변화" },
-  { "key": "sports",      "ko": "스포츠",     "en": "Sports",           "color": "#d62828", "blurb": "경기 뒤에 숨은 이야기" },
-  { "key": "culture",     "ko": "연예·문화",  "en": "Culture & Entertainment", "color": "#b8860b", "blurb": "음악, 영화, K-컬처" }
+  { "key": "world",       "name": "World",         "color": "#2340ff", "blurb": "What is happening around the world" },
+  { "key": "politics",    "name": "Politics",      "color": "#c2185b", "blurb": "Rules, power and the choices we make" },
+  { "key": "economy",     "name": "Economy",       "color": "#0a8f5a", "blurb": "Money, work and the companies we know" },
+  { "key": "science",     "name": "Science & Tech", "color": "#6a3df0", "blurb": "AI, space and new discoveries" },
+  { "key": "environment", "name": "Environment",   "color": "#2e7d32", "blurb": "Climate, animals and our planet's future" },
+  { "key": "health",      "name": "Health & Life", "color": "#e8590c", "blurb": "Body, mind and everyday life" },
+  { "key": "sports",      "name": "Sports",        "color": "#d62828", "blurb": "The stories behind the games" },
+  { "key": "culture",     "name": "Culture",       "color": "#b8860b", "blurb": "Music, film, games and K-culture" }
 ]

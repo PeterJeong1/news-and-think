@@ -1,6 +1,6 @@
 // News & Think
 // Views (by location.hash):  ""  -> topics,  #cat-<key>  -> lessons in a topic,  #lesson-<id>  -> one lesson.
-// Progress, pen drawings and notes are kept in this browser (localStorage).
+// Progress, quiz answers, pen drawings and notes are kept in this browser (localStorage).
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -13,7 +13,6 @@
     set(key, value) {
       try { localStorage.setItem("nt:" + key, JSON.stringify(value)); return true; } catch { return false; }
     },
-    remove(key) { try { localStorage.removeItem("nt:" + key); } catch {} },
   };
   const isDone = (id) => !!store.get("done", {})[id];
   const setDone = (id, on) => {
@@ -27,7 +26,7 @@
   /* ---------- Data ---------- */
   let categories = [];
   let lessons = [];
-  const catOf = (key) => categories.find((c) => c.key === key) || { key, ko: key, en: "", color: "#555" };
+  const catOf = (key) => categories.find((c) => c.key === key) || { key, name: key, color: "#555", blurb: "" };
 
   async function getJson(url) {
     const res = await fetch(url, { cache: "no-cache" });
@@ -35,7 +34,9 @@
     return res.json();
   }
 
-  const fmtDate = (iso, opts) => new Date(iso + "T00:00:00").toLocaleDateString("ko-KR", opts);
+  const day = (iso) => new Date(iso + "T00:00:00");
+  const fmtDate = (iso, opts) => day(iso).toLocaleDateString("en-US", opts);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
   /* ---------- Breadcrumbs ---------- */
   function crumbs(items) {
@@ -58,16 +59,16 @@
     document.title = "News & Think";
     const done = lessons.filter((l) => isDone(l.id)).length;
     $("hero-stats").innerHTML =
-      `<span><b>${lessons.length}</b> 기사</span><span><b>${done}</b> 수업 완료</span><span><b>${lessons.length - done}</b> 남음</span>`;
+      `<span><b>${lessons.length}</b> ${lessons.length === 1 ? "lesson" : "lessons"}</span><span><b>${done}</b> done</span><span><b>${lessons.length - done}</b> to go</span>`;
 
     const next = lessons.find((l) => !isDone(l.id));
     $("latest").innerHTML = next
       ? `<a class="latest-card" href="#lesson-${esc(next.id)}" style="--c:${esc(catOf(next.category).color)}">
-           <span class="latest-label">다음 수업 Up next · ${esc(catOf(next.category).ko)}</span>
+           <span class="latest-label">Up next · ${esc(catOf(next.category).name)}</span>
            <span class="latest-title">${esc(next.title)}</span>
-           <span class="latest-meta">${esc(fmtDate(next.date, { month: "long", day: "numeric", weekday: "short" }))} · ${esc(next.source_name)}</span>
+           <span class="latest-meta">${esc(fmtDate(next.date, { weekday: "short", month: "long", day: "numeric" }))} · ${esc(next.source_name)}</span>
          </a>`
-      : lessons.length ? `<p class="all-done">모든 기사를 다 했어요! 새 기사를 기다려요.</p>` : "";
+      : lessons.length ? `<p class="all-done">You have finished every lesson. New stories are on the way!</p>` : "";
 
     $("cat-grid").innerHTML = categories
       .map((c) => {
@@ -76,45 +77,44 @@
         const pct = list.length ? Math.round((d / list.length) * 100) : 0;
         const newest = list[0];
         return `<a class="cat-card" href="#cat-${esc(c.key)}" style="--c:${esc(c.color)}">
-            <span class="cat-en">${esc(c.en)}</span>
-            <span class="cat-ko">${esc(c.ko)}</span>
+            <span class="cat-name">${esc(c.name)}</span>
             <span class="cat-blurb">${esc(c.blurb)}</span>
-            <span class="cat-latest">${newest ? "최근: " + esc(newest.title) : "곧 올라와요"}</span>
+            <span class="cat-latest">${newest ? "Latest: " + esc(newest.title) : "Coming soon"}</span>
             <span class="cat-progress"><span style="width:${pct}%"></span></span>
-            <span class="cat-count">${list.length ? `${d} / ${list.length} 완료` : "기사 없음"}</span>
+            <span class="cat-count">${list.length ? `${d} of ${plural(list.length, "lesson")} done` : "No lessons yet"}</span>
           </a>`;
       })
       .join("");
     show("home");
   }
 
-  /* ---------- Category ---------- */
+  /* ---------- Topic ---------- */
   let filter = "all";
   let currentCat = null;
 
   function renderCategory(key) {
     currentCat = key;
     const c = catOf(key);
-    crumbs([{ label: "주제", href: "#" }, { label: c.ko }]);
-    document.title = `${c.ko} — News & Think`;
+    crumbs([{ label: "Topics", href: "#" }, { label: c.name }]);
+    document.title = `${c.name} — News & Think`;
     const all = lessons.filter((l) => l.category === key);
     const d = all.filter((l) => isDone(l.id)).length;
 
     $("cat-head").style.setProperty("--c", c.color);
     $("cat-head").innerHTML =
-      `<span class="cat-en">${esc(c.en)}</span><h1>${esc(c.ko)}</h1>
-       <p>${esc(c.blurb)} · 기사 ${all.length}개 중 <b>${d}개 완료</b></p>
+      `<h1>${esc(c.name)}</h1>
+       <p>${esc(c.blurb)} · <b>${d} of ${plural(all.length, "lesson")} done</b></p>
        <span class="cat-progress big"><span style="width:${all.length ? (d / all.length) * 100 : 0}%"></span></span>`;
 
     for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
 
     const list = all.filter((l) => (filter === "all" ? true : filter === "done" ? isDone(l.id) : !isDone(l.id)));
     if (!list.length) {
-      $("cat-list").innerHTML = `<p class="empty">${all.length ? "해당하는 기사가 없어요." : "이 주제의 기사가 아직 없어요. 곧 올라와요!"}</p>`;
+      $("cat-list").innerHTML = `<p class="empty">${all.length ? "Nothing here." : "No lessons in this topic yet. Coming soon!"}</p>`;
     } else {
       const groups = new Map();
       for (const l of list) {
-        const m = fmtDate(l.date, { year: "numeric", month: "long" });
+        const m = fmtDate(l.date, { month: "long", year: "numeric" });
         if (!groups.has(m)) groups.set(m, []);
         groups.get(m).push(l);
       }
@@ -128,12 +128,12 @@
   function row(l) {
     const done = isDone(l.id);
     const tags = [
-      done ? `<span class="tag done">완료 ✓</span>` : `<span class="tag todo">아직</span>`,
-      hasMemo(l.id) ? `<span class="tag">메모</span>` : "",
-      hasInk(l.id) ? `<span class="tag">필기</span>` : "",
+      done ? `<span class="tag done">Done ✓</span>` : `<span class="tag todo">New</span>`,
+      hasMemo(l.id) ? `<span class="tag">Notes</span>` : "",
+      hasInk(l.id) ? `<span class="tag">Drawing</span>` : "",
     ].join("");
     return `<li><a class="row ${done ? "is-done" : ""}" href="#lesson-${esc(l.id)}">
-        <span class="row-date"><b>${new Date(l.date + "T00:00:00").getDate()}</b>${esc(fmtDate(l.date, { weekday: "short" }))}</span>
+        <span class="row-date"><b>${day(l.date).getDate()}</b>${esc(fmtDate(l.date, { weekday: "short" }))}</span>
         <span class="row-body">
           <span class="row-title">${esc(l.title)}</span>
           <span class="row-sum">${esc(l.summary || "")}</span>
@@ -149,6 +149,7 @@
   /* ---------- Lesson ---------- */
   let glossary = new Map();
   let lessonId = null;
+  let quiz = [];
 
   function renderParagraph(text) {
     return esc(text).replace(/\[\[([^\]]+)\]\]/g, (_, word) => {
@@ -167,18 +168,18 @@
     } catch (err) {
       console.error(err);
       $("status").hidden = false;
-      $("status").textContent = "기사를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+      $("status").textContent = "Sorry, this lesson could not be loaded. Please try again in a moment.";
       return;
     }
     lessonId = id;
     const c = catOf(entry.category);
-    crumbs([{ label: "주제", href: "#" }, { label: c.ko, href: "#cat-" + c.key }, { label: fmtDate(lesson.date, { month: "numeric", day: "numeric" }) }]);
+    crumbs([{ label: "Topics", href: "#" }, { label: c.name, href: "#cat-" + c.key }, { label: fmtDate(lesson.date, { month: "short", day: "numeric" }) }]);
     document.title = `${lesson.title} — News & Think`;
 
     glossary = new Map((lesson.glossary || []).map((g) => [g.word.toLowerCase(), g]));
-    const dateText = fmtDate(lesson.date, { year: "numeric", month: "long", day: "numeric", weekday: "short" });
+    const dateText = fmtDate(lesson.date, { weekday: "short", month: "long", day: "numeric", year: "numeric" });
     $("meta").innerHTML =
-      `<span class="pill" style="--c:${esc(c.color)}">${esc(c.ko)}</span> ${esc(dateText)} · 출처 Source: ` +
+      `<span class="pill" style="--c:${esc(c.color)}">${esc(c.name)}</span> ${esc(dateText)} · Source: ` +
       (lesson.source_url ? `<a href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_name)}</a>` : esc(lesson.source_name));
     $("title").textContent = lesson.title;
     $("summary").textContent = lesson.summary || "";
@@ -186,17 +187,21 @@
       .map((p) => `<section class="part"><h3></h3><h4>${esc(p.heading)}</h4>${p.paragraphs.map((t) => `<p>${renderParagraph(t)}</p>`).join("")}</section>`)
       .join("");
 
+    quiz = lesson.quiz || [];
+    $("quiz-box").hidden = !quiz.length;
+    renderQuiz();
+
     const talked = store.get("talked:" + id, {});
     $("questions").innerHTML = lesson.questions
       .map((q, i) => `<li class="${talked[i] ? "talked" : ""}">
           <span class="q">${esc(q.question)}</span>
           ${q.follow_up ? `<span class="follow">↳ ${esc(q.follow_up)}</span>` : ""}
-          <label class="talk-check"><input type="checkbox" data-q="${i}" ${talked[i] ? "checked" : ""}> 이야기했어요</label>
+          <label class="talk-check"><input type="checkbox" data-q="${i}" ${talked[i] ? "checked" : ""}> We talked about this</label>
         </li>`)
       .join("");
 
     $("source").innerHTML = lesson.source_url
-      ? `출처 Source — this lesson is a summary of: <a href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_title || lesson.source_name)}</a> (${esc(lesson.source_name)})`
+      ? `Source — this lesson is a summary of: <a href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_title || lesson.source_name)}</a> (${esc(lesson.source_name)})`
       : esc(lesson.source_name);
 
     $("memo-text").value = store.get("memo:" + id, "");
@@ -206,6 +211,44 @@
     loadInk();
   }
 
+  /* ---------- Quiz ---------- */
+  function renderQuiz() {
+    const picks = store.get("quiz:" + lessonId, {});
+    const letters = "ABCD";
+    $("quiz").innerHTML = quiz
+      .map((q, i) => {
+        const picked = picks[i];
+        const answered = picked !== undefined;
+        const opts = q.options
+          .map((o, j) => {
+            let cls = "";
+            if (answered && j === q.answer) cls = "right";
+            else if (answered && j === picked) cls = "wrong";
+            return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${answered ? "disabled" : ""}><span class="letter">${letters[j]}</span>${esc(o)}</button>`;
+          })
+          .join("");
+        const feedback = answered
+          ? `<p class="feedback ${picked === q.answer ? "ok" : "no"}">${picked === q.answer ? "Correct!" : "Not quite."} ${esc(q.explanation || "")}</p>`
+          : "";
+        return `<li><p class="quiz-q">${esc(q.question)}</p><div class="opts">${opts}</div>${feedback}</li>`;
+      })
+      .join("");
+    const answeredCount = Object.keys(picks).length;
+    const right = quiz.filter((q, i) => picks[i] === q.answer).length;
+    $("quiz-score").textContent = answeredCount ? `${right} / ${quiz.length} correct${answeredCount < quiz.length ? ` · ${quiz.length - answeredCount} left` : ""}` : `${quiz.length} questions`;
+    $("quiz-reset").hidden = !answeredCount;
+  }
+  $("quiz").addEventListener("click", (e) => {
+    const b = e.target.closest(".opt");
+    if (!b || b.disabled) return;
+    const picks = store.get("quiz:" + lessonId, {});
+    picks[b.dataset.q] = Number(b.dataset.o);
+    store.set("quiz:" + lessonId, picks);
+    renderQuiz();
+  });
+  $("quiz-reset").addEventListener("click", () => { store.set("quiz:" + lessonId, {}); renderQuiz(); });
+
+  /* ---------- Discussion check marks ---------- */
   $("questions").addEventListener("change", (e) => {
     const box = e.target.closest("input[data-q]");
     if (!box || !lessonId) return;
@@ -218,13 +261,13 @@
   function updateDoneButton() {
     const done = isDone(lessonId);
     const b = $("btn-done");
-    b.textContent = done ? "수업 완료 ✓" : "수업 완료 표시";
+    b.textContent = done ? "Done ✓" : "Mark as done";
     b.classList.toggle("on", done);
     b.setAttribute("aria-pressed", String(done));
   }
   $("btn-done").addEventListener("click", () => { setDone(lessonId, !isDone(lessonId)); updateDoneButton(); });
 
-  /* ---------- Memo ---------- */
+  /* ---------- Notes ---------- */
   function setMemo(open) {
     $("memo").hidden = !open;
     $("btn-memo").setAttribute("aria-pressed", String(open));
@@ -236,10 +279,10 @@
   let memoTimer;
   $("memo-text").addEventListener("input", () => {
     clearTimeout(memoTimer);
-    $("memo-saved").textContent = "저장 중…";
+    $("memo-saved").textContent = "Saving…";
     memoTimer = setTimeout(() => {
       const ok = store.set("memo:" + lessonId, $("memo-text").value);
-      $("memo-saved").textContent = ok ? "저장됨" : "저장 안 됨 (브라우저 설정 확인)";
+      $("memo-saved").textContent = ok ? "Saved" : "Not saved (check browser settings)";
     }, 400);
   });
 
@@ -329,7 +372,7 @@
     penOn = on;
     document.body.classList.toggle("pen-on", on);
     $("btn-pen").setAttribute("aria-pressed", String(on));
-    $("btn-pen").textContent = on ? "펜 끄기" : "펜";
+    $("btn-pen").textContent = on ? "Pen off" : "Pen";
     $("pen-tools").hidden = !on;
     if (on) hideTip();
   }
@@ -357,19 +400,19 @@
   $("btn-clear").addEventListener("click", () => {
     const b = $("btn-clear");
     if (!clearArmed) {
-      b.textContent = "한 번 더 누르면 지워져요";
+      b.textContent = "Tap again to clear";
       b.classList.add("warn");
-      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "모두 지우기"; b.classList.remove("warn"); }, 3000);
+      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "Clear all"; b.classList.remove("warn"); }, 3000);
       return;
     }
     clearTimeout(clearArmed); clearArmed = null;
-    b.textContent = "모두 지우기"; b.classList.remove("warn");
+    b.textContent = "Clear all"; b.classList.remove("warn");
     snapshot(); strokes = []; redraw(); saveInk();
   });
   const ro = new ResizeObserver(() => { if (!$("view-lesson").hidden) sizeCanvas(); });
   ro.observe(article);
 
-  /* ---------- Tooltip ---------- */
+  /* ---------- Word tooltips ---------- */
   const tip = $("tip");
   let pinned = null;
 
@@ -425,7 +468,7 @@
       [categories, lessons] = await Promise.all([getJson("data/categories.json"), getJson("data/lessons.json")]);
     } catch (err) {
       console.error(err);
-      $("status").textContent = "기사 목록을 불러오지 못했어요.";
+      $("status").textContent = "Sorry, the lesson list could not be loaded.";
       return;
     }
     lessons.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

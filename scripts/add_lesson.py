@@ -23,7 +23,7 @@ KST = timezone(timedelta(hours=9))
 CATEGORIES = ROOT / "data" / "categories.json"
 REQUIRED = {
     "category": str, "source_name": str, "source_url": str, "source_title": str, "title": str,
-    "summary": str, "parts": list, "glossary": list, "questions": list,
+    "summary": str, "parts": list, "glossary": list, "quiz": list, "questions": list,
 }
 MARK = re.compile(r"\[\[([^\[\]]+)\]\]")
 
@@ -71,9 +71,19 @@ def check(lesson: dict) -> list[str]:
     if missing:
         problems.append("These marked items have no glossary entry: " + ", ".join(missing))
 
+    quiz = lesson["quiz"]
+    if len(quiz) != 5:
+        problems.append(f"There must be exactly 5 quiz items, not {len(quiz)}.")
+    for i, q in enumerate(quiz, 1):
+        opts = q.get("options")
+        if not q.get("question") or not q.get("explanation") or not isinstance(opts, list) or len(opts) != 4:
+            problems.append(f"Quiz item {i} needs question, explanation and exactly 4 options.")
+        elif not isinstance(q.get("answer"), int) or not 0 <= q["answer"] <= 3:
+            problems.append(f"Quiz item {i} needs answer = the index (0-3) of the correct option.")
+
     qs = lesson["questions"]
-    if len(qs) != 5:
-        problems.append(f"There must be exactly 5 questions, not {len(qs)}.")
+    if len(qs) != 3:
+        problems.append(f"There must be exactly 3 questions, not {len(qs)}.")
     for i, q in enumerate(qs, 1):
         if not q.get("question") or not q.get("follow_up"):
             problems.append(f"Question {i} needs question and follow_up.")
