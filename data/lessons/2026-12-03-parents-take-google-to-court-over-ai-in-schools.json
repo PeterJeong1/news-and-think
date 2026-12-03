@@ -1,0 +1,82 @@
+{
+  "id": "2026-12-03-parents-take-google-to-court-over-ai-in-schools",
+  "date": "2026-12-03",
+  "source_name": "ABC News",
+  "source_url": "https://abcnews.com/Technology/wireStory/google-faces-lawsuit-parents-ai-schools-138585906",
+  "source_title": "Google faces lawsuit from parents over AI in schools",
+  "title": "Parents Take Google to Court Over AI in Schools",
+  "summary": "Parents in the US are suing Google because they want AI removed from the tools students use at school. Some school districts and lawmakers are pushing back too.",
+  "parts": [
+    {
+      "heading": "Parents go to court",
+      "paragraphs": [
+        "Google is facing a growing [[backlash]] over its plan to put artificial intelligence into the tools that schools use every day. On Tuesday, parents from eight US states [[filed]] a [[class action lawsuit]] against the company in a [[federal court]] in Marshall, Texas.",
+        "The parents are not asking for money. Instead, they want the court to order Google to remove its Gemini AI technology from its education products. The case comes less than a month after Google said that students using its classroom software could only use its search engine if their school also [[opted in]] to AI.",
+        "The lawsuit uses strong words. It says Google is damaging young people's education and [[well-being]] in its race for market share and [[profits]]. It also reminds readers that Google once promised to live by the [[motto]] \"Don't Be Evil,\" and claims that the company now sees America's young people as nothing more than \"a business opportunity.\""
+      ]
+    },
+    {
+      "heading": "Why Google matters so much in classrooms",
+      "paragraphs": [
+        "Google is the biggest [[provider]] of [[education technology]] in American schools. Its cheap Chromebook laptops are used in about 80% of US classrooms, and apps such as Google Docs and Classroom have become an [[essential]] part of school life for students and teachers. According to the lawsuit, more than 150 million students around the world use Google products at school.",
+        "Google [[defends]] its tools. In a [[statement]], the company said they are designed to support learning, \"not maximize screen time or engagement.\" It said schools can control the technology in their classrooms, for example by managing [[access]], setting digital [[curfews]] and fighting distractions. Google added that its goal is to help students build understanding and [[critical thinking]] skills, and that it will [[review]] the claims in the lawsuit."
+      ]
+    },
+    {
+      "heading": "Schools and lawmakers push back",
+      "paragraphs": [
+        "In September, the two largest school [[districts]] in the US, New York and Los Angeles, announced that students would not be allowed to use [[generative AI]] for one year. Google says it is not possible to take AI out of its search products, so some schools are now looking at other search engines.",
+        "Los Angeles has gone further. At the start of the school year, it [[switched off]] Google's AI Mode on the laptops it gives to students, and last month it quietly turned off AI Overview, the AI-written summaries that appear in Google searches. Teachers and staff can still use them. The district's chief information officer, Jack Kelanic, said the district does not have to keep using Google's products if they do not match its [[priorities]]. People at the meeting applauded.",
+        "Some members of Congress have also asked the US government to [[investigate]] whether Google is stopping schools from limiting students' access to AI. In a letter, they [[accused]] the company of using its power as a search engine to push its AI tutoring tool, Guided Learning, onto millions of students' computers, and of treating young students like [[guinea pigs]] while it keeps improving the tool."
+      ]
+    }
+  ],
+  "glossary": [
+    { "word": "backlash", "pos": "noun", "definition": "a strong negative reaction from many people against something", "example": "The new school rule caused a backlash from students." },
+    { "word": "filed", "pos": "verb", "definition": "officially gave a legal document to a court to start a case", "example": "She filed a complaint against the company." },
+    { "word": "class action lawsuit", "pos": "noun", "definition": "a court case that a group of people bring together because they all have the same problem", "example": "Thousands of customers joined a class action lawsuit against the phone maker." },
+    { "word": "federal court", "pos": "noun", "definition": "a court of the national government in the US, not of one state", "example": "The case will be heard in a federal court." },
+    { "word": "opted in", "pos": "phrasal verb", "definition": "chose to take part in something", "example": "Our class opted in to the reading program." },
+    { "word": "well-being", "pos": "noun", "definition": "being healthy, happy and comfortable", "example": "Sleep is important for your well-being." },
+    { "word": "profits", "pos": "noun", "definition": "the money a business makes after paying all its costs", "example": "The shop's profits went up this year." },
+    { "word": "motto", "pos": "noun", "definition": "a short sentence that shows what a person or group believes in", "example": "Our school motto is \"Learn and grow.\"" },
+    { "word": "provider", "pos": "noun", "definition": "a company that gives or sells a service or product", "example": "We changed our internet provider." },
+    { "word": "education technology", "pos": "noun", "definition": "computers, apps and online tools used for teaching and learning", "example": "Tablets are a common kind of education technology." },
+    { "word": "essential", "pos": "adjective", "definition": "very important and necessary", "example": "Water is essential for life." },
+    { "word": "defends", "pos": "verb", "definition": "says that something is good or right when others criticize it", "example": "The coach defends his team after every loss." },
+    { "word": "statement", "pos": "noun", "definition": "an official message that a person or group gives to the public", "example": "The school made a statement about the new lunch menu." },
+    { "word": "access", "pos": "noun", "definition": "the right or chance to use something", "example": "Students have access to the library after school." },
+    { "word": "curfews", "pos": "noun", "definition": "rules that say a time when you must stop doing something or be at home", "example": "My parents set a curfew of 10 p.m." },
+    { "word": "critical thinking", "pos": "noun", "definition": "thinking carefully about information before you decide if it is true or good", "example": "Critical thinking helps you spot fake news." },
+    { "word": "review", "pos": "verb", "definition": "to look at something carefully again before deciding", "example": "The teacher will review my essay." },
+    { "word": "districts", "pos": "noun", "definition": "areas that a group of schools belongs to, managed together", "example": "Our city has three school districts." },
+    { "word": "generative AI", "pos": "noun", "definition": "AI that can create new text, pictures or sounds", "example": "He used generative AI to make a picture of a flying cat." },
+    { "word": "switched off", "pos": "phrasal verb", "definition": "turned something off so that it stops working", "example": "Please switch off your phone in class." },
+    { "word": "priorities", "pos": "noun", "definition": "the things that are most important to someone", "example": "Studying is one of my priorities this month." },
+    { "word": "investigate", "pos": "verb", "definition": "to try to find out the truth about something carefully", "example": "The police will investigate the accident." },
+    { "word": "accused", "pos": "verb", "definition": "said that someone did something wrong", "example": "He accused his brother of eating his cake." },
+    { "word": "guinea pigs", "pos": "idiom", "definition": "people used to test something new to see if it works", "example": "We felt like guinea pigs when the school tried a new timetable." }
+  ],
+  "questions": [
+    {
+      "question": "Google says its tools help students learn. The parents say Google only wants profit. Can a company truly help people and want to make money at the same time?",
+      "follow_up": "Think of an app or product you use. How does it help you, and how does it make money from you?"
+    },
+    {
+      "question": "Some lawmakers say students are being treated like guinea pigs. Is it okay to test new technology on young people if it might help them later? Who should decide?",
+      "follow_up": "Should students have a say in this, or only adults? Why?"
+    },
+    {
+      "question": "In Los Angeles, AI was turned off for students, but teachers can still use it. Is it fair to have different rules for young people and adults?",
+      "follow_up": "When does a different rule protect you, and when does it just feel unfair?"
+    },
+    {
+      "question": "If AI can give you an answer in seconds, why should we still learn to think for ourselves?",
+      "follow_up": "Think of something you learned the hard way. Would it mean the same to you if AI had done it for you?"
+    },
+    {
+      "question": "Imagine your school decides tomorrow: no AI for one year. Would you feel protected or held back? What does your answer tell you about what you value in learning?",
+      "follow_up": "What is one thing you never want a machine to do for you, and why?"
+    }
+  ]
+}

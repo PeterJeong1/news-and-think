@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News & Think — 영어 뉴스 읽고 생각하기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <h1 class="logo">News <span>&amp;</span> Think</h1>
+      <label class="picker">
+        <span class="sr-only">기사 고르기</span>
+        <select id="lesson-select" aria-label="기사 고르기"></select>
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <p class="status" id="status">기사를 불러오는 중…</p>
+
+    <article id="lesson" hidden>
+      <p class="meta" id="meta"></p>
+      <h2 class="title" id="title"></h2>
+      <p class="summary" id="summary"></p>
+      <p class="hint">형광펜 단어에 마우스를 올리거나 눌러 보세요. Hover over or tap a highlighted word to see what it means.</p>
+
+      <div id="parts"></div>
+
+      <section class="questions">
+        <h3>Let's Think &amp; Talk</h3>
+        <ol id="questions"></ol>
+      </section>
+
+      <p class="source" id="source"></p>
+    </article>
+  </main>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

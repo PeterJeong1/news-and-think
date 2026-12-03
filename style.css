@@ -1,0 +1,190 @@
+/*
+VOICE: a sharp, friendly study sheet for a teacher and one student.
+IDEA: a highlighted reading handout - hard words marked with a yellow highlighter pen.
+PICTURE: the article itself, with big blue part numbers and highlighter marks.
+COLOUR: white paper, near-black ink, electric blue accent, highlighter yellow.
+TYPE: Archivo (headlines), Source Sans 3 (reading), Noto Sans KR (Korean).
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1115);
+  --panel: light-dark(#f3f4f7, #181b22);
+  --ink: light-dark(#111318, #eef0f4);
+  --muted: light-dark(#5d6470, #a2a9b5);
+  --line: light-dark(#e2e4ea, #2a2f3a);
+  --blue: light-dark(#2340ff, #7d90ff);
+  --mark: light-dark(#fff27a, #5b5214);
+  --mark-hover: light-dark(#ffe53d, #776a18);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Source Sans 3", "Noto Sans KR", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Header */
+.site-header {
+  background: var(--ink);
+  color: var(--bg);
+  position: sticky; top: 0; z-index: 10;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap;
+}
+.logo {
+  margin: 0;
+  font: 800 1.35rem/1 "Archivo", "Noto Sans KR", sans-serif;
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--mark); }
+.picker select {
+  font: 600 0.95rem "Source Sans 3", "Noto Sans KR", sans-serif;
+  padding: 8px 12px; min-height: 40px;
+  border: 0; border-radius: 6px;
+  background: var(--bg); color: var(--ink);
+  max-width: min(60vw, 440px);
+}
+
+/* Lesson */
+main { padding-top: 36px; padding-bottom: 96px; }
+.status { color: var(--muted); }
+.meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 10px; font-family: "Noto Sans KR", sans-serif; }
+.meta a { color: var(--blue); font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; }
+.title {
+  font: 800 clamp(2rem, 5vw, 3.1rem)/1.05 "Archivo", sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+.summary { font-size: 1.15rem; color: var(--muted); margin: 0 0 20px; }
+.hint {
+  font-size: 0.92rem; font-family: "Noto Sans KR", sans-serif;
+  border-left: 4px solid var(--blue);
+  background: var(--panel); padding: 10px 14px; margin: 0;
+}
+.hint::before {
+  content: ""; display: inline-block; width: 26px; height: 12px;
+  background: var(--mark); margin-right: 8px; vertical-align: -1px; border-radius: 2px;
+}
+
+#parts { counter-reset: part; }
+.part {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.part > :not(h3) { grid-column: 2; }
+.part h3 {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  align-self: start;
+  margin: 0;
+  font: 800 3rem/0.9 "Archivo", sans-serif;
+  color: var(--blue);
+}
+.part h3 { font-size: 0; }
+.part h3::before {
+  counter-increment: part;
+  content: counter(part, decimal-leading-zero);
+  font-size: 2.6rem;
+}
+.part h4 {
+  margin: 0 0 12px;
+  font: 700 1.4rem/1.2 "Archivo", sans-serif;
+  letter-spacing: -0.01em;
+}
+.part p { font-size: 1.22rem; line-height: 1.75; margin: 0 0 16px; }
+.part p:last-child { margin-bottom: 0; }
+
+/* Highlighted glossary words */
+.w {
+  background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%);
+  padding: 0 2px;
+  cursor: help;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.w:hover, .w:focus-visible, .w.active {
+  background: var(--mark-hover);
+  outline: none;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.tip {
+  position: absolute; z-index: 50;
+  max-width: 320px;
+  background: var(--ink); color: var(--bg);
+  border-radius: 8px; padding: 12px 15px;
+  font-size: 1rem; line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  pointer-events: none;
+}
+.tip b { font: 700 1.08rem "Archivo", sans-serif; }
+.tip .pos { opacity: 0.65; font-style: italic; margin-left: 6px; font-size: 0.88rem; }
+.tip .def { display: block; margin-top: 4px; }
+.tip .ex { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); opacity: 0.85; font-style: italic; }
+
+/* Questions */
+.questions {
+  margin-top: 48px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 14px;
+  padding: 30px clamp(20px, 4vw, 36px);
+}
+.questions h3 {
+  margin: 0 0 20px;
+  font: 800 clamp(1.6rem, 4vw, 2.1rem)/1.1 "Archivo", sans-serif;
+  letter-spacing: -0.02em;
+}
+.questions ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.questions li {
+  counter-increment: q;
+  position: relative;
+  padding: 18px 0 18px 52px;
+  border-top: 1px solid rgba(255,255,255,0.28);
+  font-size: 1.18rem;
+}
+.questions li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #fff27a; color: #111318;
+  font: 800 1.05rem/36px "Archivo", sans-serif; text-align: center;
+}
+.questions .q { font-weight: 700; }
+.questions .follow { display: block; opacity: 0.85; font-size: 1.02rem; margin-top: 6px; }
+
+.source { margin-top: 28px; font-size: 0.92rem; color: var(--muted); }
+.source a { color: var(--blue); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .part { grid-template-columns: minmax(0, 1fr); }
+  .part > :not(h3) { grid-column: 1; }
+  .part h3 { grid-row: auto; margin-bottom: 6px; }
+  .part h3::before { font-size: 1.8rem; }
+  .part p { font-size: 1.12rem; }
+  .questions li { padding-left: 46px; font-size: 1.08rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w { transition: background-color 0.15s; }
+}
