@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -76,35 +76,27 @@
           <h2>Think &amp; Talk</h2>
           <ol id="questions"></ol>
         </section>
-        <p class="source" id="source"></p>
-        <canvas id="ink" aria-hidden="true"></canvas>
-      </article>
 
-      <aside class="memo" id="memo" hidden aria-label="Notes">
-        <div class="memo-head">
-          <strong>Notes</strong>
-          <span class="memo-saved" id="memo-saved"></span>
-          <button class="icon-btn" id="memo-close">Close</button>
-        </div>
-        <textarea id="memo-text" placeholder="Ideas from class, the student's answers, things to do next time…"></textarea>
-      </aside>
+        <section class="rating" id="rating">
+          <h2>Rate this story</h2>
+          <p class="rating-ask">How much did you like this story?</p>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Stars">
+            <button class="star" data-v="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+            <button class="star" data-v="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+            <button class="star" data-v="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+            <button class="star" data-v="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+            <button class="star" data-v="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+            <span class="star-word" id="star-word"></span>
+          </div>
+          <label class="rating-label" for="rating-comment">A short comment</label>
+          <textarea id="rating-comment" rows="3" maxlength="300" placeholder="What did you like? What was hard? (one or two sentences)"></textarea>
+          <p class="rating-saved" id="rating-saved"></p>
+        </section>
+        <p class="source" id="source"></p>
+      </article>
 
       <div class="toolbar" id="toolbar" role="toolbar" aria-label="Lesson tools">
         <button class="tb done-btn" id="btn-done">Mark as done</button>
-        <span class="tb-sep"></span>
-        <button class="tb" id="btn-pen" aria-pressed="false">Pen</button>
-        <div class="pen-tools" id="pen-tools" hidden>
-          <button class="tb tool" data-tool="pen" aria-pressed="true">Pen</button>
-          <button class="tb tool" data-tool="marker" aria-pressed="false">Highlighter</button>
-          <button class="tb tool" data-tool="eraser" aria-pressed="false">Eraser</button>
-          <button class="swatch" data-color="#111318" aria-label="Black" aria-pressed="false"></button>
-          <button class="swatch" data-color="#e03131" aria-label="Red" aria-pressed="true"></button>
-          <button class="swatch" data-color="#2340ff" aria-label="Blue" aria-pressed="false"></button>
-          <button class="tb" id="btn-undo">Undo</button>
-          <button class="tb" id="btn-clear">Clear all</button>
-        </div>
-        <span class="tb-sep"></span>
-        <button class="tb" id="btn-memo" aria-pressed="false">Notes</button>
       </div>
     </section>
   </main>
@@ -114,6 +106,6 @@
   </footer>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

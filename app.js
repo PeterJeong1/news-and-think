@@ -1,6 +1,6 @@
 // News & Think
 // Views (by location.hash):  ""  -> topics,  #cat-<key>  -> lessons in a topic,  #lesson-<id>  -> one lesson.
-// Progress, quiz answers, pen drawings and notes are kept in this browser (localStorage).
+// Progress, quiz answers and star ratings are kept in this browser (localStorage).
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -20,8 +20,6 @@
     if (on) d[id] = new Date().toISOString().slice(0, 10); else delete d[id];
     store.set("done", d);
   };
-  const hasMemo = (id) => !!(store.get("memo:" + id, "") || "").trim();
-  const hasInk = (id) => (store.get("ink:" + id, []) || []).length > 0;
 
   /* ---------- Data ---------- */
   let categories = [];
@@ -59,7 +57,7 @@
     for (const v of document.querySelectorAll(".view")) v.hidden = v.id !== "view-" + view;
     $("status").hidden = true;
     document.body.dataset.view = view;
-    if (view !== "lesson") { setPen(false); setMemo(false); hideTip(); }
+    if (view !== "lesson") hideTip();
     window.scrollTo(0, 0);
   }
 
@@ -153,8 +151,7 @@
     const done = isDone(l.id);
     const tags = [
       done ? `<span class="tag done">Done ✓</span>` : `<span class="tag todo">New</span>`,
-      hasMemo(l.id) ? `<span class="tag">Notes</span>` : "",
-      hasInk(l.id) ? `<span class="tag">Drawing</span>` : "",
+      getRating(l.id)?.stars ? `<span class="tag">${"★".repeat(getRating(l.id).stars)}</span>` : "",
     ].join("");
     return `<li><a class="row ${done ? "is-done" : ""}" href="#lesson-${esc(l.id)}">
         <span class="row-date"><b>${day(l.date).getDate()}</b>${esc(fmtDate(l.date, { month: "short" }))} · ${esc(fmtDate(l.date, { weekday: "short" }))}</span>
@@ -230,11 +227,9 @@
       ? `Source — this lesson is a summary of: <a href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_title || lesson.source_name)}</a> (${esc(lesson.source_name)})`
       : esc(lesson.source_name);
 
-    $("memo-text").value = store.get("memo:" + id, "");
-    $("memo-saved").textContent = "";
+    renderRating();
     updateDoneButton();
     show("lesson");
-    loadInk();
   }
 
   /* ---------- Quiz ---------- */
@@ -293,157 +288,52 @@
   }
   $("btn-done").addEventListener("click", () => { setDone(lessonId, !isDone(lessonId)); updateDoneButton(); });
 
-  /* ---------- Notes ---------- */
-  function setMemo(open) {
-    $("memo").hidden = !open;
-    $("btn-memo").setAttribute("aria-pressed", String(open));
-    document.body.classList.toggle("memo-open", open);
-    if (open) $("memo-text").focus();
+  /* ---------- Student rating (stars + short comment) ---------- */
+  const STAR_WORDS = ["", "Not for me", "It was OK", "Good", "Really good", "Loved it!"];
+  const getRating = (id) => store.get("rating:" + id, null);
+  function renderRating() {
+    const r = getRating(lessonId) || {};
+    paintStars(r.stars || 0);
+    $("rating-comment").value = r.comment || "";
+    $("rating-saved").textContent = r.stars || r.comment ? "Saved" : "";
   }
-  $("btn-memo").addEventListener("click", () => setMemo($("memo").hidden));
-  $("memo-close").addEventListener("click", () => setMemo(false));
-  let memoTimer;
-  $("memo-text").addEventListener("input", () => {
-    clearTimeout(memoTimer);
-    $("memo-saved").textContent = "Saving…";
-    memoTimer = setTimeout(() => {
-      const ok = store.set("memo:" + lessonId, $("memo-text").value);
-      $("memo-saved").textContent = ok ? "Saved" : "Not saved (check browser settings)";
-    }, 400);
-  });
-
-  /* ---------- Pen (drawing over the article) ---------- */
-  const canvas = $("ink");
-  const ctx = canvas.getContext("2d");
-  const article = $("lesson");
-  let strokes = [];
-  let history = [];
-  let tool = "pen";
-  let color = "#e03131";
-  let penOn = false;
-  let drawing = null;
-
-  const W = () => article.clientWidth;
-
-  function sizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(article.clientWidth * dpr);
-    canvas.height = Math.round(article.scrollHeight * dpr);
-    canvas.style.height = article.scrollHeight + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    redraw();
-  }
-
-  function drawStroke(s) {
-    const w = W();
-    ctx.save();
-    if (s.tool === "marker") { ctx.globalAlpha = 0.35; ctx.globalCompositeOperation = "multiply"; ctx.lineWidth = 18; ctx.strokeStyle = "#ffd400"; }
-    else { ctx.lineWidth = 3; ctx.strokeStyle = s.color; }
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.beginPath();
-    s.points.forEach(([x, y], i) => (i ? ctx.lineTo(x * w, y * w) : ctx.moveTo(x * w, y * w)));
-    if (s.points.length === 1) ctx.lineTo(s.points[0][0] * w + 0.1, s.points[0][1] * w);
-    ctx.stroke();
-    ctx.restore();
-  }
-  function redraw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const s of strokes) drawStroke(s);
-  }
-  function saveInk() { store.set("ink:" + lessonId, strokes); }
-  function loadInk() {
-    strokes = store.get("ink:" + lessonId, []) || [];
-    history = [];
-    requestAnimationFrame(sizeCanvas);
-  }
-  const snapshot = () => { history.push(JSON.stringify(strokes)); if (history.length > 40) history.shift(); };
-
-  function point(e) {
-    const r = canvas.getBoundingClientRect();
-    const w = W();
-    return [(e.clientX - r.left) / w, (e.clientY - r.top) / w];
-  }
-  function eraseAt(p) {
-    const w = W();
-    const before = strokes.length;
-    strokes = strokes.filter((s) => !s.points.some(([x, y]) => Math.hypot((x - p[0]) * w, (y - p[1]) * w) < 14));
-    if (strokes.length !== before) redraw();
-  }
-
-  canvas.addEventListener("pointerdown", (e) => {
-    if (!penOn) return;
-    e.preventDefault();
-    canvas.setPointerCapture(e.pointerId);
-    snapshot();
-    if (tool === "eraser") { drawing = { tool: "eraser" }; eraseAt(point(e)); return; }
-    drawing = { tool, color, points: [point(e)] };
-    strokes.push(drawing);
-    drawStroke(drawing);
-  });
-  canvas.addEventListener("pointermove", (e) => {
-    if (!drawing) return;
-    if (drawing.tool === "eraser") return eraseAt(point(e));
-    drawing.points.push(point(e));
-    redraw();
-  });
-  const endStroke = () => {
-    if (!drawing) return;
-    drawing = null;
-    saveInk();
-  };
-  canvas.addEventListener("pointerup", endStroke);
-  canvas.addEventListener("pointercancel", endStroke);
-
-  function setPen(on) {
-    penOn = on;
-    document.body.classList.toggle("pen-on", on);
-    $("btn-pen").setAttribute("aria-pressed", String(on));
-    $("btn-pen").textContent = on ? "Pen off" : "Pen";
-    $("pen-tools").hidden = !on;
-    if (on) hideTip();
-  }
-  $("btn-pen").addEventListener("click", () => setPen(!penOn));
-  for (const b of document.querySelectorAll(".tool")) {
-    b.addEventListener("click", () => {
-      tool = b.dataset.tool;
-      for (const t of document.querySelectorAll(".tool")) t.setAttribute("aria-pressed", String(t === b));
-    });
-  }
-  for (const b of document.querySelectorAll(".swatch")) {
-    b.style.background = b.dataset.color;
-    b.addEventListener("click", () => {
-      color = b.dataset.color;
-      for (const s of document.querySelectorAll(".swatch")) s.setAttribute("aria-pressed", String(s === b));
-      if (tool !== "pen") document.querySelector('.tool[data-tool="pen"]').click();
-    });
-  }
-  $("btn-undo").addEventListener("click", () => {
-    if (!history.length) return;
-    strokes = JSON.parse(history.pop());
-    redraw(); saveInk();
-  });
-  let clearArmed = null;
-  $("btn-clear").addEventListener("click", () => {
-    const b = $("btn-clear");
-    if (!clearArmed) {
-      b.textContent = "Tap again to clear";
-      b.classList.add("warn");
-      clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "Clear all"; b.classList.remove("warn"); }, 3000);
-      return;
+  function paintStars(n) {
+    for (const s of document.querySelectorAll(".star")) {
+      const v = Number(s.dataset.v);
+      s.classList.toggle("on", v <= n);
+      s.setAttribute("aria-checked", String(v === n));
     }
-    clearTimeout(clearArmed); clearArmed = null;
-    b.textContent = "Clear all"; b.classList.remove("warn");
-    snapshot(); strokes = []; redraw(); saveInk();
+    $("star-word").textContent = STAR_WORDS[n] || "";
+  }
+  function saveRating(patch, id = lessonId) {
+    const r = { ...(getRating(id) || {}), ...patch, date: new Date().toISOString().slice(0, 10) };
+    const ok = store.set("rating:" + id, r);
+    $("rating-saved").textContent = ok ? "Saved" : "Not saved (check browser settings)";
+  }
+  $("stars").addEventListener("click", (e) => {
+    const s = e.target.closest(".star");
+    if (!s) return;
+    const v = Number(s.dataset.v);
+    const cur = (getRating(lessonId) || {}).stars || 0;
+    const next = cur === v ? 0 : v;
+    paintStars(next);
+    saveRating({ stars: next });
   });
-  const ro = new ResizeObserver(() => { if (!$("view-lesson").hidden) sizeCanvas(); });
-  ro.observe(article);
+  $("stars").addEventListener("mouseover", (e) => { const s = e.target.closest(".star"); if (s) paintStars(Number(s.dataset.v)); });
+  $("stars").addEventListener("mouseleave", () => paintStars((getRating(lessonId) || {}).stars || 0));
+  let ratingTimer;
+  $("rating-comment").addEventListener("input", () => {
+    clearTimeout(ratingTimer);
+    $("rating-saved").textContent = "Saving…";
+    const id = lessonId, text = $("rating-comment").value.trim();
+    ratingTimer = setTimeout(() => saveRating({ comment: text }, id), 400);
+  });
 
   /* ---------- Word tooltips ---------- */
   const tip = $("tip");
   let pinned = null;
 
   function showTip(el) {
-    if (penOn) return;
     const g = glossary.get(el.dataset.key);
     if (!g) return;
     tip.innerHTML =
@@ -477,7 +367,7 @@
     pinned = el; el.classList.add("active");
     showTip(el);
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { hideTip(); setMemo(false); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("resize", hideTip);
 
   /* ---------- Router ---------- */
