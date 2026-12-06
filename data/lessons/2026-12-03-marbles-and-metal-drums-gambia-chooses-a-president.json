@@ -7,6 +7,7 @@
     "source_title":  "Gambians prepare to vote with marbles as president seeks a third term",
     "title":  "Marbles and Metal Drums: Gambia Chooses a President",
     "summary":  "Gambia is about to choose its president in an election where people vote by dropping marbles into drums. President Adama Barrow is expected to win a third term, but voters are worried about jobs, prices and limits on presidential power.",
+    "background":  "The Gambia is the smallest country on mainland Africa. Apart from a short coast on the Atlantic Ocean, it is surrounded by Senegal, and the Gambia River runs through the middle of it. It was a British [[colony]] until it became independent in 1965. In 1994, a young army officer, Yahya Jammeh, took power in a [[coup]] and then ruled the country for 22 years. About 2.7 million people live there today, and the capital city is Banjul.",
     "parts":  [
                   {
                       "heading":  "Gambia gets ready to vote",
@@ -40,6 +41,18 @@
                   }
               ],
     "glossary":  [
+                     {
+                         "word":  "colony",
+                         "pos":  "noun",
+                         "definition":  "a country or area that is ruled by another, more powerful country",
+                         "example":  "Many countries in Africa were once colonies of European countries."
+                     },
+                     {
+                         "word":  "coup",
+                         "pos":  "noun",
+                         "definition":  "when a group, often the army, takes power in a country suddenly and by force",
+                         "example":  "The president lost power after a coup last year."
+                     },
                      {
                          "word":  "head to the polls",
                          "pos":  "idiom",

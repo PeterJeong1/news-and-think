@@ -48,13 +48,25 @@ def check(lesson: dict) -> list[str]:
             problems.append(f"Part {i} needs a heading and at least one paragraph.")
 
     text = "\n".join(p for part in parts for p in part.get("paragraphs", []))
-    if text.count("[[") != text.count("]]"):
-        problems.append("Some [[ ]] brackets are not closed.")
     words = len(re.findall(r"[A-Za-z']+", MARK.sub(r"\1", text)))
     if not 400 <= words <= 720:
         problems.append(f"The article has {words} words; it should have 450-650.")
 
-    marked = [m.lower() for m in MARK.findall(text)]
+    background = lesson.get("background")
+    if background is not None:
+        if not isinstance(background, str) or not background.strip():
+            problems.append('"background" must be one paragraph of text, or left out.')
+            background = ""
+        else:
+            sentences = len(re.findall(r"[.!?](\s|$)", background))
+            bwords = len(re.findall(r"[A-Za-z']+", MARK.sub(r"\1", background)))
+            if not 3 <= sentences <= 6 or not 35 <= bwords <= 130:
+                problems.append(f'"background" should be 4-5 short sentences (now {sentences} sentences, {bwords} words).')
+    all_text = (background or "") + "\n" + text
+    if all_text.count("[[") != all_text.count("]]"):
+        problems.append("Some [[ ]] brackets are not closed.")
+
+    marked = [m.lower() for m in MARK.findall(all_text)]
     duplicates = sorted({m for m in marked if marked.count(m) > 1})
     if duplicates:
         problems.append("Mark only the first appearance of: " + ", ".join(duplicates))
@@ -111,7 +123,7 @@ def main() -> None:
         sys.exit(1)
 
     # Keep only glossary entries that are marked in the text, in order, without repeats.
-    text = "\n".join(p for part in lesson["parts"] for p in part["paragraphs"])
+    text = lesson.get("background", "") + "\n" + "\n".join(p for part in lesson["parts"] for p in part["paragraphs"])
     marked = {m.lower() for m in MARK.findall(text)}
     seen, glossary = set(), []
     for g in lesson["glossary"]:
@@ -123,6 +135,8 @@ def main() -> None:
     today = datetime.now(KST).strftime("%Y-%m-%d")
     lesson_id = f"{today}-{slugify(lesson['title'])}"
     out = {"id": lesson_id, "date": today, **{k: lesson[k] for k in REQUIRED}, "glossary": glossary}
+    if lesson.get("background"):
+        out["background"] = lesson["background"]
 
     dest = LESSONS_DIR / f"{lesson_id}.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

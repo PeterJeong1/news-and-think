@@ -38,12 +38,22 @@
   const fmtDate = (iso, opts) => day(iso).toLocaleDateString("en-US", opts);
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-  /* ---------- Breadcrumbs ---------- */
-  function crumbs(items) {
-    $("crumbs").innerHTML = items
-      .map((it) => (it.href ? `<a href="${esc(it.href)}">${esc(it.label)}</a>` : `<span>${esc(it.label)}</span>`))
-      .join('<span class="sep">/</span>');
+  /* ---------- Topic navigation bar ---------- */
+  function renderNav() {
+    $("topnav").innerHTML =
+      `<a href="#" data-key="">Home</a>` +
+      categories.map((c) => `<a href="#cat-${esc(c.key)}" data-key="${esc(c.key)}">${esc(c.name)}</a>`).join("");
   }
+  function navActive(key) {
+    for (const a of $("topnav").querySelectorAll("a")) {
+      if (a.dataset.key === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
+    const cur = $("topnav").querySelector("[aria-current]");
+    if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  const metaLine = (l) =>
+    `<span class="meta-line">${esc(fmtDate(l.date, { day: "numeric", month: "short" }))}<span class="bar"></span>${esc(l.source_name)}${
+      isDone(l.id) ? ` <span class="tag done">Done ✓</span>` : ` <span class="tag todo">New</span>`}</span>`;
 
   function show(view) {
     for (const v of document.querySelectorAll(".view")) v.hidden = v.id !== "view-" + view;
@@ -55,20 +65,33 @@
 
   /* ---------- Home ---------- */
   function renderHome() {
-    crumbs([]);
+    navActive("");
     document.title = "News & Think";
     const done = lessons.filter((l) => isDone(l.id)).length;
     $("hero-stats").innerHTML =
-      `<span><b>${lessons.length}</b> ${lessons.length === 1 ? "lesson" : "lessons"}</span><span><b>${done}</b> done</span><span><b>${lessons.length - done}</b> to go</span>`;
+      `<span><b>${lessons.length}</b>${lessons.length === 1 ? "lesson" : "lessons"}</span><span><b>${done}</b>done</span><span><b>${lessons.length - done}</b>to go</span>`;
 
     const next = lessons.find((l) => !isDone(l.id));
     $("latest").innerHTML = next
-      ? `<a class="latest-card" href="#lesson-${esc(next.id)}" style="--c:${esc(catOf(next.category).color)}">
-           <span class="latest-label">Up next · ${esc(catOf(next.category).name)}</span>
-           <span class="latest-title">${esc(next.title)}</span>
-           <span class="latest-meta">${esc(fmtDate(next.date, { weekday: "short", month: "long", day: "numeric" }))} · ${esc(next.source_name)}</span>
+      ? `<a class="lead-card" href="#lesson-${esc(next.id)}" style="--c:${esc(catOf(next.category).color)}">
+           <span class="label">Up next · ${esc(catOf(next.category).name)}</span>
+           <span class="lead-title">${esc(next.title)}</span>
+           <p class="lead-sum">${esc(next.summary || "")}</p>
+           ${metaLine(next)}
+           <span class="lead-go">Start reading →</span>
          </a>`
       : lessons.length ? `<p class="all-done">You have finished every lesson. New stories are on the way!</p>` : "";
+
+    $("story-grid").innerHTML = lessons
+      .filter((l) => l !== next)
+      .slice(0, 8)
+      .map((l) => `<a class="story ${isDone(l.id) ? "is-done" : ""}" href="#lesson-${esc(l.id)}" style="--c:${esc(catOf(l.category).color)}">
+          <span class="label">${esc(catOf(l.category).name)}</span>
+          <span class="story-title">${esc(l.title)}</span>
+          <span class="story-sum">${esc(l.summary || "")}</span>
+          ${metaLine(l)}
+        </a>`)
+      .join("");
 
     $("cat-grid").innerHTML = categories
       .map((c) => {
@@ -95,14 +118,15 @@
   function renderCategory(key) {
     currentCat = key;
     const c = catOf(key);
-    crumbs([{ label: "Topics", href: "#" }, { label: c.name }]);
+    navActive(key);
     document.title = `${c.name} — News & Think`;
     const all = lessons.filter((l) => l.category === key);
     const d = all.filter((l) => isDone(l.id)).length;
 
     $("cat-head").style.setProperty("--c", c.color);
     $("cat-head").innerHTML =
-      `<h1>${esc(c.name)}</h1>
+      `<span class="label">Topic</span>
+       <h1>${esc(c.name)}</h1>
        <p>${esc(c.blurb)} · <b>${d} of ${plural(all.length, "lesson")} done</b></p>
        <span class="cat-progress big"><span style="width:${all.length ? (d / all.length) * 100 : 0}%"></span></span>`;
 
@@ -133,11 +157,11 @@
       hasInk(l.id) ? `<span class="tag">Drawing</span>` : "",
     ].join("");
     return `<li><a class="row ${done ? "is-done" : ""}" href="#lesson-${esc(l.id)}">
-        <span class="row-date"><b>${day(l.date).getDate()}</b>${esc(fmtDate(l.date, { weekday: "short" }))}</span>
+        <span class="row-date"><b>${day(l.date).getDate()}</b>${esc(fmtDate(l.date, { month: "short" }))} · ${esc(fmtDate(l.date, { weekday: "short" }))}</span>
         <span class="row-body">
           <span class="row-title">${esc(l.title)}</span>
           <span class="row-sum">${esc(l.summary || "")}</span>
-          <span class="row-meta">${esc(l.source_name)} ${tags}</span>
+          <span class="meta-line">${esc(l.source_name)} ${tags}</span>
         </span>
       </a></li>`;
   }
@@ -173,18 +197,20 @@
     }
     lessonId = id;
     const c = catOf(entry.category);
-    crumbs([{ label: "Topics", href: "#" }, { label: c.name, href: "#cat-" + c.key }, { label: fmtDate(lesson.date, { month: "short", day: "numeric" }) }]);
+    navActive(c.key);
     document.title = `${lesson.title} — News & Think`;
 
     glossary = new Map((lesson.glossary || []).map((g) => [g.word.toLowerCase(), g]));
-    const dateText = fmtDate(lesson.date, { weekday: "short", month: "long", day: "numeric", year: "numeric" });
+    const dateText = fmtDate(lesson.date, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
     $("meta").innerHTML =
-      `<span class="pill" style="--c:${esc(c.color)}">${esc(c.name)}</span> ${esc(dateText)} · Source: ` +
-      (lesson.source_url ? `<a href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_name)}</a>` : esc(lesson.source_name));
+      `<a class="label" href="#cat-${esc(c.key)}" style="--c:${esc(c.color)}">${esc(c.name)}</a><span class="bar"></span>${esc(dateText)}<span class="bar"></span>` +
+      (lesson.source_url ? `<a class="src" href="${esc(lesson.source_url)}" target="_blank" rel="noopener">${esc(lesson.source_name)}</a>` : esc(lesson.source_name));
     $("title").textContent = lesson.title;
     $("summary").textContent = lesson.summary || "";
+    $("background").hidden = !lesson.background;
+    $("background-text").innerHTML = lesson.background ? renderParagraph(lesson.background) : "";
     $("parts").innerHTML = lesson.parts
-      .map((p) => `<section class="part"><h3></h3><h4>${esc(p.heading)}</h4>${p.paragraphs.map((t) => `<p>${renderParagraph(t)}</p>`).join("")}</section>`)
+      .map((p) => `<section class="part"><h2>${esc(p.heading)}</h2>${p.paragraphs.map((t) => `<p>${renderParagraph(t)}</p>`).join("")}</section>`)
       .join("");
 
     quiz = lesson.quiz || [];
@@ -472,6 +498,7 @@
       return;
     }
     lessons.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    renderNav();
     window.addEventListener("hashchange", route);
     route();
   }

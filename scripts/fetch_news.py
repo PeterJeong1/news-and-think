@@ -24,7 +24,8 @@ LESSONS_DIR = ROOT / "data" / "lessons"
 FEEDS = {
     "BBC News": [
         "https://feeds.bbci.co.uk/news/world/rss.xml",
-        "https://feeds.bbci.co.uk/news/politics/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+        "https://feeds.bbci.co.uk/news/education/rss.xml",
         "https://feeds.bbci.co.uk/news/business/rss.xml",
         "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
         "https://feeds.bbci.co.uk/news/technology/rss.xml",

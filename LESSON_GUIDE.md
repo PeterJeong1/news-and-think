@@ -2,7 +2,13 @@
 
 This repository is a static site (GitHub Pages) where a teacher and a 13-year-old Korean student
 (first year of middle school, reading above grade level) read a news story in English together and
-then do a 5-question quiz and discuss three thinking questions. Your job is to add **one** new lesson, following every step below.
+then do a 5-question quiz and discuss three thinking questions. Your job is to add new lessons, following every step below.
+Unless you were told otherwise, do a **full update**: add exactly one new lesson for **every** topic in
+`data/categories.json` (see section 6).
+
+The student lives in Korea. When there is a good story about Korea, Koreans abroad, K-culture, or a world
+issue that clearly affects Korea, prefer it. Aim for about two or three Korea-related lessons in each full
+update, never forced: a strong story that suits the student always beats a weak Korea link.
 
 ## 1. Find candidate stories
 
@@ -48,9 +54,28 @@ detail. Read the full article. If you cannot read it, choose another one.
   word harder than the one being explained, and it matches the meaning used in this article. The
   `example` is a new short sentence, not taken from the article. The `pos` is a short label such as
   noun, verb, adjective, adverb, phrasal verb or idiom.
-- **Category:** pick the one key from `data/categories.json` that fits best: world, politics,
-  economy, science, environment, health, sports or culture. If you were asked for a category, choose a
-  story that fits it. Over time, try to cover all the categories.
+- **Background (for stories that need it):** if the story happens outside Korea and a Korean 13-year-old
+  probably lacks the background to follow it (a foreign country, its history, its system of government,
+  a local custom or institution), add a `background` field: one paragraph of 4-5 short sentences in
+  easier English than the article (about CEFR A2-B1). Explain only what the student needs to understand
+  this story: where the place is, what kind of country or system it is, and the key history. Use only
+  well-established facts (geography, history, how a system works) and recent facts that the article
+  itself gives. Never guess numbers or dates; leave out anything you are not sure of. You may mark up to
+  three hard words with `[[ ]]`, but not words that are also marked in the article. Leave the field out
+  for stories that need no background, such as most science, health and sport stories.
+- **Category:** pick the one key from `data/categories.json` that fits best: world, economy, science,
+  internet, environment, animals, health, school, sports or culture. If you were asked for a category,
+  choose a story that fits it. The meaning of each key:
+  - world: important events and people around the world (including politics, told simply)
+  - economy: money, work, prices, companies
+  - science: science discoveries, space, AI and new technology
+  - internet: social media, YouTube and TikTok, online safety, gaming online, fake news, digital life
+  - environment: climate, energy, pollution, the future of the planet
+  - animals: wild animals, pets, nature, endangered species, animal rescue
+  - health: body, mind, food, sleep, everyday life
+  - school: schools, exams, rules such as phone bans, and the lives of teenagers around the world
+  - sports: sport stories, especially the human side
+  - culture: music, film, games, books, art and K-culture
 - **Summary:** one or two simple sentences about what the story is about.
 - **Title:** your own clear headline.
 - **Quiz:** exactly 5 multiple-choice comprehension questions in simple English, as
@@ -79,6 +104,7 @@ Write the lesson as JSON to a new file, `data/lessons/new.json`, with exactly th
   "source_title": "Original headline",
   "title": "Your headline",
   "summary": "...",
+  "background": "Optional. 4-5 short sentences, only for stories that need it.",
   "parts": [ { "heading": "...", "paragraphs": ["...", "..."] } ],
   "glossary": [ { "word": "drought", "pos": "noun", "definition": "...", "example": "..." } ],
   "quiz": [ { "question": "...", "options": ["...", "...", "...", "..."], "answer": 2, "explanation": "..." } ],
@@ -103,3 +129,17 @@ If `data/lessons.json` still lists the sample lesson `sample-teen-sleep`, remove
 Commit only the files under `data/`, with the message `New lesson: <title>`, and push to `main`.
 GitHub Pages publishes the site from `main`. Finally, report the lesson's title, its source and the
 three questions.
+
+## 6. Full update: one lesson for every topic
+
+1. Run `python3 scripts/fetch_news.py list` once. For each topic in `data/categories.json`, pick one
+   story that fits it, following steps 1-2. Use a different story for every topic, and none that is
+   already used. Keep the Korea-related goal at the top of this guide in mind across the whole set.
+2. If the feed list has nothing good for a topic, search reliable English news sites (BBC, ABC, Reuters,
+   AP, The Guardian, NPR, Arirang, The Korea Herald, Yonhap English) for a story from the last 7 days.
+   Only if there is still nothing suitable, skip that topic and say so in your report.
+3. Write and save each lesson with steps 3-4, using a new `data/lessons/new.json` each time, and run
+   `add_lesson.py` after each one until it passes.
+4. When every lesson has passed, make **one** commit of the files under `data/` with the message
+   `New lessons: <YYYY-MM-DD>` and push it to `main`. Then report, for every lesson: its topic, title
+   and source, and whether it has a background paragraph.

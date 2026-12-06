@@ -6,34 +6,37 @@
   <title>News & Think</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="#">News <span>&amp;</span> Think</a>
-      <nav class="crumbs" id="crumbs" aria-label="You are here"></nav>
+    <div class="wrap masthead">
+      <a class="logo" href="#">NEWS <span>&amp;</span> THINK</a>
     </div>
+    <nav class="topnav" aria-label="Topics">
+      <div class="wrap topnav-inner" id="topnav"></div>
+    </nav>
   </header>
 
   <main id="main">
     <p class="wrap status" id="status">Loading…</p>
 
-    <!-- Landing: topics -->
-    <section id="view-home" class="view" hidden>
-      <div class="hero">
-        <div class="wrap">
-          <h1 class="hero-title">Read the news.<br>Think for yourself.</h1>
-          <p class="hero-sub">Real stories from BBC, ABC and more. Read them together, test yourself, and talk about what they mean. Pick a topic to start.</p>
-          <div class="hero-stats" id="hero-stats"></div>
-        </div>
+    <!-- Home -->
+    <section id="view-home" class="view wrap" hidden>
+      <p class="strap">Read the news. Think for yourself.</p>
+      <div class="home-top">
+        <div class="lead" id="latest"></div>
+        <aside class="progress-box">
+          <h2 class="box-title">Your progress</h2>
+          <div class="stats" id="hero-stats"></div>
+          <p class="progress-note">Real stories from BBC, ABC and more. Read them together, test yourself, and talk about what they mean.</p>
+        </aside>
       </div>
-      <div class="wrap">
-        <div class="latest" id="latest"></div>
-        <h2 class="section-title">Topics</h2>
-        <div class="cat-grid" id="cat-grid"></div>
-      </div>
+      <h2 class="section-title">Latest stories</h2>
+      <div class="story-grid" id="story-grid"></div>
+      <h2 class="section-title">Topics</h2>
+      <div class="cat-grid" id="cat-grid"></div>
     </section>
 
     <!-- Topic: lessons by date -->
@@ -51,14 +54,18 @@
     <section id="view-lesson" class="view" hidden>
       <article id="lesson" class="wrap lesson">
         <p class="meta" id="meta"></p>
-        <h2 class="title" id="title"></h2>
+        <h1 class="title" id="title"></h1>
         <p class="summary" id="summary"></p>
         <p class="hint">Hover over or tap a highlighted word to see what it means.</p>
+        <aside class="background" id="background" hidden>
+          <span class="label">Background · Before you read</span>
+          <p id="background-text"></p>
+        </aside>
         <div id="parts"></div>
 
         <section class="quiz" id="quiz-box">
           <div class="quiz-head">
-            <h3>Quick Quiz</h3>
+            <h2>Quick Quiz</h2>
             <span class="quiz-score" id="quiz-score"></span>
             <button class="icon-btn" id="quiz-reset">Try again</button>
           </div>
@@ -66,7 +73,7 @@
         </section>
 
         <section class="questions">
-          <h3>Think &amp; Talk</h3>
+          <h2>Think &amp; Talk</h2>
           <ol id="questions"></ol>
         </section>
         <p class="source" id="source"></p>
@@ -102,7 +109,11 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="wrap">News &amp; Think · Lessons are summaries of real news stories. Each lesson links to its original article.</div>
+  </footer>
+
   <div class="tip" id="tip" role="tooltip" hidden></div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
