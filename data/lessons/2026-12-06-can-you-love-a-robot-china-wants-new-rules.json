@@ -1,0 +1,204 @@
+{
+  "id": "2026-12-06-can-you-love-a-robot-china-wants-new-rules",
+  "date": "2026-12-06",
+  "category": "science",
+  "source_name": "BBC News",
+  "source_url": "https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o",
+  "source_title": "China seeks to regulate relationships between humans and robots",
+  "title": "Can You Love a Robot? China Wants New Rules",
+  "summary": "China has proposed rules to stop people becoming too emotionally attached to human-like robots. The robots would have to remind users that they are not human.",
+  "parts": [
+    {
+      "heading": "Robots that must say \"I am not human\"",
+      "paragraphs": [
+        "China has suggested new rules to stop people from falling in love with robots. The plan comes from the country's Information Ministry, known as MIIT, which wants to [[curb]] what it calls \"excessive emotional companionship\". Under the plan, [[humanoid]] robots would have to keep reminding users that they are not, in fact, human. Users would also have to give their [[consent]] before any physical contact between them and a robot begins.",
+        "MIIT said the robot industry had gone a long time without a single, strict set of [[ethical]] standards. It warned that unhealthy emotional bonds between humans and robots [[threaten]] people's [[dignity]] and their physical and mental [[well-being]]."
+      ]
+    },
+    {
+      "heading": "Robots that look and feel real",
+      "paragraphs": [
+        "China is the world's largest maker of humanoid machines, and it expects to produce more than 100,000 of them this year. It says that efforts to control robots around the world are still [[fragmented]].",
+        "Earlier this year, the Chinese company UBTech got attention around the world when it showed a very realistic humanoid robot. It had [[silicone]] skin, eyes that could show feelings, and more than 20 emotional states. There were both female and male versions, and the life-size robots looked young. Buyers could even choose how their robot looked.",
+        "This led to worries that such robots could one day replace real-life close relationships. However, the new plans will also cover robots used for everyday, friendly contact. The proposals will be shared with the public for [[feedback]] before any decision."
+      ]
+    },
+    {
+      "heading": "Helpful, but not too close",
+      "paragraphs": [
+        "The ministry says humanoid robots are \"rapidly\" entering Chinese homes, where they help with caring for elderly people, medical needs and looking after children. It says today's standards do not consider what makes humanoid robots special, such as their human-like way of talking, the way they [[imitate]] emotions, and their use in high-risk situations like elderly care.",
+        "If the rules are approved, robots will have a \"one-click\" button to turn off their emotional modes. This is meant to stop users from becoming \"emotionally [[dependent]]\" on a robot. At the same time, MIIT accepts that robots can be good company, especially for older people. It says basic safety and companionship [[functions]] must stay free, so that everyone can use them."
+      ]
+    },
+    {
+      "heading": "Earlier rules on AI friends",
+      "paragraphs": [
+        "This is not China's first step. A few months ago, it [[cracked down on]] relationships with AI, also because of the risk of emotional dependence. Those rules came into force in July. They cover apps made to act as AI friends, boyfriends or girlfriends, but also any [[large language model]] that copies the way humans talk.",
+        "The rules were made especially to protect children. Children under 14 need their parents' permission to use any AI that talks like a human, and everyone under 18 is banned from virtual partners and any other online \"intimate relationship\"."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "curb",
+      "pos": "verb",
+      "definition": "to control or limit something bad",
+      "example": "The school wants to curb phone use during lessons."
+    },
+    {
+      "word": "humanoid",
+      "pos": "adjective",
+      "definition": "looking or acting like a human",
+      "example": "The humanoid robot can walk up stairs."
+    },
+    {
+      "word": "consent",
+      "pos": "noun",
+      "definition": "permission to do something",
+      "example": "You need your parents' consent to go on the school trip."
+    },
+    {
+      "word": "ethical",
+      "pos": "adjective",
+      "definition": "about what is morally right and wrong",
+      "example": "Is it ethical to test new products on animals?"
+    },
+    {
+      "word": "threaten",
+      "pos": "verb",
+      "definition": "to be likely to harm or damage something",
+      "example": "Rising seas threaten many small islands."
+    },
+    {
+      "word": "dignity",
+      "pos": "noun",
+      "definition": "the feeling of being respected and valued as a person",
+      "example": "Older people should be treated with dignity."
+    },
+    {
+      "word": "well-being",
+      "pos": "noun",
+      "definition": "the state of being healthy and happy",
+      "example": "Sleep is important for students' well-being."
+    },
+    {
+      "word": "fragmented",
+      "pos": "adjective",
+      "definition": "broken into separate parts that do not work together",
+      "example": "The country's internet rules are fragmented and confusing."
+    },
+    {
+      "word": "silicone",
+      "pos": "noun",
+      "definition": "a soft, rubber-like material used in many products",
+      "example": "This phone case is made of silicone."
+    },
+    {
+      "word": "feedback",
+      "pos": "noun",
+      "definition": "people's opinions about something, given to help improve it",
+      "example": "The teacher asked for feedback on the new project."
+    },
+    {
+      "word": "imitate",
+      "pos": "verb",
+      "definition": "to copy the way someone or something acts or sounds",
+      "example": "My little brother likes to imitate famous singers."
+    },
+    {
+      "word": "dependent",
+      "pos": "adjective",
+      "definition": "needing someone or something too much to live or feel okay",
+      "example": "Some people become dependent on their phones."
+    },
+    {
+      "word": "functions",
+      "pos": "noun",
+      "definition": "the jobs or actions that a machine can do",
+      "example": "This watch has many functions, including a step counter."
+    },
+    {
+      "word": "cracked down on",
+      "pos": "phrasal verb",
+      "definition": "started dealing with a problem in a much stricter way",
+      "example": "The city cracked down on illegal parking."
+    },
+    {
+      "word": "large language model",
+      "pos": "noun",
+      "definition": "a type of AI that learns from huge amounts of text so it can write and talk like a person",
+      "example": "Many chatbots are built on a large language model."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main purpose of China's new robot rules?",
+      "options": [
+        "To make robots cheaper",
+        "To stop people becoming too emotionally attached to robots",
+        "To ban robots from homes",
+        "To help robots win sports competitions"
+      ],
+      "answer": 1,
+      "explanation": "MIIT wants to curb \"excessive emotional companionship\" between people and robots."
+    },
+    {
+      "question": "How many humanoid machines does China expect to produce this year?",
+      "options": [
+        "More than 100,000",
+        "About 20",
+        "About 14,000",
+        "Exactly 1 million"
+      ],
+      "answer": 0,
+      "explanation": "China expects to produce over 100,000 units this year."
+    },
+    {
+      "question": "What would the \"one-click\" function do?",
+      "options": [
+        "Order new parts for the robot",
+        "Call a doctor",
+        "Turn off the robot's emotional modes",
+        "Change the robot's appearance"
+      ],
+      "answer": 2,
+      "explanation": "The button would disable emotional modes so users do not become emotionally dependent."
+    },
+    {
+      "question": "In the article, what does \"curb\" mean?",
+      "options": [
+        "To build",
+        "To praise",
+        "To sell",
+        "To control or limit"
+      ],
+      "answer": 3,
+      "explanation": "MIIT wants to curb, or limit, excessive emotional companionship."
+    },
+    {
+      "question": "Why does MIIT want basic companionship functions to stay free?",
+      "options": [
+        "Because robots are too expensive to sell",
+        "Because robots can be good company, especially for older people",
+        "Because companies asked for it",
+        "Because children use robots most"
+      ],
+      "answer": 1,
+      "explanation": "MIIT recognises the benefits of companionship, especially for the elderly, and wants it accessible without payment barriers."
+    }
+  ],
+  "questions": [
+    {
+      "question": "China wants robots to keep reminding people that they are not human. If a robot is kind to you and makes you feel better, does it matter that its feelings are not real?",
+      "follow_up": "Think of a favourite toy, game character or pet. Were your feelings for it real even if it could not feel the same way?"
+    },
+    {
+      "question": "Robots could help lonely elderly people. Is it a good thing that machines can keep people company, or does it mean the rest of us are not doing our job?",
+      "follow_up": "Who in your life could you spend more time with? What stops you?"
+    },
+    {
+      "question": "China bans under-18s from AI boyfriends and girlfriends. Should governments decide what kind of relationships people can have with technology, or should people be free to choose?",
+      "follow_up": "Is there a different answer for children and adults? Where would you draw the line, and why?"
+    }
+  ]
+}

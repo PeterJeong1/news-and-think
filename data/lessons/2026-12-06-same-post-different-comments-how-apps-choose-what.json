@@ -1,0 +1,203 @@
+{
+  "id": "2026-12-06-same-post-different-comments-how-apps-choose-what",
+  "date": "2026-12-06",
+  "category": "internet",
+  "source_name": "BBC News",
+  "source_url": "https://www.bbc.co.uk/news/articles/cwn70dlxn31vo",
+  "source_title": "Why two people can see totally different social media comments",
+  "title": "Same Post, Different Comments: How Apps Choose What You See",
+  "summary": "On apps like Instagram and Facebook, two people can see very different comments under the same post. Experts explain why this happens and why it matters.",
+  "parts": [
+    {
+      "heading": "Two phones, two different worlds",
+      "paragraphs": [
+        "Giulia de Oliveira Camargo, a social media [[consultant]] who lives in Barcelona, was watching an Instagram video of a trans woman talking about how hard her life was. Her partner had sent her the video. Then she noticed something strange: the comments she saw were very different from the ones on his account. Under her version, people were kind and supportive. Under his, men were attacking trans people.",
+        "Camargo has worked in social media for 10 years. She knew comments were [[ranked]], for example by showing people you follow first. But she had not expected the whole tone to be different. \"It shows completely different realities,\" she said."
+      ]
+    },
+    {
+      "heading": "The conversation is personalised too",
+      "paragraphs": [
+        "On some platforms, such as Instagram and Facebook, users can be shown different comments, often based on what the site thinks is [[relevant]] to them. Matt Navarra, a social media consultant, says Instagram, X, YouTube and Facebook all rank comments. He explains that people are used to [[personalised]] [[feeds]], but many do not realise that the conversation under a post can be personalised as well. So a comment section can look like a [[neutral]] picture of public opinion, while the platform is really choosing which opinions you see first.",
+        "A [[spokesperson]] for Meta, which owns Instagram and Facebook, said its AI system shows comments in order of relevance to each user, based on things like how popular a comment is and the user's recent activity. Users can choose options such as \"most recent\", but there seems to be no way for everyone to see the same set of comments."
+      ]
+    },
+    {
+      "heading": "Testing it with two accounts",
+      "paragraphs": [
+        "Nika Kotláriková, a [[marketer]] in Slovakia, tested this herself. On one account she liked political posts that matched her own views, and on another she liked posts with the opposite view. The same posts then showed the same comments, but in a different order. She believes platforms either show you comments you agree with, or comments that make you angry, because both make you more likely to comment. This keeps you on the app longer, which helps their numbers for [[advertisers]].",
+        "Noah Hallett, a consultant in Lisbon, noticed that he mostly saw comments from men, while his wife mostly saw comments from women, especially on political posts and women's rights. He says his trust in social media has gone down a lot."
+      ]
+    },
+    {
+      "heading": "Why it matters",
+      "paragraphs": [
+        "Navarra says comments are a form of [[social proof]]. People look at them to judge whether something is popular, [[controversial]], [[credible]] or funny. This means two people can see the same post and leave with completely different ideas about what \"everyone else\" thinks, which matters most for politics, news and public figures.",
+        "Hilda Burke, a [[psychotherapist]], says it can feel [[sinister]], but it may simply be an [[extension]] of the content we are already shown. She thinks companies should clearly label comment sections that are chosen for each person. As Navarra puts it, the platform is not changing what people said; \"it's influencing which voices you hear the loudest.\""
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "consultant",
+      "pos": "noun",
+      "definition": "a person whose job is to give expert advice to companies or people",
+      "example": "The school hired a consultant to improve its website."
+    },
+    {
+      "word": "ranked",
+      "pos": "verb",
+      "definition": "put in order, from most important to least important",
+      "example": "The songs were ranked by how many people listened to them."
+    },
+    {
+      "word": "relevant",
+      "pos": "adjective",
+      "definition": "connected to what you are interested in or talking about",
+      "example": "Please only ask questions that are relevant to the lesson."
+    },
+    {
+      "word": "personalised",
+      "pos": "adjective",
+      "definition": "made or chosen for one particular person",
+      "example": "The app gives you a personalised list of songs."
+    },
+    {
+      "word": "feeds",
+      "pos": "noun",
+      "definition": "the lists of posts and videos that an app shows you as you scroll",
+      "example": "My feed is full of cat videos."
+    },
+    {
+      "word": "neutral",
+      "pos": "adjective",
+      "definition": "not taking any side",
+      "example": "A referee must stay neutral during the game."
+    },
+    {
+      "word": "spokesperson",
+      "pos": "noun",
+      "definition": "a person who speaks officially for a company or group",
+      "example": "A spokesperson for the team said the player was not badly hurt."
+    },
+    {
+      "word": "marketer",
+      "pos": "noun",
+      "definition": "a person whose job is to make people want to buy a product",
+      "example": "The marketer used funny videos to sell the new snack."
+    },
+    {
+      "word": "advertisers",
+      "pos": "noun",
+      "definition": "companies that pay to show their ads to people",
+      "example": "Advertisers want their ads in front of young viewers."
+    },
+    {
+      "word": "social proof",
+      "pos": "noun",
+      "definition": "the idea that people decide what is good or right by looking at what others do or say",
+      "example": "A long line outside a restaurant is a kind of social proof."
+    },
+    {
+      "word": "controversial",
+      "pos": "adjective",
+      "definition": "causing a lot of argument because people strongly disagree",
+      "example": "The new school rule was controversial among parents."
+    },
+    {
+      "word": "credible",
+      "pos": "adjective",
+      "definition": "able to be believed or trusted",
+      "example": "Use credible websites for your homework."
+    },
+    {
+      "word": "psychotherapist",
+      "pos": "noun",
+      "definition": "a person trained to help people with problems of the mind and feelings by talking with them",
+      "example": "She saw a psychotherapist to deal with stress."
+    },
+    {
+      "word": "sinister",
+      "pos": "adjective",
+      "definition": "seeming harmful or evil in a secret way",
+      "example": "There was something sinister about the empty house."
+    },
+    {
+      "word": "extension",
+      "pos": "noun",
+      "definition": "something that continues or adds to something that already exists",
+      "example": "The new game is an extension of the old story."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main point of the article?",
+      "options": [
+        "Instagram is deleting all political comments",
+        "Two people can see different comments under the same post",
+        "Comments are always shown in time order",
+        "Only businesses can read comments"
+      ],
+      "answer": 1,
+      "explanation": "Platforms rank comments for each user, so people can see a different version of the conversation."
+    },
+    {
+      "question": "How did Nika Kotláriková test the comment sections?",
+      "options": [
+        "She asked Meta for the rules",
+        "She wrote fake comments",
+        "She used two accounts that liked opposite political views",
+        "She stopped using social media"
+      ],
+      "answer": 2,
+      "explanation": "She liked posts with one view on one account and the opposite view on another."
+    },
+    {
+      "question": "How long has Giulia de Oliveira Camargo worked in social media?",
+      "options": [
+        "10 years",
+        "Four months",
+        "Six months",
+        "20 years"
+      ],
+      "answer": 0,
+      "explanation": "She says she has worked in social media for 10 years."
+    },
+    {
+      "question": "What does \"social proof\" mean in the article?",
+      "options": [
+        "A legal document from a company",
+        "A test to prove you are not a robot",
+        "A way to delete comments",
+        "Using what others say to judge if something is popular or credible"
+      ],
+      "answer": 3,
+      "explanation": "Navarra says people look at comments to judge whether something is popular, controversial or credible."
+    },
+    {
+      "question": "According to Kotláriková, why do platforms show some comments first?",
+      "options": [
+        "To make users comment and stay longer on the app",
+        "To protect children",
+        "To save electricity",
+        "To follow government rules"
+      ],
+      "answer": 0,
+      "explanation": "She says they want you to engage, because more time on the app helps their statistics for advertisers."
+    }
+  ],
+  "questions": [
+    {
+      "question": "When you read comments under a video, do you use them to decide what \"most people\" think? After reading this story, how much should you trust that feeling?",
+      "follow_up": "Can you remember a time when comments changed your opinion about a video or a person?"
+    },
+    {
+      "question": "Apps may show you comments that make you angry because anger keeps you scrolling. Is it fair for a company to use your feelings to make money?",
+      "follow_up": "If you ran an app, would you choose more profit or calmer users? What would you lose either way?"
+    },
+    {
+      "question": "If everyone sees a slightly different version of the world online, how can people still agree on what is true?",
+      "follow_up": "What is one thing you could do to see the other side of a story you care about?"
+    }
+  ]
+}
