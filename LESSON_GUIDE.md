@@ -136,10 +136,15 @@ three questions.
    story that fits it, following steps 1-2. Use a different story for every topic, and none that is
    already used. Keep the Korea-related goal at the top of this guide in mind across the whole set.
 2. If the feed list has nothing good for a topic, search reliable English news sites (BBC, ABC, Reuters,
-   AP, The Guardian, NPR, Arirang, The Korea Herald, Yonhap English) for a story from the last 7 days.
+   AP, The Guardian, NPR, Arirang, The Korea Herald, Korea JoongAng Daily, Yonhap English) for a story
+   from the last 7 days. For Korea-related stories, look at the Korean English-language sites first.
    Only if there is still nothing suitable, skip that topic and say so in your report.
 3. Write and save each lesson with steps 3-4, using a new `data/lessons/new.json` each time, and run
    `add_lesson.py` after each one until it passes.
-4. When every lesson has passed, make **one** commit of the files under `data/` with the message
+4. Choose **Today's Picks**: the three new lessons that will work best in one class. Pick the stories a
+   13-year-old will find most interesting and that give the richest discussion, from three different
+   topics, with at least one Korea-related story if this update has one. In `data/lessons.json`, add
+   `"pick": true` to those three new entries (right after their `"id"`). Do not change older entries.
+5. When every lesson has passed, make **one** commit of the files under `data/` with the message
    `New lessons: <YYYY-MM-DD>` and push it to `main`. Then report, for every lesson: its topic, title
-   and source, and whether it has a background paragraph.
+   and source, whether it has a background paragraph, and which three are Today's Picks.

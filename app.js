@@ -49,9 +49,6 @@
     const cur = $("topnav").querySelector("[aria-current]");
     if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
-  const metaLine = (l) =>
-    `<span class="meta-line">${esc(fmtDate(l.date, { day: "numeric", month: "short" }))}<span class="bar"></span>${esc(l.source_name)}${
-      isDone(l.id) ? ` <span class="tag done">Done ✓</span>` : ` <span class="tag todo">New</span>`}</span>`;
 
   function show(view) {
     for (const v of document.querySelectorAll(".view")) v.hidden = v.id !== "view-" + view;
@@ -62,6 +59,18 @@
   }
 
   /* ---------- Home ---------- */
+  /* Picks for class: lessons the update marked as "pick", newest first, not done yet.
+     If fewer than 3, fill up with the newest unread lessons, one per topic. */
+  function todaysPicks() {
+    const todo = lessons.filter((l) => !isDone(l.id));
+    const picks = todo.filter((l) => l.pick).slice(0, 3);
+    for (const l of todo) {
+      if (picks.length >= 3) break;
+      if (!picks.includes(l) && !picks.some((p) => p.category === l.category)) picks.push(l);
+    }
+    return picks;
+  }
+
   function renderHome() {
     navActive("");
     document.title = "News & Think";
@@ -69,27 +78,18 @@
     $("hero-stats").innerHTML =
       `<span><b>${lessons.length}</b>${lessons.length === 1 ? "lesson" : "lessons"}</span><span><b>${done}</b>done</span><span><b>${lessons.length - done}</b>to go</span>`;
 
-    const next = lessons.find((l) => !isDone(l.id));
-    $("latest").innerHTML = next
-      ? `<a class="lead-card" href="#lesson-${esc(next.id)}" style="--c:${esc(catOf(next.category).color)}">
-           <span class="label">Up next · ${esc(catOf(next.category).name)}</span>
-           <span class="lead-title">${esc(next.title)}</span>
-           <p class="lead-sum">${esc(next.summary || "")}</p>
-           ${metaLine(next)}
-           <span class="lead-go">Start reading →</span>
-         </a>`
-      : lessons.length ? `<p class="all-done">You have finished every lesson. New stories are on the way!</p>` : "";
-
-    $("story-grid").innerHTML = lessons
-      .filter((l) => l !== next)
-      .slice(0, 8)
-      .map((l) => `<a class="story ${isDone(l.id) ? "is-done" : ""}" href="#lesson-${esc(l.id)}" style="--c:${esc(catOf(l.category).color)}">
-          <span class="label">${esc(catOf(l.category).name)}</span>
-          <span class="story-title">${esc(l.title)}</span>
-          <span class="story-sum">${esc(l.summary || "")}</span>
-          ${metaLine(l)}
-        </a>`)
-      .join("");
+    const picks = todaysPicks();
+    $("picks").innerHTML = picks.length
+      ? picks.map((l, i) => {
+          const c = catOf(l.category);
+          return `<a class="pick" href="#lesson-${esc(l.id)}" style="--c:${esc(c.color)}">
+              <span class="pick-top"><span class="pick-num">${i + 1}</span><span class="pick-cat">${esc(c.icon || "")} ${esc(c.name)}</span></span>
+              <span class="pick-title">${esc(l.title)}</span>
+              <span class="pick-sum">${esc(l.summary || "")}</span>
+              <span class="pick-foot">${esc(l.source_name)} · ${esc(fmtDate(l.date, { day: "numeric", month: "short" }))}<span class="pick-go">Read →</span></span>
+            </a>`;
+        }).join("")
+      : `<p class="all-done">You have finished every lesson. New stories are on the way!</p>`;
 
     $("cat-grid").innerHTML = categories
       .map((c) => {
@@ -98,9 +98,10 @@
         const pct = list.length ? Math.round((d / list.length) * 100) : 0;
         const newest = list[0];
         return `<a class="cat-card" href="#cat-${esc(c.key)}" style="--c:${esc(c.color)}">
+            <span class="cat-icon" aria-hidden="true">${esc(c.icon || "")}</span>
             <span class="cat-name">${esc(c.name)}</span>
             <span class="cat-blurb">${esc(c.blurb)}</span>
-            <span class="cat-latest">${newest ? "Latest: " + esc(newest.title) : "Coming soon"}</span>
+            <span class="cat-latest">${newest ? esc(newest.title) : "Coming soon"}</span>
             <span class="cat-progress"><span style="width:${pct}%"></span></span>
             <span class="cat-count">${list.length ? `${d} of ${plural(list.length, "lesson")} done` : "No lessons yet"}</span>
           </a>`;
@@ -124,7 +125,7 @@
     $("cat-head").style.setProperty("--c", c.color);
     $("cat-head").innerHTML =
       `<span class="label">Topic</span>
-       <h1>${esc(c.name)}</h1>
+       <h1><span class="cat-head-icon" aria-hidden="true">${esc(c.icon || "")}</span>${esc(c.name)}</h1>
        <p>${esc(c.blurb)} · <b>${d} of ${plural(all.length, "lesson")} done</b></p>
        <span class="cat-progress big"><span style="width:${all.length ? (d / all.length) * 100 : 0}%"></span></span>`;
 

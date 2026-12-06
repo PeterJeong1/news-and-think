@@ -1,12 +1,12 @@
 [
-  { "key": "world",       "name": "World",            "color": "#2340ff", "blurb": "What is happening around the world" },
-  { "key": "economy",     "name": "Economy",          "color": "#0a8f5a", "blurb": "Money, work and the companies we know" },
-  { "key": "science",     "name": "Science & Tech",   "color": "#6a3df0", "blurb": "AI, space and new discoveries" },
-  { "key": "internet",    "name": "Internet & Social Media", "color": "#0284c7", "blurb": "YouTube, TikTok, online life and fake news" },
-  { "key": "environment", "name": "Environment",      "color": "#2e7d32", "blurb": "Climate, energy and our planet's future" },
-  { "key": "animals",     "name": "Animals & Nature", "color": "#8d6e00", "blurb": "Wild animals, pets and the natural world" },
-  { "key": "health",      "name": "Health & Life",    "color": "#e8590c", "blurb": "Body, mind and everyday life" },
-  { "key": "school",      "name": "School & Youth",   "color": "#c2185b", "blurb": "Schools and teen life around the world" },
-  { "key": "sports",      "name": "Sports",           "color": "#d62828", "blurb": "The stories behind the games" },
-  { "key": "culture",     "name": "Culture",          "color": "#b8860b", "blurb": "Music, film, games and K-culture" }
+  { "key": "world",       "name": "World",            "icon": "🌍", "color": "#2340ff", "blurb": "What is happening around the world" },
+  { "key": "economy",     "name": "Economy",          "icon": "💰", "color": "#0a8f5a", "blurb": "Money, work and the companies we know" },
+  { "key": "science",     "name": "Science & Tech",   "icon": "🔬", "color": "#6a3df0", "blurb": "AI, space and new discoveries" },
+  { "key": "internet",    "name": "Internet & Social Media", "icon": "📱", "color": "#0284c7", "blurb": "YouTube, TikTok, online life and fake news" },
+  { "key": "environment", "name": "Environment",      "icon": "🌱", "color": "#2e7d32", "blurb": "Climate, energy and our planet's future" },
+  { "key": "animals",     "name": "Animals & Nature", "icon": "🐾", "color": "#8d6e00", "blurb": "Wild animals, pets and the natural world" },
+  { "key": "health",      "name": "Health & Life",    "icon": "❤️", "color": "#e8590c", "blurb": "Body, mind and everyday life" },
+  { "key": "school",      "name": "School & Youth",   "icon": "🎒", "color": "#c2185b", "blurb": "Schools and teen life around the world" },
+  { "key": "sports",      "name": "Sports",           "icon": "⚽", "color": "#d62828", "blurb": "The stories behind the games" },
+  { "key": "culture",     "name": "Culture",          "icon": "🎭", "color": "#b8860b", "blurb": "Music, film, games and K-culture" }
 ]

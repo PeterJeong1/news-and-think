@@ -1,6 +1,7 @@
 [
   {
     "id": "2026-12-06-one-taekwondo-two-koreas-north-korea-wins-unesco-l",
+    "pick": true,
     "date": "2026-12-06",
     "category": "culture",
     "title": "One Taekwondo, Two Koreas: North Korea Wins UNESCO Listing",
@@ -49,6 +50,7 @@
   },
   {
     "id": "2026-12-06-same-post-different-comments-how-apps-choose-what",
+    "pick": true,
     "date": "2026-12-06",
     "category": "internet",
     "title": "Same Post, Different Comments: How Apps Choose What You See",
@@ -57,6 +59,7 @@
   },
   {
     "id": "2026-12-06-can-you-love-a-robot-china-wants-new-rules",
+    "pick": true,
     "date": "2026-12-06",
     "category": "science",
     "title": "Can You Love a Robot? China Wants New Rules",

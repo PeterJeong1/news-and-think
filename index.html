@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header class="site-header">
@@ -23,20 +23,23 @@
     <p class="wrap status" id="status">Loading…</p>
 
     <!-- Home -->
-    <section id="view-home" class="view wrap" hidden>
-      <p class="strap">Read the news. Think for yourself.</p>
-      <div class="home-top">
-        <div class="lead" id="latest"></div>
-        <aside class="progress-box">
-          <h2 class="box-title">Your progress</h2>
-          <div class="stats" id="hero-stats"></div>
-          <p class="progress-note">Real stories from BBC, ABC and more. Read them together, test yourself, and talk about what they mean.</p>
-        </aside>
+    <section id="view-home" class="view" hidden>
+      <div class="picks-band">
+        <div class="wrap">
+          <div class="picks-head">
+            <div>
+              <p class="picks-kicker">Read the news. Think for yourself.</p>
+              <h1 class="picks-title">Today's Picks</h1>
+            </div>
+            <div class="stats" id="hero-stats"></div>
+          </div>
+          <div class="picks" id="picks"></div>
+        </div>
       </div>
-      <h2 class="section-title">Latest stories</h2>
-      <div class="story-grid" id="story-grid"></div>
-      <h2 class="section-title">Topics</h2>
-      <div class="cat-grid" id="cat-grid"></div>
+      <div class="wrap home-body">
+        <h2 class="section-title">Explore by topic</h2>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
     </section>
 
     <!-- Topic: lessons by date -->
@@ -99,6 +102,6 @@
   </footer>
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
