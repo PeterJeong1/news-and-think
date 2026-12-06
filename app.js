@@ -151,7 +151,7 @@
     const done = isDone(l.id);
     const tags = [
       done ? `<span class="tag done">Done ✓</span>` : `<span class="tag todo">New</span>`,
-      getRating(l.id)?.stars ? `<span class="tag">${"★".repeat(getRating(l.id).stars)}</span>` : "",
+      ratingAverage(l.id) ? `<span class="tag">★ ${ratingAverage(l.id).toFixed(1)}</span>` : "",
     ].join("");
     return `<li><a class="row ${done ? "is-done" : ""}" href="#lesson-${esc(l.id)}">
         <span class="row-date"><b>${day(l.date).getDate()}</b>${esc(fmtDate(l.date, { month: "short" }))} · ${esc(fmtDate(l.date, { weekday: "short" }))}</span>
@@ -288,39 +288,63 @@
   }
   $("btn-done").addEventListener("click", () => { setDone(lessonId, !isDone(lessonId)); updateDoneButton(); });
 
-  /* ---------- Student rating (stars + short comment) ---------- */
-  const STAR_WORDS = ["", "Not for me", "It was OK", "Good", "Really good", "Loved it!"];
+  /* ---------- Student rating (stars for each item + short comment) ---------- */
+  const RATING_ITEMS = [
+    { key: "interest", label: "Interest", ask: "How interesting was this story?" },
+    { key: "understand", label: "Understanding", ask: "How well did I understand it?" },
+    { key: "words", label: "New words", ask: "How many useful new words did I learn?" },
+    { key: "think", label: "Thinking", ask: "How much did it make me think?" },
+  ];
   const getRating = (id) => store.get("rating:" + id, null);
-  function renderRating() {
-    const r = getRating(lessonId) || {};
-    paintStars(r.stars || 0);
-    $("rating-comment").value = r.comment || "";
-    $("rating-saved").textContent = r.stars || r.comment ? "Saved" : "";
-  }
-  function paintStars(n) {
-    for (const s of document.querySelectorAll(".star")) {
+  const ratingAverage = (id) => {
+    const s = Object.values((getRating(id) || {}).scores || {}).filter((v) => v > 0);
+    return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0;
+  };
+  $("star-rows").innerHTML = RATING_ITEMS.map((it) => `
+      <div class="star-row" data-item="${it.key}">
+        <span class="star-label"><b>${esc(it.label)}</b><span>${esc(it.ask)}</span></span>
+        <span class="stars" role="radiogroup" aria-label="${esc(it.label)}">${[1, 2, 3, 4, 5]
+          .map((v) => `<button class="star" data-v="${v}" role="radio" aria-checked="false" aria-label="${v} star${v > 1 ? "s" : ""}">★</button>`)
+          .join("")}</span>
+      </div>`).join("");
+
+  function paintRow(row, n) {
+    for (const s of row.querySelectorAll(".star")) {
       const v = Number(s.dataset.v);
       s.classList.toggle("on", v <= n);
       s.setAttribute("aria-checked", String(v === n));
     }
-    $("star-word").textContent = STAR_WORDS[n] || "";
+  }
+  const savedScore = (key) => ((getRating(lessonId) || {}).scores || {})[key] || 0;
+  function renderRating() {
+    const r = getRating(lessonId) || {};
+    for (const row of document.querySelectorAll(".star-row")) paintRow(row, savedScore(row.dataset.item));
+    $("rating-comment").value = r.comment || "";
+    $("rating-saved").textContent = Object.keys(r.scores || {}).length || r.comment ? "Saved" : "";
   }
   function saveRating(patch, id = lessonId) {
-    const r = { ...(getRating(id) || {}), ...patch, date: new Date().toISOString().slice(0, 10) };
+    const old = getRating(id) || {};
+    const r = { ...old, ...patch, scores: { ...(old.scores || {}), ...(patch.scores || {}) }, date: new Date().toISOString().slice(0, 10) };
     const ok = store.set("rating:" + id, r);
     $("rating-saved").textContent = ok ? "Saved" : "Not saved (check browser settings)";
   }
-  $("stars").addEventListener("click", (e) => {
+  $("star-rows").addEventListener("click", (e) => {
     const s = e.target.closest(".star");
     if (!s) return;
+    const row = s.closest(".star-row");
     const v = Number(s.dataset.v);
-    const cur = (getRating(lessonId) || {}).stars || 0;
-    const next = cur === v ? 0 : v;
-    paintStars(next);
-    saveRating({ stars: next });
+    const next = savedScore(row.dataset.item) === v ? 0 : v;
+    paintRow(row, next);
+    saveRating({ scores: { [row.dataset.item]: next } });
   });
-  $("stars").addEventListener("mouseover", (e) => { const s = e.target.closest(".star"); if (s) paintStars(Number(s.dataset.v)); });
-  $("stars").addEventListener("mouseleave", () => paintStars((getRating(lessonId) || {}).stars || 0));
+  $("star-rows").addEventListener("mouseover", (e) => {
+    const s = e.target.closest(".star");
+    if (s) paintRow(s.closest(".star-row"), Number(s.dataset.v));
+  });
+  $("star-rows").addEventListener("mouseout", (e) => {
+    const row = e.target.closest(".star-row");
+    if (row && !row.contains(e.relatedTarget)) paintRow(row, savedScore(row.dataset.item));
+  });
   let ratingTimer;
   $("rating-comment").addEventListener("input", () => {
     clearTimeout(ratingTimer);

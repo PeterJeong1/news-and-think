@@ -209,14 +209,18 @@ button { font: inherit; color: inherit; }
 .rating { margin-top: 36px; border-top: 4px solid var(--ink); padding-top: 18px; }
 .rating h2 { margin: 0 0 4px; font: 700 clamp(1.6rem, 4vw, 2rem)/1.1 var(--serif); }
 .rating-ask { margin: 0 0 10px; color: var(--muted); }
-.stars { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.star-rows { display: grid; }
+.star-row { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.star-label { display: grid; }
+.star-label b { font-size: 1.05rem; }
+.star-label span { color: var(--muted); font-size: 0.9rem; }
+.stars { display: flex; align-items: center; flex: none; }
 .star {
-  width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer;
-  font-size: 2.3rem; line-height: 1; color: var(--line); transition: transform 0.1s;
+  width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-size: 2rem; line-height: 1; color: var(--line); transition: transform 0.1s;
 }
 .star.on { color: #f5b301; }
 .star:hover { transform: scale(1.12); }
-.star-word { margin-left: 10px; font-weight: 700; }
 .rating-label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 0.95rem; }
 .rating textarea {
   width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
