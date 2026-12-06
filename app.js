@@ -36,6 +36,22 @@
   const fmtDate = (iso, opts) => day(iso).toLocaleDateString("en-US", opts);
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+  /* ---------- Topic icons (thin line drawings, coloured with the topic colour) ---------- */
+  const ICONS = {
+    world: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    economy: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    science: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+    internet: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/>',
+    environment: '<path d="M5 20c0-9 5.5-14 15-15-.5 9.5-6 15-15 15z"/><path d="M5 20c3-4.5 6.5-8 11-10.5"/>',
+    animals: '<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="5.8" r="1.8"/><circle cx="14.5" cy="5.8" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12.2 11.5c-3 0-6 4.2-6 6.7 0 1.6 1.2 2.6 2.7 2.6 1.2 0 2-.6 3.3-.6s2.1.6 3.3.6c1.5 0 2.7-1 2.7-2.6 0-2.5-3-6.7-6-6.7z"/>',
+    health: '<path d="M3 12h4l2-4 4 8 2-4h6"/>',
+    school: '<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/>',
+    sports: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7"/>',
+    culture: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  };
+  const icon = (key, cls = "") =>
+    `<svg class="ticon ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[key] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
+
   /* ---------- Topic navigation bar ---------- */
   function renderNav() {
     $("topnav").innerHTML =
@@ -83,7 +99,7 @@
       ? picks.map((l, i) => {
           const c = catOf(l.category);
           return `<a class="pick" href="#lesson-${esc(l.id)}" style="--c:${esc(c.color)}">
-              <span class="pick-top"><span class="pick-num">${i + 1}</span><span class="pick-cat">${esc(c.icon || "")} ${esc(c.name)}</span></span>
+              <span class="pick-top"><span class="pick-num">${i + 1}</span><span class="pick-cat">${icon(c.key)}${esc(c.name)}</span></span>
               <span class="pick-title">${esc(l.title)}</span>
               <span class="pick-sum">${esc(l.summary || "")}</span>
               <span class="pick-foot">${esc(l.source_name)} · ${esc(fmtDate(l.date, { day: "numeric", month: "short" }))}<span class="pick-go">Read →</span></span>
@@ -98,7 +114,7 @@
         const pct = list.length ? Math.round((d / list.length) * 100) : 0;
         const newest = list[0];
         return `<a class="cat-card" href="#cat-${esc(c.key)}" style="--c:${esc(c.color)}">
-            <span class="cat-icon" aria-hidden="true">${esc(c.icon || "")}</span>
+            <span class="cat-icon">${icon(c.key)}</span>
             <span class="cat-name">${esc(c.name)}</span>
             <span class="cat-blurb">${esc(c.blurb)}</span>
             <span class="cat-latest">${newest ? esc(newest.title) : "Coming soon"}</span>
@@ -125,7 +141,7 @@
     $("cat-head").style.setProperty("--c", c.color);
     $("cat-head").innerHTML =
       `<span class="label">Topic</span>
-       <h1><span class="cat-head-icon" aria-hidden="true">${esc(c.icon || "")}</span>${esc(c.name)}</h1>
+       <h1><span class="cat-icon big">${icon(c.key)}</span>${esc(c.name)}</h1>
        <p>${esc(c.blurb)} · <b>${d} of ${plural(all.length, "lesson")} done</b></p>
        <span class="cat-progress big"><span style="width:${all.length ? (d / all.length) * 100 : 0}%"></span></span>`;
 
