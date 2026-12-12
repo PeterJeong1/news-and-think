@@ -1,5 +1,88 @@
 [
   {
+    "id": "2026-12-12-five-friends-one-band-wayf-boys-do-k-pop-their-own",
+    "date": "2026-12-12",
+    "category": "culture",
+    "title": "Five Friends, One Band: Wayf Boys Do K-pop Their Own Way",
+    "summary": "Most K-pop idols train for years to join a group chosen by an agency. Wayf Boys started as five friends making music for fun, and now they write songs, make their own videos and even have a deal with a big US record label.",
+    "source_name": "The Korea Herald"
+  },
+  {
+    "id": "2026-12-12-too-much-too-young-lamine-yamal-and-the-risk-of-bu",
+    "pick": true,
+    "date": "2026-12-12",
+    "category": "sports",
+    "title": "Too Much, Too Young? Lamine Yamal and the Risk of Burnout",
+    "summary": "Lamine Yamal, 19, is one of the best footballers in the world, but he keeps getting injured. His huge number of games is raising questions about how to protect a young star's body for the long term.",
+    "source_name": "BBC Sport"
+  },
+  {
+    "id": "2026-12-12-abolish-the-suneung-the-exam-s-creator-says-it-has",
+    "pick": true,
+    "date": "2026-12-12",
+    "category": "school",
+    "title": "\"Abolish the Suneung\": The Exam's Creator Says It Has Failed",
+    "summary": "Park Do-soon helped create the Suneung more than 30 years ago. Now 84, he says the exam has become the very kind of test it was meant to replace, and in the age of AI, Korea must ask what is really worth testing.",
+    "source_name": "The Korea Herald"
+  },
+  {
+    "id": "2026-12-12-too-young-to-lift-what-science-says-about-teens-an",
+    "date": "2026-12-12",
+    "category": "health",
+    "title": "Too Young to Lift? What Science Says About Teens and Weights",
+    "summary": "More and more young people want to lift weights, but many gyms in the UK limit what under-16s can do. Experts now say that well-supervised strength training is safe and good for most young people.",
+    "source_name": "BBC News"
+  },
+  {
+    "id": "2026-12-12-safety-or-cruelty-georgia-s-new-law-on-stray-dogs",
+    "pick": true,
+    "date": "2026-12-12",
+    "category": "animals",
+    "title": "Safety or Cruelty? Georgia's New Law on Stray Dogs",
+    "summary": "Georgia's parliament has passed a new law to control the many stray dogs on its streets. The government says people need to feel safe, but animal lovers protested, saying the law will make it easier to kill dogs and harder to care for them.",
+    "source_name": "ABC News"
+  },
+  {
+    "id": "2026-12-12-a-monster-el-ni-o-is-climate-change-making-it-stro",
+    "date": "2026-12-12",
+    "category": "environment",
+    "title": "A Monster El Niño: Is Climate Change Making It Stronger?",
+    "summary": "This year's El Niño, a natural warming of the Pacific Ocean, may be the strongest in centuries. Scientists are now asking whether global warming is making these events bigger, and what that could mean for the future.",
+    "source_name": "BBC News"
+  },
+  {
+    "id": "2026-12-12-fixing-cars-with-tiktok-mechanics-warn-of-dangerou",
+    "date": "2026-12-12",
+    "category": "internet",
+    "title": "Fixing Cars With TikTok: Mechanics Warn of Dangerous Online Advice",
+    "summary": "More drivers in England are repairing their own cars by following videos on TikTok and YouTube. Mechanics say some of these repairs are dangerous, while car fans say good videos can really help if you know your limits.",
+    "source_name": "BBC News"
+  },
+  {
+    "id": "2026-12-12-teamwork-2-5-million-years-ago-early-humans-and-a",
+    "date": "2026-12-12",
+    "category": "science",
+    "title": "Teamwork 2.5 Million Years Ago: Early Humans and a Giant Elephant",
+    "summary": "In Ethiopia, scientists found the bones of a huge elephant surrounded by hundreds of stone tools. The find shows that more than 2.5 million years ago, our early relatives already worked together and used technology to survive.",
+    "source_name": "BBC News"
+  },
+  {
+    "id": "2026-12-12-buying-the-box-why-packaging-has-become-something",
+    "date": "2026-12-12",
+    "category": "economy",
+    "title": "Buying the Box: Why Packaging Has Become Something to Keep",
+    "summary": "Biscuit tins that light up, play music or turn into toys are selling in their millions. Companies are making packaging so special that people want to keep it, show it online, and sometimes buy the product just for the box.",
+    "source_name": "BBC News"
+  },
+  {
+    "id": "2026-12-12-sharing-a-river-india-and-bangladesh-s-water-deal",
+    "date": "2026-12-12",
+    "category": "world",
+    "title": "Sharing a River: India and Bangladesh's Water Deal Runs Out",
+    "summary": "For 30 years, a treaty decided how India and Bangladesh share the water of the Ganges river in the dry season. Now it is ending, the two neighbours do not trust each other, and climate change is making water even more precious.",
+    "source_name": "BBC News"
+  },
+  {
     "id": "2026-12-09-should-you-kiss-a-baby-too-much-advice-is-making-p",
     "date": "2026-12-09",
     "category": "health",
