@@ -9,7 +9,7 @@
   "use strict";
 
   // Paste the Apps Script web app URL here (ends with /exec). Empty = save on this device only.
-  const SHEET_URL = "";
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyY4ZXOMmGAm_PtwZvT3GvyfID6mhwbWQhx7HbCJ9BUnJWkwYS19dythtCW6dAUJ4qKbA/exec";
   const LT_URL = "https://api.languagetool.org/v2/check";
 
   const $ = (id) => document.getElementById(id);
