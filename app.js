@@ -302,6 +302,10 @@
     b.textContent = done ? "Done ✓" : "Mark as done";
     b.classList.toggle("on", done);
     b.setAttribute("aria-pressed", String(done));
+    // Once the story is done, offer a straight path to My Column for this story.
+    const w = $("btn-write");
+    w.hidden = !done;
+    w.href = "write.html#story-" + encodeURIComponent(lessonId);
   }
   $("btn-done").addEventListener("click", () => { setDone(lessonId, !isDone(lessonId)); updateDoneButton(); });
 

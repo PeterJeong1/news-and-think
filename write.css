@@ -145,3 +145,8 @@ mark.err.style { text-decoration-color: var(--style); }
 .col-note { border-left-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--bg)); }
 .col-note p { white-space: pre-wrap; }
 .col-stats { margin-top: 22px; font-size: 0.85rem; color: var(--muted); }
+
+/* Step 1: "Ready to write" (stories marked done in News & Think) and "All stories" */
+.sub-title { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font: 700 0.8rem/1.2 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sub-title .count:not(:empty) { min-width: 22px; padding: 2px 7px; background: var(--ok); color: #fff; text-align: center; letter-spacing: 0; }
+.hint { margin: 0 0 18px; padding: 14px 16px; border: 1px dashed var(--line); color: var(--muted); }

@@ -287,3 +287,5 @@ body[data-view=lesson] .site-footer { padding-bottom: 96px; }
 .cat-icon.big { width: 56px; height: 56px; padding: 12px; margin: 0 16px 0 0; vertical-align: -6px; }
 .pick-cat { display: inline-flex; align-items: center; gap: 7px; }
 .pick-cat .ticon { width: 17px; height: 17px; }
+.write-btn { display: inline-flex; align-items: center; text-decoration: none; border-left: 1px solid rgba(255,255,255,0.2); }
+.write-btn[hidden] { display: none; }

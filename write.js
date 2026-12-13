@@ -214,17 +214,27 @@
 
     const done = readDone();
     const published = new Set(cols.map((c) => c.lessonId));
-    const sorted = lessons.slice().sort((a, b) => (!!done[b.id] - !!done[a.id]) || b.date.localeCompare(a.date));
-    const limit = +($("story-list").dataset.limit || 9);
-    $("story-list").innerHTML = sorted.slice(0, limit).map((l) => {
+    const card = (l) => {
       const c = cats[l.category] || { name: l.category, color: "#545658" };
       return `<a class="story" href="#story-${esc(l.id)}" style="--c:${c.color}">
         <span class="label">${esc(c.name)}</span>
         <h3>${esc(l.title)}</h3>
         <span class="story-tags">${done[l.id] ? '<span class="tag ok">Read</span>' : ""}${published.has(l.id) ? '<span class="tag">Column written</span>' : ""}<span class="tag muted">${esc(l.date)}</span></span>
       </a>`;
-    }).join("");
-    $("more-stories").hidden = limit >= sorted.length;
+    };
+    // Stories marked "done" in News & Think (same browser) that have no column yet, newest first.
+    const byDate = lessons.slice().sort((a, b) => b.date.localeCompare(a.date));
+    const ready = byDate.filter((l) => done[l.id] && !published.has(l.id));
+    $("ready-list").innerHTML = ready.map(card).join("");
+    $("ready-list").hidden = !ready.length;
+    $("ready-empty").hidden = !!ready.length;
+    $("ready-count").textContent = ready.length ? String(ready.length) : "";
+
+    const readyIds = new Set(ready.map((l) => l.id));
+    const rest = byDate.filter((l) => !readyIds.has(l.id));
+    const limit = +($("story-list").dataset.limit || 9);
+    $("story-list").innerHTML = rest.slice(0, limit).map(card).join("");
+    $("more-stories").hidden = limit >= rest.length;
     show("home");
   }
 
