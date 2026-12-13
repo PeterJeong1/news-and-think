@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Column · News & Think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="write.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="logo" href="index.html">NEWS <span>&amp;</span> THINK</a>
+    </div>
+    <nav class="topnav subnav" aria-label="My Column">
+      <div class="wrap topnav-inner">
+        <a href="#" data-nav="home">Write a Column</a>
+        <a href="#paper" data-nav="paper">My Newspaper</a>
+        <a href="index.html">Back to the News</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="wrap status" id="status">Loading…</p>
+
+    <!-- Home -->
+    <section id="view-home" class="view" hidden>
+      <div class="picks-band">
+        <div class="wrap mc-hero">
+          <div>
+            <p class="picks-kicker">Read the news. Then have your say.</p>
+            <h1 class="picks-title">My Column</h1>
+            <p class="mc-intro">Each week, choose a story you have read and answer one of its questions in a formal opinion column, just like a real newspaper columnist.</p>
+            <div class="stats" id="mc-stats"></div>
+          </div>
+          <div class="level-card" id="level-card"></div>
+        </div>
+      </div>
+      <div class="wrap home-body">
+        <p class="sheet-note" id="sheet-note" hidden></p>
+        <h2 class="section-title">Step 1 · Choose a story you have read</h2>
+        <div class="story-grid" id="story-list"></div>
+        <button class="chip" id="more-stories" hidden>Show more stories</button>
+      </div>
+    </section>
+
+    <!-- Choose a question -->
+    <section id="view-story" class="view wrap narrow" hidden>
+      <div id="story-head"></div>
+      <h2 class="section-title">Step 2 · Choose a question to answer</h2>
+      <div id="question-list" class="q-list"></div>
+    </section>
+
+    <!-- Editor -->
+    <section id="view-write" class="view wrap" hidden>
+      <div class="ed-layout">
+        <div class="ed-main">
+          <div id="ed-head"></div>
+          <div id="ed-body" class="ed-body"></div>
+          <div id="check-result" class="check-result" aria-live="polite"></div>
+          <div id="publish-box" class="publish-box" hidden></div>
+        </div>
+        <aside class="ed-side">
+          <section class="side-box">
+            <h3>Word Bank</h3>
+            <p class="side-help">Words from the story. They turn green when you use them.</p>
+            <div id="word-bank" class="word-bank"></div>
+          </section>
+          <section class="side-box">
+            <h3>Formal Phrases</h3>
+            <div id="phrase-bank" class="phrase-bank"></div>
+          </section>
+        </aside>
+      </div>
+      <div class="toolbar ed-bar">
+        <span class="count" id="count"></span>
+        <button class="btn" id="btn-check">Check my writing</button>
+        <button class="btn primary" id="btn-publish">Publish</button>
+      </div>
+    </section>
+
+    <!-- My Newspaper -->
+    <section id="view-paper" class="view wrap narrow" hidden>
+      <h1 class="mc-title paper-title">My Newspaper</h1>
+      <p class="muted">Every column you have published, newest first. Your teacher's notes appear here too.</p>
+      <div id="paper-list" class="paper-list"></div>
+    </section>
+
+    <!-- One column -->
+    <section id="view-column" class="view" hidden>
+      <article id="column" class="wrap narrow column"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">News &amp; Think · My Column. Spelling and grammar checks by LanguageTool.</div>
+  </footer>
+
+  <div class="pop" id="pop" role="dialog" hidden></div>
+  <div class="alert" id="alert" role="status" hidden></div>
+  <script src="write.js?v=1"></script>
+</body>
+</html>

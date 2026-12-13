@@ -1,0 +1,603 @@
+// My Column: the weekly column-writing page of News & Think.
+// The student picks a story they have read, picks one of its Think & Talk questions,
+// and writes a formal opinion column inside a frame. The frame gets lighter every month (5 levels).
+// "Check my writing" sends the text to LanguageTool (spelling/grammar) and runs a local formal-style check.
+// "Publish" sends the column to a Google Sheet (Apps Script web app, see apps-script/Code.gs).
+// Views (by location.hash): ""  -> home,  #story-<id> -> choose a question,  #write-<id>-<q> -> editor,
+//                           #paper -> My Newspaper,  #column-<n> -> one published column.
+(() => {
+  "use strict";
+
+  // Paste the Apps Script web app URL here (ends with /exec). Empty = save on this device only.
+  const SHEET_URL = "";
+  const LT_URL = "https://api.languagetool.org/v2/check";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem("mc:" + key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem("mc:" + key, JSON.stringify(value)); } catch { /* storage full or blocked */ } },
+    del(key) { try { localStorage.removeItem("mc:" + key); } catch { /* ignore */ } },
+  };
+  const readDone = () => { try { return JSON.parse(localStorage.getItem("nt:done")) || {}; } catch { return {}; } };
+
+  // ---------- The frame: 7 sections x 5 levels ----------
+  // [[hint]] = a short blank inside a sentence.  ((hint)) = one or more full sentences.
+  // {source} is replaced with the article's source.  `para` groups sections into paragraphs.
+  const SECTIONS = [
+    {
+      key: "lead", para: 1, title: "The Lead",
+      job: "Tell the reader what happened in the news.",
+      frames: [
+        "According to a recent report by {source}, [[what happened, in a few words]]. This development has prompted a wider debate about [[the issue, e.g. whether schools should …]].",
+        "According to a recent report by {source}, [[what happened]]. ((Add one sentence with a key detail: a number, a date or a name.)) This development has prompted a wider debate about [[the issue]].",
+        "According to {source}, ((Summarise what happened in one or two sentences.)) This raises a pressing question: [[the question, in your own words]]?",
+        "((Summarise the news in two sentences. Begin with the most important fact.)) ((Explain why this issue matters.))",
+        "((Write a lead of three or four sentences: what happened, why it matters, and the question it raises.))",
+      ],
+    },
+    {
+      key: "thesis", para: 1, title: "Your Position",
+      job: "State your opinion clearly.",
+      frames: [
+        "Having carefully considered both sides of the issue, I firmly believe that [[your opinion]].",
+        "Having carefully considered both sides of the issue, I firmly believe that ((your opinion, with a brief reason))",
+        "[[Choose an opening: \"I am convinced that\" / \"It is my view that\"]] ((your opinion))",
+        "((State your position in one clear sentence.))",
+        "((State your position.))",
+      ],
+    },
+    {
+      key: "body1", para: 2, title: "First Argument",
+      job: "Give your strongest reason and support it.",
+      frames: [
+        "First and foremost, [[your first reason]]. To illustrate, [[an example from the article or your life]].",
+        "First and foremost, ((your first reason)) To illustrate, ((an example from the article or your life))",
+        "First and foremost, ((your first reason and an example to support it))",
+        "((Give your first reason and support it with an example. Begin with a formal linking phrase.))",
+        "((First argument))",
+      ],
+    },
+    {
+      key: "body2", para: 3, title: "Second Argument",
+      job: "Add another reason and explain what it shows.",
+      frames: [
+        "Furthermore, [[your second reason]]. This suggests that [[what this reason shows]].",
+        "Furthermore, ((your second reason)) This suggests that ((what this reason shows))",
+        "Furthermore, ((your second reason and why it matters))",
+        "((Give your second reason and explain its significance.))",
+        "((Second argument))",
+      ],
+    },
+    {
+      key: "counter", para: 4, title: "The Other Side",
+      job: "Show that you understand the opposite view, then answer it.",
+      frames: [
+        "Admittedly, some may argue that [[the opposite opinion]]. Nevertheless, [[why you still disagree]].",
+        "Admittedly, some may argue that ((the opposite opinion)) Nevertheless, ((why you still disagree))",
+        "Admittedly, ((the opposite opinion)) Nevertheless, ((your response))",
+        "((Present the opposing view fairly, then respond to it.))",
+        "((Counterargument and response))",
+      ],
+    },
+    {
+      key: "conclusion", para: 5, title: "Conclusion",
+      job: "Restate your view and leave the reader with a final thought.",
+      frames: [
+        "In conclusion, [[your opinion, in different words]]. Ultimately, [[a final thought or a suggestion]].",
+        "In conclusion, ((your opinion, in different words)) Ultimately, ((a final thought or a suggestion))",
+        "((Restate your opinion in different words.)) Ultimately, ((a final thought or a suggestion))",
+        "((Restate your position and end with a suggestion or a question for the reader.))",
+        "((Conclusion))",
+      ],
+    },
+  ];
+
+  const LEVELS = [
+    { name: "Guided", about: "Most of each sentence is written for you. Fill in the key words." },
+    { name: "Supported", about: "The frame gives you the openings. You write some full sentences." },
+    { name: "Developing", about: "Only the linking phrases are given. You write most of each paragraph." },
+    { name: "Independent", about: "Each paragraph comes with an instruction. You choose your own words." },
+    { name: "Columnist", about: "Only the structure is given. Write like a real columnist." },
+  ];
+
+  const PHRASES = [
+    { use: "Introducing the news", list: ["According to a recent report by …,", "It has recently been reported that …", "In recent weeks, …", "This development has prompted a wider debate about …"] },
+    { use: "Giving your opinion", list: ["I firmly believe that …", "It is my view that …", "I am convinced that …", "There is little doubt that …"] },
+    { use: "Adding a point", list: ["First and foremost,", "Furthermore,", "Moreover,", "In addition,"] },
+    { use: "Giving an example", list: ["To illustrate,", "For instance,", "A clear example of this is …", "This is evident in …"] },
+    { use: "The other side", list: ["Admittedly,", "Some may argue that …", "Nevertheless,", "Although this may be true, …"] },
+    { use: "Showing a result", list: ["Consequently,", "As a result,", "This suggests that …", "In light of this,"] },
+    { use: "Concluding", list: ["In conclusion,", "Ultimately,", "All things considered,", "It is therefore clear that …"] },
+  ];
+
+  // Formal-style rules (checked on this device). Each gives a hint first, then a suggestion.
+  const STYLE_RULES = [
+    { re: /\b(?:[A-Za-z]+n['’]t|[A-Za-z]+['’](?:re|ve|ll|d|m)|(?:it|that|there|what|he|she|who|let)['’]s)\b/gi, hint: "Formal writing does not use contractions.", tip: "Write the full form, e.g. \"do not\" instead of \"don't\"." },
+    { re: /\bI think\b/gi, hint: "\"I think\" sounds informal in a column.", tip: "Try \"I believe\", \"In my view,\" or \"I am convinced that\"." },
+    { re: /\b(?:a lot of|lots of)\b/gi, hint: "This expression is informal.", tip: "Try \"many\", \"a great deal of\" or \"numerous\"." },
+    { re: /\b(?:really|so much|super|totally)\b/gi, hint: "This word is too casual for formal writing.", tip: "Try \"extremely\", \"highly\" or \"significantly\", or remove it." },
+    { re: /\b(?:kids?)\b/gi, hint: "This word is informal.", tip: "Use \"children\" or \"young people\"." },
+    { re: /\b(?:stuff|things?)\b/gi, hint: "This word is vague.", tip: "Name the exact thing, or use \"aspects\", \"factors\" or \"issues\"." },
+    { re: /\b(?:gonna|wanna|gotta|okay|ok)\b/gi, hint: "This is spoken English, not formal writing.", tip: "Use \"going to\", \"want to\", \"have to\" or \"acceptable\"." },
+    { re: /\byou\b/gi, hint: "Avoid talking directly to the reader as \"you\".", tip: "Try \"people\", \"students\" or \"we\"." },
+    { re: /!/g, hint: "Columns rarely use exclamation marks.", tip: "End the sentence with a full stop." },
+    { re: /\b(?:And|But|So)\b(?=\s)/g, hint: "Starting a sentence with this word is informal.", tip: "Try \"Moreover,\" / \"However,\" / \"Therefore,\"." },
+  ];
+
+  const LT_HINTS = {
+    TYPOS: "Check the spelling of this word.",
+    GRAMMAR: "Something is wrong with the grammar here. Check the verb form, the article (a/an/the) or the word order.",
+    PUNCTUATION: "Check the punctuation here.",
+    CASING: "Check the capital letters.",
+    CONFUSED_WORDS: "This word is easily confused with another word.",
+    REDUNDANCY: "Some words here repeat the same idea.",
+    COLLOCATIONS: "These words do not usually go together.",
+    TYPOGRAPHY: "Check the spacing or punctuation marks.",
+  };
+
+  // ---------- State ----------
+  let lessons = [], cats = {}, lessonCache = {};
+  let sheet = { level: null, start: null, columns: null, loaded: false, error: false };
+  let ed = null; // the open editor
+
+  const levelOverride = (() => { const n = +new URLSearchParams(location.search).get("level"); return n >= 1 && n <= 5 ? n : 0; })();
+
+  function localStart() {
+    let s = store.get("start", null);
+    if (!s) { s = new Date().toISOString().slice(0, 10); store.set("start", s); }
+    return s;
+  }
+  const addMonths = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setMonth(d.getMonth() + n); return d; };
+  function levelInfo() {
+    const start = sheet.start || localStart();
+    let level = sheet.level;
+    if (!level) {
+      const s = new Date(start + "T00:00:00"), now = new Date();
+      let months = (now.getFullYear() - s.getFullYear()) * 12 + now.getMonth() - s.getMonth();
+      if (now.getDate() < s.getDate()) months--;
+      level = Math.min(5, Math.max(1, months + 1));
+    }
+    if (levelOverride) level = levelOverride;
+    const next = level < 5 && !sheet.manual && !levelOverride ? addMonths(start, level) : null;
+    return { level, next, preview: !!levelOverride };
+  }
+  const fmtDate = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  // ---------- Data ----------
+  async function loadJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url); return r.json(); }
+  async function getLesson(id) {
+    if (!lessonCache[id]) lessonCache[id] = await loadJSON("data/lessons/" + encodeURIComponent(id) + ".json");
+    return lessonCache[id];
+  }
+  async function loadSheet() {
+    if (!SHEET_URL) { sheet.loaded = true; return; }
+    try {
+      const r = await fetch(SHEET_URL + "?action=columns", { cache: "no-store" });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "sheet");
+      Object.assign(sheet, { level: j.level, start: j.start, manual: j.manual, columns: j.columns, loaded: true, error: false });
+    } catch (e) {
+      Object.assign(sheet, { loaded: true, error: true });
+    }
+  }
+  const myColumns = () => (sheet.columns || store.get("columns", []));
+
+  // ---------- Views ----------
+  function show(view) {
+    document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== "view-" + view; });
+    document.querySelectorAll(".subnav a").forEach((a) => a.setAttribute("aria-current", a.dataset.nav === view ? "page" : "false"));
+    document.body.dataset.view = view;
+    $("status").hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  function renderHome() {
+    const { level, next, preview } = levelInfo();
+    const cols = myColumns();
+    const words = cols.reduce((n, c) => n + (+c.words || 0), 0);
+    $("level-card").innerHTML = `
+      <p class="mc-kicker">Your level${preview ? " · preview" : ""}</p>
+      <div class="level-row">
+        <span class="level-num">${level}</span>
+        <div><b>${LEVELS[level - 1].name}</b><span>${LEVELS[level - 1].about}</span></div>
+      </div>
+      <ol class="level-steps">${LEVELS.map((l, i) => `<li class="${i + 1 < level ? "past" : i + 1 === level ? "now" : ""}" title="Level ${i + 1}: ${l.name}"></li>`).join("")}</ol>
+      <p class="level-next">${next ? `Level ${level + 1} begins on ${fmtDate(next)}. The frame gets lighter every month.` : level === 5 ? "You have reached the top level." : ""}</p>`;
+    $("mc-stats").innerHTML = `<span><b>${cols.length}</b>columns</span><span><b>${words}</b>words written</span>`;
+    $("sheet-note").hidden = !(sheet.error || !SHEET_URL);
+    $("sheet-note").textContent = sheet.error
+      ? "Could not reach the class sheet. Your work will be saved on this device for now."
+      : "Your columns are saved on this device.";
+
+    const done = readDone();
+    const published = new Set(cols.map((c) => c.lessonId));
+    const sorted = lessons.slice().sort((a, b) => (!!done[b.id] - !!done[a.id]) || b.date.localeCompare(a.date));
+    const limit = +($("story-list").dataset.limit || 9);
+    $("story-list").innerHTML = sorted.slice(0, limit).map((l) => {
+      const c = cats[l.category] || { name: l.category, color: "#545658" };
+      return `<a class="story" href="#story-${esc(l.id)}" style="--c:${c.color}">
+        <span class="label">${esc(c.name)}</span>
+        <h3>${esc(l.title)}</h3>
+        <span class="story-tags">${done[l.id] ? '<span class="tag ok">Read</span>' : ""}${published.has(l.id) ? '<span class="tag">Column written</span>' : ""}<span class="tag muted">${esc(l.date)}</span></span>
+      </a>`;
+    }).join("");
+    $("more-stories").hidden = limit >= sorted.length;
+    show("home");
+  }
+
+  async function renderStory(id) {
+    const l = await getLesson(id);
+    const c = cats[l.category] || { name: l.category, color: "#545658" };
+    $("story-head").innerHTML = `<span class="label" style="--c:${c.color}">${esc(c.name)}</span>
+      <h1 class="mc-title">${esc(l.title)}</h1><p class="summary">${esc(l.summary)}</p>
+      <p><a class="text-link" href="index.html#lesson-${esc(l.id)}">Read the story again →</a></p>`;
+    $("question-list").innerHTML = l.questions.map((q, i) => `
+      <a class="q-card" href="#write-${esc(l.id)}-${i}">
+        <span class="q-num">Question ${i + 1}</span>
+        <p>${esc(q.question)}</p>
+        <span class="q-go">${store.get(`draft:${l.id}:${i}`, null) ? "Continue writing →" : "Write about this →"}</span>
+      </a>`).join("");
+    show("story");
+  }
+
+  // ---------- Editor ----------
+  function parseFrame(frame, source) {
+    // -> [{t:"fixed", s}, {t:"short"|"long", hint}]
+    const out = [];
+    const re = /\[\[(.+?)\]\]|\(\((.+?)\)\)/g;
+    let last = 0, m;
+    frame = frame.replace(/\{source\}/g, source);
+    while ((m = re.exec(frame))) {
+      if (m.index > last) out.push({ t: "fixed", s: frame.slice(last, m.index) });
+      out.push(m[1] ? { t: "short", hint: m[1] } : { t: "long", hint: m[2] });
+      last = re.lastIndex;
+    }
+    if (last < frame.length) out.push({ t: "fixed", s: frame.slice(last) });
+    return out;
+  }
+
+  async function renderEditor(id, q) {
+    const l = await getLesson(id);
+    if (!l.questions[q]) { location.hash = "#story-" + id; return; }
+    const { level, preview } = levelInfo();
+    const key = `draft:${id}:${q}`;
+    const saved = store.get(key, null);
+    const lvl = saved && saved.level ? saved.level : level; // a draft keeps the level it was started at
+    ed = { l, q, key, level: preview ? level : lvl, parts: [], errors: [], checked: saved ? saved.checked : false,
+      draftText: saved ? saved.draftText : "", errorsFirst: saved ? saved.errorsFirst : 0, values: saved ? saved.values : {} };
+    if (preview) ed.values = saved && saved.level === level ? saved.values : {};
+
+    const c = cats[l.category] || { name: l.category, color: "#545658" };
+    $("ed-head").innerHTML = `
+      <p class="meta-line"><span class="label" style="--c:${c.color}">${esc(c.name)}</span><span class="bar"></span>
+        Level ${ed.level} · ${LEVELS[ed.level - 1].name}<span class="bar"></span><a class="text-link" href="index.html#lesson-${esc(l.id)}" target="_blank" rel="noopener">Read the story again</a></p>
+      <div class="ed-question"><span>Your question</span><p>${esc(l.questions[q].question)}</p></div>`;
+
+    const source = l.source_name || "the news";
+    let html = `<label class="byline-row">By <input id="byline" maxlength="40" autocomplete="off" placeholder="Your name" value="${esc(store.get("name", ""))}"></label>
+      <div class="sec sec-headline"><div class="sec-title"><b>Headline</b><span>A short, strong title for your column.</span></div>
+      <div class="frame"><span class="blank short headline" contenteditable="plaintext-only" spellcheck="false" data-i="0" data-ph="Your headline"></span></div></div>`;
+    ed.parts.push({ t: "short", hint: "headline", sec: "headline" });
+    for (const s of SECTIONS) {
+      const segs = parseFrame(s.frames[ed.level - 1], source);
+      const solo = segs.length === 1 && segs[0].t === "long";
+      html += `<div class="sec"><div class="sec-title"><b>${s.title}</b><span>${s.job}</span></div><div class="frame${solo ? " solo" : ""}">`;
+      for (const g of segs) {
+        if (g.t === "fixed") { html += `<span class="fixed">${esc(g.s)}</span>`; ed.parts.push({ ...g, sec: s.key }); continue; }
+        const i = ed.parts.length;
+        ed.parts.push({ ...g, sec: s.key });
+        html += `<span class="blank ${g.t}" contenteditable="plaintext-only" spellcheck="false" data-i="${i}" data-ph="${esc(g.hint)}"></span>`;
+      }
+      html += `</div></div>`;
+    }
+    $("ed-body").innerHTML = html;
+    document.querySelectorAll("#ed-body .blank").forEach((b) => {
+      const v = ed.values[b.dataset.i];
+      if (v) b.textContent = v;
+    });
+
+    $("word-bank").innerHTML = (l.glossary || []).map((g) => `<button type="button" class="wb" data-w="${esc(g.word)}" title="${esc(g.definition)}">${esc(g.word)}</button>`).join("") || '<p class="muted">No words for this story.</p>';
+    $("phrase-bank").innerHTML = PHRASES.map((p, i) => `<details${i < 2 ? " open" : ""}><summary>${p.use}</summary><ul>${p.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
+    $("check-result").innerHTML = "";
+    $("publish-box").hidden = true;
+    updateCounts();
+    show("write");
+  }
+
+  const blankEls = () => [...document.querySelectorAll("#ed-body .blank")];
+  const words = (s) => (s.match(/[A-Za-z']+/g) || []).length;
+
+  function collectValues() {
+    const v = {};
+    blankEls().forEach((b) => { v[b.dataset.i] = b.textContent.replace(/\s+/g, " ").trim(); });
+    return v;
+  }
+  function saveDraft() {
+    ed.values = collectValues();
+    store.set(ed.key, { level: ed.level, values: ed.values, checked: ed.checked, draftText: ed.draftText, errorsFirst: ed.errorsFirst, at: Date.now() });
+  }
+
+  // Build the full column. Returns text + where each blank sits in it.
+  function buildText(values) {
+    let text = "", ranges = [];
+    const add = (s) => { text += s; };
+    ed.parts.forEach((p, i) => {
+      if (p.sec === "headline") { ranges.push({ i, start: 0, end: (values[i] || "").length }); add((values[i] || "") + "\n\n"); return; }
+      const prev = ed.parts[i - 1];
+      if (prev && prev.sec !== p.sec) {
+        const ps = SECTIONS.find((s) => s.key === prev.sec), cs = SECTIONS.find((s) => s.key === p.sec);
+        if (ps && cs) add(ps.para === cs.para ? " " : "\n\n");
+      }
+      if (p.t === "fixed") { add(p.s); return; }
+      let v = values[i] || "";
+      // a sentence blank followed by more text should end with a space
+      if (v && p.t === "long" && ed.parts[i + 1] && ed.parts[i + 1].t === "fixed" && ed.parts[i + 1].sec === p.sec && !/^\s/.test(ed.parts[i + 1].s)) v += " ";
+      ranges.push({ i, start: text.length, end: text.length + v.trimEnd().length });
+      add(v);
+    });
+    text = text.replace(/[ \t]+\n/g, "\n").replace(/ {2,}/g, " ");
+    return { text, ranges };
+  }
+  // Column text without the headline (what gets published as the body).
+  const columnBody = (values) => buildText(values).text.split("\n\n").slice(1).join("\n\n").trim();
+
+  function updateCounts() {
+    const v = collectValues();
+    const written = Object.values(v).reduce((n, s) => n + words(s), 0);
+    const empty = Object.values(v).filter((s) => !s).length;
+    $("count").innerHTML = `<b>${written}</b> words written by you${empty ? ` · <span>${empty} blank${empty > 1 ? "s" : ""} left</span>` : ""}`;
+    const all = Object.values(v).join(" ").toLowerCase();
+    document.querySelectorAll("#word-bank .wb").forEach((w) => {
+      const stem = w.dataset.w.toLowerCase().replace(/(es|s|ed|d)$/, "");
+      w.classList.toggle("used", stem.length > 2 && all.includes(stem));
+    });
+    return { written, empty };
+  }
+
+  // Caret helpers for contenteditable blanks.
+  function caretOffset(el) {
+    const sel = getSelection();
+    if (!sel.rangeCount || !el.contains(sel.anchorNode)) return null;
+    const r = sel.getRangeAt(0).cloneRange(), pre = document.createRange();
+    pre.selectNodeContents(el); pre.setEnd(r.endContainer, r.endOffset);
+    return pre.toString().length;
+  }
+  function setCaret(el, off) {
+    const node = el.firstChild; if (!node) return;
+    const r = document.createRange();
+    r.setStart(node, Math.min(off, node.length)); r.collapse(true);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+
+  function paintErrors() {
+    blankEls().forEach((b) => {
+      const i = +b.dataset.i, txt = b.textContent;
+      const errs = ed.errors.filter((e) => e.blank === i).sort((a, b2) => a.off - b2.off);
+      if (!errs.length) return;
+      let html = "", pos = 0;
+      for (const e of errs) {
+        if (e.off < pos) continue;
+        html += esc(txt.slice(pos, e.off)) + `<mark class="err ${e.kind}" data-e="${ed.errors.indexOf(e)}">${esc(txt.slice(e.off, e.off + e.len))}</mark>`;
+        pos = e.off + e.len;
+      }
+      b.innerHTML = html + esc(txt.slice(pos));
+    });
+  }
+
+  function styleCheck(text, ranges) {
+    const out = [];
+    for (const r of ranges) {
+      const s = text.slice(r.start, r.end);
+      for (const rule of STYLE_RULES) {
+        rule.re.lastIndex = 0;
+        let m;
+        while ((m = rule.re.exec(s))) out.push({ blank: r.i, off: m.index, len: m[0].length, kind: "style", hint: rule.hint, more: rule.tip });
+      }
+    }
+    return out;
+  }
+
+  async function checkWriting() {
+    const btn = $("btn-check");
+    const values = collectValues();
+    const { text, ranges } = buildText(values);
+    if (!Object.values(values).some(Boolean)) { $("check-result").innerHTML = '<p class="warn">Write something first.</p>'; return; }
+    btn.disabled = true; btn.textContent = "Checking…";
+    let ltErrs = [], ltFailed = false;
+    try {
+      const body = new URLSearchParams({ text, language: "en-US", disabledRules: "WHITESPACE_RULE,EN_QUOTES,DASH_RULE" });
+      const r = await fetch(LT_URL, { method: "POST", body });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      for (const m of j.matches) {
+        const rg = ranges.find((x) => m.offset >= x.start && m.offset < x.end);
+        if (!rg) continue; // a problem in the given frame text, not the student's words
+        const cat = (m.rule && m.rule.category && m.rule.category.id) || "GRAMMAR";
+        const kind = cat === "TYPOS" ? "spell" : "grammar";
+        ltErrs.push({ blank: rg.i, off: m.offset - rg.start, len: Math.max(1, Math.min(m.length, rg.end - m.offset)), kind,
+          hint: LT_HINTS[cat] || LT_HINTS.GRAMMAR, more: m.message, fixes: (m.replacements || []).slice(0, 3).map((x) => x.value) });
+      }
+    } catch { ltFailed = true; }
+    const st = styleCheck(text, ranges);
+    // drop style marks that overlap a spelling/grammar mark
+    ed.errors = ltErrs.concat(st.filter((s) => !ltErrs.some((e) => e.blank === s.blank && s.off < e.off + e.len && e.off < s.off + s.len)));
+    if (!ed.checked) { ed.checked = true; ed.draftText = text; ed.errorsFirst = ed.errors.length; }
+    saveDraft();
+    paintErrors();
+    btn.disabled = false; btn.textContent = "Check my writing";
+
+    const n = (k) => ed.errors.filter((e) => e.kind === k).length;
+    const sg = n("spell") + n("grammar"), sy = n("style");
+    $("check-result").innerHTML = ltFailed
+      ? `<p class="warn">The spelling and grammar checker is not available right now. Formal style: <b>${sy}</b> to look at.</p>`
+      : ed.errors.length
+        ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>. Tap an underlined word to see a hint, then fix it yourself.</p>`
+        : `<p class="good">No problems found. Your column is ready to publish.</p>`;
+  }
+
+  function openPop(mark) {
+    const e = ed.errors[+mark.dataset.e]; if (!e) return;
+    const pop = $("pop");
+    const label = { spell: "Spelling", grammar: "Grammar", style: "Formal style" }[e.kind];
+    pop.innerHTML = `<span class="pop-kind ${e.kind}">${label}</span><p>${esc(e.hint)}</p>
+      <button type="button" class="pop-more">Show me more</button>
+      <div class="pop-answer" hidden><p>${esc(e.more || "")}</p>${e.fixes && e.fixes.length ? `<p>Try: ${e.fixes.map((f) => `<b>${esc(f)}</b>`).join(" / ")}</p>` : ""}</div>`;
+    pop.hidden = false;
+    const r = mark.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8)) + "px";
+    pop.style.top = r.bottom + scrollY + 8 + "px";
+    pop.querySelector(".pop-more").onclick = () => { pop.querySelector(".pop-answer").hidden = false; pop.querySelector(".pop-more").hidden = true; };
+  }
+
+  function preparePublish() {
+    const { empty } = updateCounts();
+    const name = $("byline").value.trim();
+    const box = $("publish-box");
+    const issues = [];
+    if (!name) issues.push("Write your name next to \"By\".");
+    if (empty) issues.push(`Fill in every blank (${empty} left).`);
+    if (!ed.checked) issues.push("Check your writing at least once.");
+    if (issues.length) { box.innerHTML = `<p class="warn">${issues.join(" ")}</p>`; box.hidden = false; return; }
+    const left = ed.errors.length;
+    box.innerHTML = left
+      ? `<p class="warn">There ${left === 1 ? "is still 1 underlined word" : `are still ${left} underlined words`}. You can fix them or publish now.</p><button class="btn primary" id="btn-confirm">Publish anyway</button>`
+      : `<p>Your column will appear in <b>My Newspaper</b>.</p><button class="btn primary" id="btn-confirm">Publish my column</button>`;
+    box.hidden = false;
+    $("btn-confirm").onclick = publish;
+  }
+
+  async function publish() {
+    const btn = $("btn-confirm"); btn.disabled = true; btn.textContent = "Publishing…";
+    const values = collectValues();
+    const used = [...document.querySelectorAll("#word-bank .wb.used")].map((w) => w.dataset.w);
+    const col = {
+      id: `${ed.l.id}:${ed.q}:${Date.now()}`,
+      date: new Date().toISOString().slice(0, 10),
+      name: $("byline").value.trim(),
+      lessonId: ed.l.id, lessonTitle: ed.l.title, category: ed.l.category,
+      question: ed.l.questions[ed.q].question,
+      level: ed.level,
+      headline: values[0] || "",
+      text: columnBody(values),
+      draft: ed.draftText,
+      errorsFirst: ed.errorsFirst, errorsLeft: ed.errors.length,
+      words: Object.values(values).reduce((n, s) => n + words(s), 0),
+      wordBank: used.join(", "),
+      comment: "",
+    };
+    let sent = false;
+    if (SHEET_URL) {
+      try {
+        const r = await fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "publish", column: col }) });
+        const j = await r.json(); sent = !!j.ok;
+      } catch { sent = false; }
+    }
+    const local = store.get("columns", []); local.unshift({ ...col, sent }); store.set("columns", local);
+    if (sheet.columns) sheet.columns.unshift(col);
+    store.del(ed.key);
+    location.hash = "#column-0";
+    if (SHEET_URL && !sent) setTimeout(() => alertBar("Could not reach the class sheet. The column was saved on this device."), 50);
+  }
+
+  function alertBar(msg) { const a = $("alert"); a.textContent = msg; a.hidden = false; setTimeout(() => { a.hidden = true; }, 6000); }
+
+  // ---------- My Newspaper ----------
+  function renderPaper() {
+    const cols = myColumns();
+    $("paper-list").innerHTML = cols.length ? cols.map((c, n) => {
+      const cat = cats[c.category] || { name: c.category, color: "#545658" };
+      return `<a class="paper-item" href="#column-${n}" style="--c:${cat.color}">
+        <span class="label">${esc(cat.name)}</span>
+        <h3>${esc(c.headline || "Untitled")}</h3>
+        <p>${esc(String(c.text).split("\n")[0].slice(0, 160))}…</p>
+        <span class="story-tags"><span class="tag muted">${esc(fmtDate(new Date(c.date + "T00:00:00")))}</span><span class="tag muted">Level ${esc(c.level)}</span>${c.comment ? '<span class="tag ok">Teacher\'s note</span>' : ""}</span>
+      </a>`;
+    }).join("") : `<p class="muted">No columns yet. <a class="text-link" href="#">Write your first one →</a></p>`;
+    show("paper");
+  }
+
+  function renderColumn(n) {
+    const c = myColumns()[n];
+    if (!c) { location.hash = "#paper"; return; }
+    const cat = cats[c.category] || { name: c.category, color: "#545658" };
+    $("column").innerHTML = `
+      <p class="meta-line"><span class="label" style="--c:${cat.color}">${esc(cat.name)} · Column</span><span class="bar"></span>${esc(fmtDate(new Date(c.date + "T00:00:00")))}</p>
+      <h1 class="mc-title">${esc(c.headline || "Untitled")}</h1>
+      <p class="col-by">By <b>${esc(c.name || "")}</b> · Level ${esc(c.level)}</p>
+      <div class="col-body">${String(c.text).split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      <aside class="col-q"><span>Written in response to</span><p>${esc(c.question)}</p><a class="text-link" href="index.html#lesson-${esc(c.lessonId)}">${esc(c.lessonTitle)}</a></aside>
+      ${c.comment ? `<aside class="col-note"><span>Teacher's note</span><p>${esc(c.comment)}</p></aside>` : ""}
+      <p class="col-stats">${c.errorsFirst !== undefined && c.errorsFirst !== "" ? `Fixed ${Math.max(0, c.errorsFirst - c.errorsLeft)} of ${c.errorsFirst} issues found in the first check · ` : ""}${esc(c.words)} words written</p>`;
+    show("column");
+  }
+
+  // ---------- Router & events ----------
+  async function route() {
+    $("pop").hidden = true;
+    const h = decodeURIComponent(location.hash.slice(1));
+    try {
+      let m;
+      if ((m = h.match(/^write-(.+)-(\d)$/))) await renderEditor(m[1], +m[2]);
+      else if ((m = h.match(/^story-(.+)$/))) await renderStory(m[1]);
+      else if (h === "paper") renderPaper();
+      else if ((m = h.match(/^column-(\d+)$/))) renderColumn(+m[1]);
+      else renderHome();
+    } catch (e) {
+      $("status").hidden = false; $("status").textContent = "Something went wrong. Please go back and try again.";
+    }
+  }
+
+  document.addEventListener("input", (e) => {
+    const b = e.target.closest && e.target.closest("#ed-body .blank");
+    if (b) {
+      if (b.querySelector("mark")) {
+        const off = caretOffset(b);
+        const i = +b.dataset.i;
+        b.textContent = b.textContent;
+        ed.errors = ed.errors.map((x) => (x.blank === i ? null : x)).filter(Boolean);
+        if (off != null) setCaret(b, off);
+        $("pop").hidden = true;
+      }
+      if (!b.textContent) b.innerHTML = "";
+      updateCounts(); saveDraft();
+    }
+    if (e.target.id === "byline") store.set("name", e.target.value.trim());
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.closest && e.target.closest("#ed-body .blank")) {
+      e.preventDefault();
+      const all = blankEls(), i = all.indexOf(e.target.closest(".blank"));
+      if (all[i + 1]) all[i + 1].focus();
+    }
+  });
+  document.addEventListener("paste", (e) => {
+    const b = e.target.closest && e.target.closest("#ed-body .blank");
+    if (!b) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " "));
+  });
+  document.addEventListener("click", (e) => {
+    const mark = e.target.closest("mark.err");
+    if (mark) { openPop(mark); return; }
+    if (!e.target.closest("#pop")) $("pop").hidden = true;
+    const wb = e.target.closest(".wb");
+    if (wb) { wb.classList.toggle("show-def"); }
+  });
+  $("btn-check").addEventListener("click", checkWriting);
+  $("btn-publish").addEventListener("click", preparePublish);
+  $("more-stories").addEventListener("click", () => { const s = $("story-list"); s.dataset.limit = (+(s.dataset.limit || 9) + 9); renderHome(); });
+  window.addEventListener("hashchange", route);
+
+  (async () => {
+    try {
+      const [ls, cs] = await Promise.all([loadJSON("data/lessons.json"), loadJSON("data/categories.json"), loadSheet()]);
+      lessons = ls; cs.forEach((c) => { cats[c.key] = c; });
+    } catch {
+      $("status").textContent = "Could not load the stories. Please refresh the page."; return;
+    }
+    route();
+  })();
+})();
