@@ -1,0 +1,215 @@
+{
+  "id": "2026-12-16-a-watch-that-listens-all-day-is-apple-s-new-ai-leg",
+  "date": "2026-12-16",
+  "category": "internet",
+  "source_name": "The Korea Herald",
+  "source_url": "https://www.koreaherald.com/article/10971577",
+  "source_title": "Apple Watch AI can listen to conversations all day. Is that legal in Korea?",
+  "title": "A Watch That Listens All Day: Is Apple's New AI Legal in Korea?",
+  "summary": "A new AI feature on Apple's latest watches can listen for hours and summarize conversations, even ones the wearer is not part of. Korean officials and legal experts say using it could break Korea's privacy laws.",
+  "parts": [
+    {
+      "heading": "Someone at the next table",
+      "paragraphs": [
+        "Imagine you are having a private chat in English with a friend at a café in South Korea. Someone nearby is wearing one of Apple's newest watches. By the end of the day, they could have an AI-written [[summary]] of what you said, and neither of you would know.",
+        "Recording conversations with a smartwatch is not new. But Apple's latest watches have an AI [[feature]] called Siri Recap. Once it is turned on, it can listen for hours and [[summarize]] conversations without the wearer starting a recording each time. It then deletes the original sound. \"If the device is running continuously and also records conversations between other people nearby, that could become a legal issue,\" an official at the Ministry of Justice told The Korea Herald.",
+        "Apple has delayed the feature's public [[release]] [[indefinitely]] because of [[privacy]] concerns. But it can still be used in Korea through Apple's [[beta]] software. It does not support Korean yet, but it can already summarize conversations in English."
+      ]
+    },
+    {
+      "heading": "No sound file, no problem?",
+      "paragraphs": [
+        "Samsung Galaxy phones can already record calls that their users take part in, and some services can summarize those calls with AI. What makes Siri Recap different is that it can listen for hours, uses little battery and does not warn the people nearby. That means it can [[pick up]] conversations that the wearer is not part of. A New York Times reporter who tested it found that it had summarized a conversation between two colleagues near her that she had not even heard.",
+        "Under Korea's Protection of Communications Secrets Act, recording or listening [[electronically]] to private conversations between other people can be punished with one to 10 years in prison. Apple says speech is turned into text on the device, the sound is deleted at once, and summaries are made securely. But the Justice Ministry official said the law is not only about saved sound files. Turning other people's private talk into text could also be a problem. Law professor Cho Soo-young agrees: \"Immediately deleting the original data afterward does not make an [[offense]] that has already been committed lawful.\""
+      ]
+    },
+    {
+      "heading": "Even your own conversations",
+      "paragraphs": [
+        "In Korea, recording your own conversations without the other person's [[consent]] is not a crime. But it can still lead to a [[lawsuit]]. In October last year, Korea's Supreme Court said that recording someone's voice against their wishes can [[violate]] their \"right to voice\". Cho says recording to collect [[evidence]] in an argument may be [[justified]], but using AI just to remember everyday talk is harder to defend.",
+        "The summaries are another worry. An official at Korea's privacy commission said that when conversations are collected all day, the combined information could become [[personal information]]."
+      ]
+    },
+    {
+      "heading": "What should change?",
+      "paragraphs": [
+        "Cho says that for these devices to be legal, companies must stop \"always-on\" listening. She wants lights or sounds to warn people, [[permission]] from everyone in the conversation, and technology that filters out other people's talk. Apple told Bloomberg it would keep improving the feature and listen to feedback. Whether the watch can warn people nearby and keep conversations at the next table out of its summaries is still an open question."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "summary",
+      "pos": "noun",
+      "definition": "a short report that gives only the main points",
+      "example": "Write a short summary of the story in three sentences."
+    },
+    {
+      "word": "feature",
+      "pos": "noun",
+      "definition": "a part or function of a machine, phone or app",
+      "example": "This phone has a new camera feature."
+    },
+    {
+      "word": "summarize",
+      "pos": "verb",
+      "definition": "to give only the main points of something",
+      "example": "Can you summarize the movie for me?"
+    },
+    {
+      "word": "release",
+      "pos": "noun",
+      "definition": "the act of making a product available to the public",
+      "example": "Fans are waiting for the release of the new game."
+    },
+    {
+      "word": "indefinitely",
+      "pos": "adverb",
+      "definition": "for a period of time with no fixed end",
+      "example": "The concert has been postponed indefinitely."
+    },
+    {
+      "word": "privacy",
+      "pos": "noun",
+      "definition": "the right to keep your personal life and information to yourself",
+      "example": "Reading someone's messages without asking is a lack of respect for their privacy."
+    },
+    {
+      "word": "beta",
+      "pos": "adjective",
+      "definition": "describing a test version of software that is not finished yet",
+      "example": "I tried the beta version of the app before it came out."
+    },
+    {
+      "word": "pick up",
+      "pos": "phrasal verb",
+      "definition": "to receive or catch a sound or signal",
+      "example": "The microphone picked up every word."
+    },
+    {
+      "word": "electronically",
+      "pos": "adverb",
+      "definition": "by using electronic machines such as computers or phones",
+      "example": "You can now pay all your bills electronically."
+    },
+    {
+      "word": "offense",
+      "pos": "noun",
+      "definition": "an action that breaks the law; a crime",
+      "example": "Driving without a licence is a serious offense."
+    },
+    {
+      "word": "consent",
+      "pos": "noun",
+      "definition": "permission to do something",
+      "example": "You need your parents' consent to go on the school trip."
+    },
+    {
+      "word": "lawsuit",
+      "pos": "noun",
+      "definition": "a case in which one person or group asks a court to decide a disagreement with another",
+      "example": "The singer started a lawsuit against the company."
+    },
+    {
+      "word": "violate",
+      "pos": "verb",
+      "definition": "to break a law or rule, or not respect someone's rights",
+      "example": "Posting someone's photo without asking may violate their rights."
+    },
+    {
+      "word": "evidence",
+      "pos": "noun",
+      "definition": "facts or things that show something is true",
+      "example": "The police found evidence that he was there."
+    },
+    {
+      "word": "justified",
+      "pos": "adjective",
+      "definition": "having a good reason; fair and right",
+      "example": "Her anger was justified because he lied to her."
+    },
+    {
+      "word": "personal information",
+      "pos": "noun",
+      "definition": "facts about a person, such as their name, address or habits, that can show who they are",
+      "example": "Never share your personal information with strangers online."
+    },
+    {
+      "word": "permission",
+      "pos": "noun",
+      "definition": "the act of allowing someone to do something",
+      "example": "You must ask permission before you leave the classroom."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main question of this article?",
+      "options": [
+        "Whether Apple Watches are too expensive in Korea",
+        "Whether using Siri Recap could break Korean privacy laws",
+        "Whether Samsung phones are better than Apple Watches",
+        "Whether AI can speak Korean"
+      ],
+      "answer": 1,
+      "explanation": "The article asks if Apple's always-listening AI feature is legal in Korea."
+    },
+    {
+      "question": "What makes Siri Recap different from older recording tools?",
+      "options": [
+        "It only works in Korean",
+        "It needs a lot of battery",
+        "It can listen for hours without warning people nearby",
+        "It saves every sound file forever"
+      ],
+      "answer": 2,
+      "explanation": "It can listen for hours with little battery use and without alerting people nearby."
+    },
+    {
+      "question": "Under Korean law, what is the punishment for recording private conversations between other people?",
+      "options": [
+        "A small fine only",
+        "One to 10 years in prison",
+        "A warning letter",
+        "No punishment"
+      ],
+      "answer": 1,
+      "explanation": "The Protection of Communications Secrets Act says it can be punished with one to 10 years in prison."
+    },
+    {
+      "question": "Recording your own conversation \"without the other person's consent\" is not a crime in Korea. What does \"consent\" mean?",
+      "options": [
+        "Permission",
+        "Voice",
+        "Money",
+        "Evidence"
+      ],
+      "answer": 0,
+      "explanation": "Consent means giving permission for something to happen."
+    },
+    {
+      "question": "Why does the Justice Ministry official think Siri Recap could still be a problem even though it deletes the sound?",
+      "options": [
+        "Because the watch is made in another country",
+        "Because the summaries are written in English",
+        "Because the battery could break",
+        "Because the law is not only about saved sound files"
+      ],
+      "answer": 3,
+      "explanation": "The official said turning other people's private talk into text could also raise legal issues."
+    }
+  ],
+  "questions": [
+    {
+      "question": "The watch deletes the sound but keeps a summary of what people said. Does it matter how a machine remembers your words, or only that it remembers them at all?",
+      "follow_up": "Would you feel differently if a friend wrote down everything you said in a notebook? Why?"
+    },
+    {
+      "question": "Professor Cho says \"everyday convenience\" is not a good enough reason to take away other people's privacy. When is it OK to make life easier for yourself if it might affect others?",
+      "follow_up": "Think of an app or gadget you use. Does it affect anyone else's privacy? Should you care?"
+    },
+    {
+      "question": "Apple released the feature in a test version before the law and the public were ready. Who should decide what new technology is allowed: the companies, the government or the users?",
+      "follow_up": "If you invented a powerful new gadget, what rules would you set for it, and why?"
+    }
+  ]
+}
