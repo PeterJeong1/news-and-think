@@ -1,0 +1,227 @@
+{
+  "id": "2026-12-19-the-taxman-is-back-should-fishermen-be-allowed-to",
+  "date": "2026-12-19",
+  "category": "animals",
+  "source_name": "ABC News",
+  "source_url": "https://abcnews.com/Business/wireStory/fishermen-sharks-stealing-catch-killing-sharks-answer-139009450",
+  "source_title": "Fishermen say sharks are stealing their catch. Is killing sharks the answer?",
+  "title": "'The Taxman' Is Back: Should Fishermen Be Allowed to Kill More Sharks?",
+  "summary": "In the US, many fishermen say sharks are stealing more and more of the fish they catch, and the government may let them kill more sharks. Scientists warn that sharks are only just recovering and that killing them will not solve the problem.",
+  "parts": [
+    {
+      "heading": "Losing fish to 'the taxman'",
+      "paragraphs": [
+        "Off the coast of Florida, captain John Bobnar finally had a fish on his line after a quiet morning. But after two turns of the [[reel]], the line went [[slack]] and the fish was gone. Bobnar guessed a shark was to blame. Fishermen call sharks “the taxman”, because, like the government, they always take a share.",
+        "Lately, many [[recreational]] fishermen say the taxman is taking far too much, and some believe it is time to reduce the number of sharks. The US government agency NOAA is now [[proposing]] changes that could let [[anglers]] kill more sharks in the Atlantic. Critics say this shows the growing political power of the sport-fishing industry. Charles Witek, a fisherman and lawyer, worries that “we are talking about politics here rather than scientific management.”"
+      ]
+    },
+    {
+      "heading": "Why there are more sharks",
+      "paragraphs": [
+        "Scientists call this problem [[depredation]]: when wild [[predators]] take fishermen's catch or farmers' animals. Researchers say it is happening more often because [[conservation]] laws are working and predator numbers are [[rebounding]]. From the 1970s, sharks were killed in huge numbers for their meat and especially their fins, which are a [[delicacy]] in parts of Asia. A study in the journal Nature found that shark and ray populations around the world fell by 71% between 1970 and 2018.",
+        "Sharks matter to the ocean. At the top of the [[food chain]], they keep other species in balance and help [[fisheries]] stay healthy. The US began protecting sharks in the 1990s, and their numbers are “only now starting to creep back up,” says shark researcher Stephen Kajiura, who adds that they are nowhere near their old levels. At the same time, there are more anglers on the water than ever, and NOAA surveys show depredation has [[tripled]] in the last 20 years."
+      ]
+    },
+    {
+      "heading": "Angry anglers",
+      "paragraphs": [
+        "In Florida, fishing captain Doug Covin says half the fish his customers hook never reach the boat. Just starting his engine can attract six to eight bull sharks. Bull sharks and sandbar sharks cause the most trouble, although sandbar sharks have been protected since 2008 because of [[overfishing]]. Businessman Robert Navarro says customers paying $2,000 for a fishing trip will stop coming if they lose 70% of their fish.",
+        "Some people have [[taken matters into their own hands]]. Divers have found sharks with bullet wounds, and one shark was photographed with a knife in its back. NOAA's proposal could raise the limit from one bull shark per trip to three, and could let catch limits rise further if populations are healthy. Sonja Fordham of Shark Advocates International called it one of the most worrying proposals she has seen in decades."
+      ]
+    },
+    {
+      "heading": "Learning to live together",
+      "paragraphs": [
+        "Researchers say higher limits might help a little but will not end the problem. University of Miami professor Elizabeth Babcock says it is impossible to kill enough sharks to stop depredation. “I think we have to find some way to change our behavior or methods to [[coexist]] with them,” she says. That could mean moving to other fishing areas when sharks are common, or using devices that [[deter]] sharks with [[electromagnetic fields]], although these are expensive and still being tested.",
+        "Some [[captains]] still want more sharks killed, but not everyone sees sharks as the enemy. Witek remembers watching a blue shark steal a fish from a line when he was 13 years old, in 1968. For him, today's sharks are simply a return to normal."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "reel",
+      "pos": "noun",
+      "definition": "a round part on a fishing rod that you turn to wind the line in",
+      "example": "He turned the reel quickly to pull in the fish."
+    },
+    {
+      "word": "slack",
+      "pos": "adjective",
+      "definition": "loose, not pulled tight",
+      "example": "The rope went slack when the dog stopped pulling."
+    },
+    {
+      "word": "recreational",
+      "pos": "adjective",
+      "definition": "done for fun in your free time, not as a job",
+      "example": "Recreational cycling is popular along the Han River."
+    },
+    {
+      "word": "anglers",
+      "pos": "noun",
+      "definition": "people who fish with a rod and line, usually for fun",
+      "example": "Anglers sat by the lake all morning."
+    },
+    {
+      "word": "depredation",
+      "pos": "noun",
+      "definition": "when wild animals attack or eat animals that people have caught or farm",
+      "example": "Wolves cause depredation on some sheep farms."
+    },
+    {
+      "word": "predators",
+      "pos": "noun",
+      "definition": "animals that hunt and eat other animals",
+      "example": "Lions are predators."
+    },
+    {
+      "word": "conservation",
+      "pos": "noun",
+      "definition": "protecting nature, animals and plants",
+      "example": "Conservation groups are trying to save the forest."
+    },
+    {
+      "word": "rebounding",
+      "pos": "verb",
+      "definition": "going back up after falling",
+      "example": "The number of tourists is rebounding after the pandemic."
+    },
+    {
+      "word": "delicacy",
+      "pos": "noun",
+      "definition": "a rare or expensive food that people think is special",
+      "example": "In some countries, snails are a delicacy."
+    },
+    {
+      "word": "food chain",
+      "pos": "noun",
+      "definition": "the order in which living things eat each other",
+      "example": "Plants are at the bottom of the food chain."
+    },
+    {
+      "word": "overfishing",
+      "pos": "noun",
+      "definition": "catching so many fish that their numbers fall too low",
+      "example": "Overfishing has made some fish very rare."
+    },
+    {
+      "word": "coexist",
+      "pos": "verb",
+      "definition": "live together in the same place without problems",
+      "example": "Cats and dogs can coexist peacefully."
+    },
+    {
+      "word": "deter",
+      "pos": "verb",
+      "definition": "make someone or something not want to do something",
+      "example": "Bright lights deter thieves."
+    },
+    {
+      "word": "proposing",
+      "pos": "verb",
+      "definition": "officially suggesting a plan",
+      "example": "The school is proposing a later start time."
+    },
+    {
+      "word": "fisheries",
+      "pos": "noun",
+      "definition": "areas of sea where fish are caught, or the business of catching them",
+      "example": "Many fisheries close in summer to protect young fish."
+    },
+    {
+      "word": "tripled",
+      "pos": "verb",
+      "definition": "became three times bigger",
+      "example": "The price of the concert tickets tripled."
+    },
+    {
+      "word": "taken matters into their own hands",
+      "pos": "idiom",
+      "definition": "dealt with a problem themselves because others did not, sometimes in a way that is not allowed",
+      "example": "When the city did nothing, the neighbours took matters into their own hands and fixed the road."
+    },
+    {
+      "word": "electromagnetic fields",
+      "pos": "noun",
+      "definition": "invisible areas of energy made by electricity and magnets",
+      "example": "Some animals can sense electromagnetic fields."
+    },
+    {
+      "word": "captains",
+      "pos": "noun",
+      "definition": "people in charge of a boat or ship",
+      "example": "The captains met before the boat race."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main debate in this story?",
+      "options": [
+        "Whether people should eat more shark meat",
+        "Whether killing more sharks will solve the problem of sharks taking fishermen's catch",
+        "Whether fishing should be banned in Florida",
+        "Whether sharks are dangerous to swimmers"
+      ],
+      "answer": 1,
+      "explanation": "Fishermen want fewer sharks, but scientists doubt killing them will stop depredation."
+    },
+    {
+      "question": "Why do fishermen call sharks 'the taxman'?",
+      "options": [
+        "Sharks always take a share of their catch",
+        "Sharks are protected by the government",
+        "Fishermen must pay a tax to catch sharks",
+        "Sharks appear at the end of the year"
+      ],
+      "answer": 0,
+      "explanation": "Like taxes, sharks always take a cut of the fish."
+    },
+    {
+      "question": "By how much did global shark and ray populations fall from 1970 to 2018?",
+      "options": [
+        "17%",
+        "50%",
+        "90%",
+        "71%"
+      ],
+      "answer": 3,
+      "explanation": "A study in Nature found they plummeted 71%."
+    },
+    {
+      "question": "Professor Babcock says people must 'coexist' with sharks. What does 'coexist' mean?",
+      "options": [
+        "Hunt them carefully",
+        "Move them to other oceans",
+        "Live alongside them without conflict",
+        "Study them in a lab"
+      ],
+      "answer": 2,
+      "explanation": "She means changing our behaviour so we can live with sharks."
+    },
+    {
+      "question": "Why is shark depredation happening more often?",
+      "options": [
+        "Sharks are getting bigger",
+        "Sharks are recovering and there are more anglers on the water",
+        "There are fewer fish in the sea",
+        "Boats are louder than before"
+      ],
+      "answer": 1,
+      "explanation": "Protection is helping sharks return while fishing trips have increased."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Sharks are coming back because people protected them. Now some people want to kill them again. Can a success also become a problem?",
+      "follow_up": "Can you think of another example where solving one problem created a new one?"
+    },
+    {
+      "question": "The fishermen and the sharks both want the same fish. When humans and wild animals compete, who should get priority, and why?",
+      "follow_up": "Would your answer change if the fisherman needed the fish to feed their family, not just for fun?"
+    },
+    {
+      "question": "Charles Witek sees today's sharks as 'a return to normal'. Our idea of 'normal' nature often depends on what we saw as children. How do we decide what nature is supposed to look like?",
+      "follow_up": "Think about a place near you. How might it have looked 100 years ago, and which version is 'normal'?"
+    }
+  ]
+}

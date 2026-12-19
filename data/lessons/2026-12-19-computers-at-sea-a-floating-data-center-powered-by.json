@@ -1,0 +1,233 @@
+{
+  "id": "2026-12-19-computers-at-sea-a-floating-data-center-powered-by",
+  "date": "2026-12-19",
+  "category": "science",
+  "source_name": "ABC News",
+  "source_url": "https://abcnews.com/Technology/wireStory/floating-data-center-operate-off-norway-show-offshore-139036834",
+  "source_title": "Floating data center will operate off Norway to show how offshore wind could power AI",
+  "title": "Computers at Sea: A Floating Data Center Powered by the Wind",
+  "summary": "A US company is sending a floating data center, powered by a wind turbine and cooled by the ocean, to Norway. It wants to show a new way to feed AI's huge hunger for electricity, but some scientists and environmental groups are worried.",
+  "parts": [
+    {
+      "heading": "Wind for power, water for cooling",
+      "paragraphs": [
+        "A floating data center powered by a wind turbine will soon operate off the coast of Norway. Its builders hope to show how [[offshore]] wind could help meet the [[surging]] demand for electricity from artificial intelligence. The [[prototype]] was built in Louisiana, in the US, by a California [[startup]] called Aikido Technologies. It will leave for Norway later this month and, once it is [[installed]] early next year, it will float off the coast for about two years.",
+        "The idea is simple: ocean winds provide the power and ocean water keeps the computers cool. Aikido's boss, Sam Kanner, says the technology could solve two of the data center industry's biggest problems. Many communities do not want data centers built near them, and building power plants and connecting to the electricity [[grid]] takes a long time. Kanner calls it a “generational opportunity” to build data centers and clean energy together while lowering the cost of both."
+      ]
+    },
+    {
+      "heading": "Why Norway?",
+      "paragraphs": [
+        "In the US, President Donald Trump wants to win the AI race, but he strongly [[opposes]] offshore wind and prefers [[fossil fuels]]. Kanner asked about a permit to test his prototype off Massachusetts, but officials could not say when it might be given. Norway, [[by contrast]], wants more offshore wind. Much of its sea is too deep for normal turbines, so it is paying for tests of floating ones. A state company gave Aikido a [[grant]] of nearly 10 million Norwegian kroner, about $1 million. Norway hopes projects like this will help it move away from oil and gas towards green technology.",
+        "One Norwegian expert joked that the project could be a win-win, or “wind-wind”, for both the wind and data center industries."
+      ]
+    },
+    {
+      "heading": "How it works",
+      "paragraphs": [
+        "From the outside, the platform looks like other floating wind platforms. A central column holds up the turbine, and three outer columns surround it. Inside one of them is a rack of computer [[servers]] above a tank of fresh water. The water [[circulates]] in a closed loop, warming up as it takes heat from the machines, and the ocean around the tank then [[absorbs]] that heat. Kanner expects the effect on the water temperature to be [[negligible]], because waves and currents will carry the heat away.",
+        "[[Mooring]] lines will [[anchor]] the platform to the seabed, and batteries will provide power when the wind is weak. Because repairs at sea are difficult, workers will travel there by boat, and a robot on board will do simple jobs."
+      ]
+    },
+    {
+      "heading": "Worries about the ocean",
+      "paragraphs": [
+        "Not everyone is excited. Some environmental groups say putting data centers in the ocean is very risky. “Data centers don't belong in our oceans,” said Kristen Monsell of the Center for Biological Diversity, who warned that such projects could harm marine life and [[habitats]], including [[endangered]] whales.",
+        "Other floating data centers already exist or are being planned. One has operated on a river [[barge]] in California since 2021, and Samsung Heavy Industries is working on a project that could put two floating data centers on a river in Texas. Professor Eric Masanet of the University of California, Santa Barbara, says going offshore could save energy because less electricity is needed for cooling. But he warns there are still many unknowns, and that companies must share real measurements so that everyone understands the [[trade-offs]]."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "offshore",
+      "pos": "adjective",
+      "definition": "in the sea, away from the land",
+      "example": "There are many offshore oil platforms in the North Sea."
+    },
+    {
+      "word": "surging",
+      "pos": "adjective",
+      "definition": "rising suddenly and strongly",
+      "example": "Surging prices made fruit very expensive this summer."
+    },
+    {
+      "word": "prototype",
+      "pos": "noun",
+      "definition": "the first model of something new, made to test it",
+      "example": "The engineers tested a prototype of the new car."
+    },
+    {
+      "word": "startup",
+      "pos": "noun",
+      "definition": "a new, small company, often working on new technology",
+      "example": "She left her bank job to start a startup."
+    },
+    {
+      "word": "grid",
+      "pos": "noun",
+      "definition": "the network of wires that carries electricity to homes and businesses",
+      "example": "The new solar farm is connected to the national grid."
+    },
+    {
+      "word": "fossil fuels",
+      "pos": "noun",
+      "definition": "fuels such as coal, oil and gas that come from the ground",
+      "example": "Burning fossil fuels makes the planet warmer."
+    },
+    {
+      "word": "grant",
+      "pos": "noun",
+      "definition": "money given by a government or group for a special purpose",
+      "example": "The school got a grant to build a new library."
+    },
+    {
+      "word": "servers",
+      "pos": "noun",
+      "definition": "powerful computers that store information and run websites and apps",
+      "example": "The game stopped working when the servers went down."
+    },
+    {
+      "word": "circulates",
+      "pos": "verb",
+      "definition": "moves around and around in a system",
+      "example": "Blood circulates around the body."
+    },
+    {
+      "word": "negligible",
+      "pos": "adjective",
+      "definition": "so small that it is not important",
+      "example": "The difference in price was negligible."
+    },
+    {
+      "word": "mooring",
+      "pos": "noun",
+      "definition": "ropes or chains that hold a boat or floating object in place",
+      "example": "The boat broke its mooring in the storm."
+    },
+    {
+      "word": "anchor",
+      "pos": "verb",
+      "definition": "hold something firmly in one place, especially in water",
+      "example": "They anchored the boat near the beach."
+    },
+    {
+      "word": "habitats",
+      "pos": "noun",
+      "definition": "the natural homes of animals or plants",
+      "example": "Cutting down forests destroys many animals' habitats."
+    },
+    {
+      "word": "trade-offs",
+      "pos": "noun",
+      "definition": "situations where you gain one thing but lose another",
+      "example": "There are trade-offs between living in the city and the countryside."
+    },
+    {
+      "word": "installed",
+      "pos": "verb",
+      "definition": "put in place and made ready to use",
+      "example": "A new air conditioner was installed in our classroom."
+    },
+    {
+      "word": "opposes",
+      "pos": "verb",
+      "definition": "is against something and tries to stop it",
+      "example": "My dad opposes the plan to close the park."
+    },
+    {
+      "word": "by contrast",
+      "pos": "phrase",
+      "definition": "used to show that something is very different from what you just said",
+      "example": "Seoul is busy; by contrast, my grandma's village is very quiet."
+    },
+    {
+      "word": "absorbs",
+      "pos": "verb",
+      "definition": "takes in heat, liquid or energy",
+      "example": "A sponge absorbs water."
+    },
+    {
+      "word": "endangered",
+      "pos": "adjective",
+      "definition": "in danger of disappearing from the world forever",
+      "example": "The tiger is an endangered animal."
+    },
+    {
+      "word": "barge",
+      "pos": "noun",
+      "definition": "a long, flat boat used on rivers to carry heavy things",
+      "example": "The barge carried sand down the river."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main purpose of Aikido's floating data center?",
+      "options": [
+        "To find oil under the sea",
+        "To show how offshore wind can power AI",
+        "To study whales near Norway",
+        "To build a new type of ship"
+      ],
+      "answer": 1,
+      "explanation": "It aims to show that offshore wind can help meet AI's demand for electricity."
+    },
+    {
+      "question": "How will the ocean help the data center?",
+      "options": [
+        "It will absorb heat from the computers",
+        "It will produce electricity from waves",
+        "It will protect it from storms",
+        "It will clean the computers"
+      ],
+      "answer": 0,
+      "explanation": "Fresh water carries heat from the servers and the surrounding ocean absorbs it."
+    },
+    {
+      "question": "How much was the grant Norway gave Aikido?",
+      "options": [
+        "About $10 million",
+        "About $100,000",
+        "About $1 billion",
+        "About $1 million"
+      ],
+      "answer": 3,
+      "explanation": "The grant was nearly 10 million Norwegian kroner, about $1 million."
+    },
+    {
+      "question": "Kanner expects the effect on water temperature to be 'negligible'. What does this mean?",
+      "options": [
+        "Very dangerous",
+        "Very large",
+        "Too small to matter",
+        "Impossible to measure"
+      ],
+      "answer": 2,
+      "explanation": "He says waves and currents will carry the heat away, so the effect will be tiny."
+    },
+    {
+      "question": "Why is Aikido testing the prototype in Norway instead of the US?",
+      "options": [
+        "Norway has warmer water",
+        "Norway wants more offshore wind and offered support, while a US permit was uncertain",
+        "The US banned all data centers",
+        "Norway built the prototype"
+      ],
+      "answer": 1,
+      "explanation": "US officials could not say when a permit would come, while Norway offered a grant."
+    }
+  ],
+  "questions": [
+    {
+      "question": "People often say 'not in my back yard' when a data center is planned near their homes. Is it fair to move these projects to the ocean, where no people live but animals do?",
+      "follow_up": "Who should speak for the whales and fish when these decisions are made?"
+    },
+    {
+      "question": "AI needs huge amounts of electricity. Every time we ask a chatbot something or watch a video, energy is used somewhere. Should we think about that cost when we use technology?",
+      "follow_up": "Would you use AI less if you could see exactly how much energy each question used? Why or why not?"
+    },
+    {
+      "question": "Professor Masanet says we do not yet understand all the trade-offs. Should we try new technology before we fully know the risks, or wait until we are sure?",
+      "follow_up": "Think of an invention that turned out to have problems nobody expected. What could people have done differently?"
+    }
+  ]
+}
