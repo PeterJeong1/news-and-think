@@ -1,0 +1,221 @@
+{
+  "id": "2026-12-23-fake-sick-notes-made-by-ai-a-growing-problem-in-ko",
+  "date": "2026-12-23",
+  "category": "school",
+  "source_name": "The Korea Herald",
+  "source_url": "https://www.koreaherald.com/article/10975988",
+  "source_title": "Feel like a sick day? AI can fake the paperwork",
+  "title": "Fake Sick Notes Made by AI: A Growing Problem in Korean Schools",
+  "summary": "More and more Korean middle and high school students are using AI to fake doctors' notes so their absences are excused. The number of cases caught this year is more than 24 times last year's, and the government is planning new checks.",
+  "parts": [
+    {
+      "heading": "24 times more cases",
+      "paragraphs": [
+        "South Korean students are more and more often using [[generative AI]] to fake medical [[certificates]] and other papers so that their [[absences]] are [[excused]]. This has raised worries about whether school [[attendance]] records, which are used in university [[admissions]], can be trusted.",
+        "According to data from the Education Ministry, middle and high schools across the country found 701 cases of AI-assisted [[forgery]] of attendance documents this year. That is more than 24 times the 29 cases found last year. Attendance is part of a student's official school record. Universities look at it to judge whether an [[applicant]] works hard, is responsible and takes part in school life, and unexcused absences can lower a student's chances."
+      ]
+    },
+    {
+      "heading": "Who is doing it, and how",
+      "paragraphs": [
+        "Over the past two years, high schools made up 706 of the 730 cases found. Gyeonggi Province had the most, followed by Daejeon and Seoul. The number of schools reporting the problem jumped from 11 high schools in 2025 to 208 schools this year, including 24 middle schools. The ministry explained that the numbers count documents found, not students, because some students handed in more than one fake.",
+        "Some students [[fooled]] their teachers for a long time. One middle school student in Gyeonggi Province got more than 30 days of excused absence with fake medical papers before being caught. At one high school, 18 students handed in 183 fake documents between them. Most students used AI to change the names, dates or [[diagnoses]] on medical certificates. Some parents were also involved, including one case where AI-made photos were sent as proof of a learning trip outside school."
+      ]
+    },
+    {
+      "heading": "How teachers catch them",
+      "paragraphs": [
+        "For now, schools mostly depend on teachers' eyes. Most fakes were found when teachers noticed problems such as strange [[formatting]], [[blurred]] images or visible [[watermarks]]. All the absences gained with fake documents were changed to unexcused, and students faced [[disciplinary]] action under school rules, from school service and community service to [[suspension]].",
+        "The findings add to worries about honesty in Korean education in the age of AI. Last month, there was a [[nationwide]] scare that some students might have used AI to cheat on the Suneung, the national university entrance exam."
+      ]
+    },
+    {
+      "heading": "New checks are coming",
+      "paragraphs": [
+        "The ministry sent advice to schools on December 8 and told them to warn parents. It also plans more education to prevent this kind of cheating and tougher school rules for those who do it.",
+        "To rely less on teachers checking papers by eye, the Education Ministry is talking with the Health Ministry about a way to check [[electronically]] whether a student really visited a doctor. It is also thinking about adding a document check to the national online system that schools use. The ministry hopes to bring in these [[measures]] step by step before the new school year starts in March."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "generative AI",
+      "pos": "noun",
+      "definition": "AI that can create new text, pictures or other content",
+      "example": "She used generative AI to make a picture of a flying cat."
+    },
+    {
+      "word": "certificates",
+      "pos": "noun",
+      "definition": "official papers that show something is true",
+      "example": "The doctor wrote a certificate saying I was sick."
+    },
+    {
+      "word": "absences",
+      "pos": "noun",
+      "definition": "times when someone is not at school or work",
+      "example": "He had three absences last month because of a cold."
+    },
+    {
+      "word": "excused",
+      "pos": "adjective",
+      "definition": "allowed, with a good reason, so you do not get in trouble",
+      "example": "My absence was excused because I had a doctor's note."
+    },
+    {
+      "word": "attendance",
+      "pos": "noun",
+      "definition": "being present at school or another place, or a record of this",
+      "example": "Our teacher checks attendance every morning."
+    },
+    {
+      "word": "admissions",
+      "pos": "noun",
+      "definition": "the process of choosing which students can enter a school or university",
+      "example": "University admissions are very competitive in Korea."
+    },
+    {
+      "word": "forgery",
+      "pos": "noun",
+      "definition": "making a fake copy of a document to trick people",
+      "example": "Forgery of a passport is a serious crime."
+    },
+    {
+      "word": "diagnoses",
+      "pos": "noun",
+      "definition": "doctors' decisions about what illness a person has",
+      "example": "Two doctors gave different diagnoses."
+    },
+    {
+      "word": "formatting",
+      "pos": "noun",
+      "definition": "the way text and pictures are arranged on a page",
+      "example": "The formatting of my essay was messy."
+    },
+    {
+      "word": "blurred",
+      "pos": "adjective",
+      "definition": "not clear or sharp",
+      "example": "The photo was blurred because my hand moved."
+    },
+    {
+      "word": "watermarks",
+      "pos": "noun",
+      "definition": "faint marks or logos on an image that show where it came from",
+      "example": "The free photo had watermarks all over it."
+    },
+    {
+      "word": "disciplinary",
+      "pos": "adjective",
+      "definition": "connected with punishing someone for breaking rules",
+      "example": "The player faced disciplinary action for fighting."
+    },
+    {
+      "word": "suspension",
+      "pos": "noun",
+      "definition": "being stopped from going to school for a time as a punishment",
+      "example": "He got a two-day suspension for cheating."
+    },
+    {
+      "word": "applicant",
+      "pos": "noun",
+      "definition": "a person who asks to be accepted for a job or a place at a school",
+      "example": "Each applicant must write an essay."
+    },
+    {
+      "word": "fooled",
+      "pos": "verb",
+      "definition": "tricked someone into believing something false",
+      "example": "My brother fooled me with a fake spider."
+    },
+    {
+      "word": "nationwide",
+      "pos": "adjective",
+      "definition": "happening across the whole country",
+      "example": "There was a nationwide celebration after the win."
+    },
+    {
+      "word": "electronically",
+      "pos": "adverb",
+      "definition": "by using computers or the internet",
+      "example": "You can pay the bill electronically."
+    },
+    {
+      "word": "measures",
+      "pos": "noun",
+      "definition": "actions taken to deal with a problem",
+      "example": "The school took new measures to stop bullying."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the main problem described in the article?",
+      "options": [
+        "Students are using AI to fake documents to excuse absences",
+        "Teachers are using AI to mark exams",
+        "Doctors are refusing to see students",
+        "Schools are closing because of illness"
+      ],
+      "answer": 0,
+      "explanation": "Students are increasingly using generative AI to fake medical certificates for excused absences."
+    },
+    {
+      "question": "How many cases were found this year?",
+      "options": [
+        "29",
+        "183",
+        "701",
+        "2,025"
+      ],
+      "answer": 2,
+      "explanation": "701 cases were detected this year, more than 24 times last year's 29."
+    },
+    {
+      "question": "Why do attendance records matter so much to students?",
+      "options": [
+        "They decide the school lunch menu",
+        "Universities use them when choosing students",
+        "They are shown on TV",
+        "They decide which teacher you get"
+      ],
+      "answer": 1,
+      "explanation": "Universities use school records, including attendance, to assess applicants' diligence and responsibility."
+    },
+    {
+      "question": "How did teachers usually find the fake documents?",
+      "options": [
+        "A special app warned them",
+        "Other students told them",
+        "Hospitals called the school",
+        "They noticed strange formatting, blurred images or watermarks"
+      ],
+      "answer": 3,
+      "explanation": "Most cases were uncovered after teachers noticed irregularities like these."
+    },
+    {
+      "question": "What does the ministry plan to do to rely less on teachers checking by eye?",
+      "options": [
+        "Hire more teachers",
+        "Ban phones in schools",
+        "Find a way to check electronically if a student saw a doctor",
+        "Stop counting absences"
+      ],
+      "answer": 2,
+      "explanation": "It is discussing electronic checks with the Health Ministry and a feature in the national system."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Many students who faked notes probably did not think they were doing anything very serious. Is faking a sick note with AI as bad as other kinds of cheating? Why or why not?",
+      "follow_up": "Does it matter whether anyone was actually hurt by the lie?"
+    },
+    {
+      "question": "Some parents helped with the fakes. If an adult you trust helps you break a rule, does that make it more acceptable, or does it make it worse?",
+      "follow_up": "How would you respond if a friend's parent offered to help you cheat?"
+    },
+    {
+      "question": "AI makes it easy to create fake documents and photos. In a world where anything can be faked, how can people keep trusting each other?",
+      "follow_up": "Is more checking and technology the answer, or do we need something else, like stronger honesty?"
+    }
+  ]
+}
