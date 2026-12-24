@@ -133,6 +133,7 @@ mark.err.better { text-decoration-color: var(--better); }
 .pop-kind.spell, .pop-kind.grammar { color: var(--spell); } .pop-kind.style { color: var(--style); } .pop-kind.better { color: var(--better); }
 .pop-more { margin-top: 4px; padding: 4px 10px; border: 1px solid var(--line); background: var(--panel); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .pop-answer { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pop-list { margin: 6px 0 0; padding-left: 20px; } .pop-list li { margin: 4px 0; }
 
 .alert { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 60; padding: 12px 18px; background: #141414; color: #fff; font-weight: 600; }
 

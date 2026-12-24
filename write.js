@@ -505,17 +505,29 @@
       const errs = [], missed = [];
       // errors first, so a longer "natural" suggestion never hides an error
       const issues = (j.issues || []).slice().sort((a, b) => (a.kind === "natural") - (b.kind === "natural"));
+      const overlaps = (e, blank, off, len) => e.blank === blank && off < e.off + e.len && e.off < off + len;
       for (const it of issues) {
         const q = String(it.quote || "").trim(); if (!q) continue;
-        let found = null, from = 0, at;
+        const part = { label: labels[it.kind] || "Grammar", hint: it.why || "Look at this part again.", fix: it.better && it.better !== q ? it.better : "" };
+        // prefer a spot that is free; remember the first spot inside the student's words in case every one is taken
+        let found = null, busy = null, from = 0, at;
         while (!found && (at = text.indexOf(q, from)) !== -1) {
           const rg = ranges.find((x) => at >= x.start && at + q.length <= x.end);
-          if (rg && !errs.some((e) => e.blank === rg.i && at - rg.start < e.off + e.len && e.off < at - rg.start + q.length)) found = { rg, at };
+          if (rg) {
+            const hit = errs.find((e) => overlaps(e, rg.i, at - rg.start, q.length));
+            if (!hit) found = { rg, at }; else if (!busy) busy = { e: hit, off: at - rg.start };
+          }
           from = at + 1;
         }
-        if (!found) { missed.push(it); continue; }
-        errs.push({ blank: found.rg.i, off: found.at - found.rg.start, len: q.length, kind: kinds[it.kind] || "grammar", label: labels[it.kind] || "Grammar",
-          hint: it.why || "Look at this part again.", more: "", fixes: it.better && it.better !== q ? [it.better] : [] });
+        if (found) {
+          errs.push({ blank: found.rg.i, off: found.at - found.rg.start, len: q.length, kind: kinds[it.kind] || "grammar", label: part.label,
+            hint: part.hint, more: "", fixes: part.fix ? [part.fix] : [], parts: [part] });
+        } else if (busy && it.kind !== "natural") {
+          // a second mistake in the same words: join it to that mark, so every mistake shows after one check
+          const e = busy.e, end = Math.max(e.off + e.len, busy.off + q.length);
+          e.off = Math.min(e.off, busy.off); e.len = end - e.off;
+          e.parts.push(part);
+        } else missed.push(it);
       }
       return { errs, missed, praise: j.praise, tip: j.tip };
     } catch (err) { console.warn("AI feedback failed", err); return null; }
@@ -525,7 +537,13 @@
     const e = ed.errors[+mark.dataset.e]; if (!e) return;
     const pop = $("pop");
     const label = e.label || { spell: "Spelling", grammar: "Grammar", style: "Formal style" }[e.kind];
-    pop.innerHTML = `<span class="pop-kind ${e.kind}">${label}</span><p>${esc(e.hint)}</p>
+    if (e.parts && e.parts.length > 1) {
+      // several mistakes in the same words: list them all, numbered
+      pop.innerHTML = `<span class="pop-kind ${e.kind}">${e.parts.length} mistakes here</span>
+        <ol class="pop-list">${e.parts.map((p) => `<li><b>${esc(p.label)}:</b> ${esc(p.hint)}</li>`).join("")}</ol>
+        <button type="button" class="pop-more">Show the answers</button>
+        <div class="pop-answer" hidden><ol class="pop-list">${e.parts.map((p) => `<li>${p.fix ? `Try: <b>${esc(p.fix)}</b>` : "Fix it yourself."}</li>`).join("")}</ol></div>`;
+    } else pop.innerHTML =`<span class="pop-kind ${e.kind}">${label}</span><p>${esc(e.hint)}</p>
       <button type="button" class="pop-more">${e.label ? "Show a better version" : "Show me more"}</button>
       <div class="pop-answer" hidden>${e.more ? `<p>${esc(e.more)}</p>` : ""}${e.fixes && e.fixes.length ? `<p>${e.label ? "Better" : "Try"}: ${e.fixes.map((f) => `<b>${esc(f)}</b>`).join(" / ")}</p>` : ""}</div>`;
     pop.hidden = false;

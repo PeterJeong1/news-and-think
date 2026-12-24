@@ -98,7 +98,9 @@ var FEEDBACK_PROMPT = [
   "The student is writing a short FORMAL opinion column about a news story, using a writing frame.",
   "Only the text inside [[ ]] was written by the student. Text outside [[ ]] is the frame: never comment on it.",
   "",
-  "Find the most useful problems in the student's words (at most 10 errors), most important first:",
+  "Find ALL the errors in the student's words (up to 15), most important first. Read every sentence to the end:",
+  "a sentence often has two or three errors, and each one must be its own item. Never stop after the first error in a sentence,",
+  "never put two errors in one item, and keep each quote to the words of that one error so quotes do not overlap.",
   "- spelling: a misspelled word",
   "- grammar: verb form, tense, agreement, articles, plurals, prepositions, word order, sentence fragments, run-ons",
   "- word: a wrong or unclear word choice",
@@ -192,7 +194,7 @@ function feedback_(text) {
     if (!parts) return { ok: false, error: "no answer", detail: JSON.stringify(j.promptFeedback || {}).slice(0, 300) };
     var out = parts.map(function (p) { return p.text || ""; }).join("").replace(/^```(?:json)?\s*|\s*```$/g, "");
     var data = JSON.parse(out);
-    var issues = (data.issues || []).slice(0, 16).filter(function (x) { return x && x.quote; });
+    var issues = (data.issues || []).slice(0, 20).filter(function (x) { return x && x.quote; });
     return { ok: true, issues: issues, praise: data.praise || "", tip: data.tip || "" };
   } catch (err) {
     return { ok: false, error: String(err).slice(0, 300) };
