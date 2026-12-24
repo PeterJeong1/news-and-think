@@ -278,7 +278,8 @@
     const saved = store.get(key, null);
     const lvl = saved && saved.level ? saved.level : level; // a draft keeps the level it was started at
     ed = { l, q, key, level: preview ? level : lvl, parts: [], errors: [], checked: saved ? saved.checked : false,
-      draftText: saved ? saved.draftText : "", errorsFirst: saved ? saved.errorsFirst : 0, values: saved ? saved.values : {} };
+      draftText: saved ? saved.draftText : "", errorsFirst: saved ? saved.errorsFirst : 0, values: saved ? saved.values : {},
+      scoreFirst: saved && saved.scoreFirst != null ? saved.scoreFirst : null, checks: saved ? saved.checks || 0 : 0 };
     if (preview) ed.values = saved && saved.level === level ? saved.values : {};
 
     const c = cats[l.category] || { name: l.category, color: "#545658" };
@@ -328,7 +329,8 @@
   }
   function saveDraft() {
     ed.values = collectValues();
-    store.set(ed.key, { level: ed.level, values: ed.values, checked: ed.checked, draftText: ed.draftText, errorsFirst: ed.errorsFirst, at: Date.now() });
+    store.set(ed.key, { level: ed.level, values: ed.values, checked: ed.checked, draftText: ed.draftText, errorsFirst: ed.errorsFirst,
+      scoreFirst: ed.scoreFirst, checks: ed.checks, at: Date.now() });
   }
 
   // Build the full column. Returns text + where each blank sits in it.
@@ -448,6 +450,72 @@
   // "Better expression" suggestions are not mistakes, so they do not count as issues left
   const realErrors = () => ed.errors.filter((e) => e.kind !== "better").length;
 
+  // Score out of 100:
+  //   Accuracy 60  (spelling -2, grammar -3, word choice -3; never below 40)
+  //   Formal style 15  (-3 per issue; never below 0)
+  //   Expression bonus, no limit  (+3 per Word bank word used, +2 per strong expression the AI found)
+  // The total stops at 100, so bonus points can make up for lost points. "Better expression" ideas cost nothing.
+  const SCORE = { acc: 60, accFloor: 40, style: 15, cost: { Spelling: 2, Grammar: 3, "Word choice": 3 }, styleCost: 3, wb: 3, good: 2 };
+  function scoreColumn(values, goods) {
+    let accLost = 0, styleN = 0;
+    const lost = { Spelling: 0, Grammar: 0, "Word choice": 0 };
+    for (const e of ed.errors) {
+      if (e.kind === "better") continue;
+      if (e.kind === "style") { styleN++; continue; }
+      // a mark can hold more than one mistake: each one counts
+      const parts = e.parts && e.parts.length ? e.parts : [{ label: e.kind === "spell" ? "Spelling" : "Grammar" }];
+      for (const p of parts) {
+        const lab = p.label in SCORE.cost ? p.label : (p.label === "Formal style" ? null : "Grammar");
+        if (!lab) { styleN++; continue; }
+        lost[lab]++; accLost += SCORE.cost[lab];
+      }
+    }
+    const acc = Math.max(SCORE.accFloor, SCORE.acc - accLost);
+    const style = Math.max(0, SCORE.style - SCORE.styleCost * styleN);
+    // Word bank words the student wrote in their own blanks (each word once)
+    const own = Object.values(values).join(" ").toLowerCase();
+    const bonus = [];
+    const wbStems = [];
+    document.querySelectorAll("#word-bank .wb").forEach((w) => {
+      const word = w.dataset.w, stem = word.toLowerCase().replace(/(es|s|ed|d)$/, "");
+      if (stem.length > 2 && new RegExp("\\b" + stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(own)) {
+        wbStems.push(stem);
+        bonus.push({ pts: SCORE.wb, type: "Word bank", text: word, why: "" });
+      }
+    });
+    for (const g of goods || []) {
+      // do not pay twice for a Word bank word
+      if (wbStems.some((s) => g.quote.toLowerCase().includes(s))) continue;
+      bonus.push({ pts: SCORE.good, type: "Strong expression", text: g.quote, why: g.why });
+    }
+    const bonusPts = bonus.reduce((n, b) => n + b.pts, 0);
+    const raw = acc + style + bonusPts;
+    return { acc, accLost, lost, style, styleN, bonus, bonusPts, raw, total: Math.min(100, raw) };
+  }
+
+  function scoreHtml(sc) {
+    const lostTxt = Object.entries(sc.lost).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ");
+    const first = ed.scoreFirst, diff = sc.total - first;
+    const change = first != null && ed.checks > 1
+      ? `<p class="score-change">First check <b>${first}</b> → Now <b>${sc.total}</b>${diff > 0 ? ` <span class="up">+${diff}</span>` : diff < 0 ? ` <span class="down">${diff}</span>` : ""}</p>` : "";
+    const bar = (v, max, cls) => `<span class="score-bar ${cls}"><i style="width:${Math.round((v / max) * 100)}%"></i></span>`;
+    return `<div class="score-card">
+      <div class="score-top"><div class="score-big"><b>${sc.total}</b><span>/100</span></div>${change}</div>
+      <div class="score-row"><span class="score-name"><span class="dot spell"></span>Accuracy</span>${bar(sc.acc, SCORE.acc, "spell")}<b>${sc.acc}/${SCORE.acc}</b>
+        <small>${sc.accLost ? `−${sc.accLost}: ${lostTxt}${SCORE.acc - sc.accLost < SCORE.accFloor ? ` (but Accuracy never goes below ${SCORE.accFloor})` : ""}` : "No spelling or grammar mistakes!"}</small></div>
+      <div class="score-row"><span class="score-name"><span class="dot style"></span>Formal style</span>${bar(sc.style, SCORE.style, "style")}<b>${sc.style}/${SCORE.style}</b>
+        <small>${sc.styleN ? `−${SCORE.style - sc.style}: ${sc.styleN} informal word${sc.styleN > 1 ? "s" : ""}` : "Nicely formal!"}</small></div>
+      <div class="score-row bonus"><span class="score-name"><span class="dot bonus"></span>Expression bonus</span><b class="score-plus">+${sc.bonusPts}</b></div>
+      ${sc.bonus.length
+        ? `<ul class="bonus-list">${sc.bonus.map((b) => `<li><b>+${b.pts}</b> ${b.type}: <i>${esc(b.text)}</i>${b.why ? ` <span class="muted">(${esc(b.why)})</span>` : ""}</li>`).join("")}</ul>`
+        : `<p class="bonus-hint">Use words from the Word bank (+${SCORE.wb} each) or strong expressions (+${SCORE.good} each) to earn bonus points.</p>`}
+      ${sc.raw > 100 ? `<p class="bonus-hint">Your points add up to ${sc.raw}, but 100 is the top score. Amazing!</p>` : ""}
+      <details class="score-how"><summary>How is my score made?</summary>
+        <p>Accuracy starts at 60: spelling −2, grammar −3, word choice −3 (it never goes below 40). Formal style starts at 15: −3 for each informal word.
+        Bonus points have no limit: +3 for each Word bank word, +2 for each strong expression. Your total can reach 100, so bonus points can win back lost points. Green "Better expression" ideas never cost points.</p></details>
+    </div>`;
+  }
+
   async function checkWriting() {
     const btn = $("btn-check");
     const values = collectValues();
@@ -482,13 +550,15 @@
       if (prev) {
         const same = (i) => prev.texts[i] === texts[i];
         ai.errs = ai.errs.filter((e) => !same(e.blank)).concat(prev.errs.filter((e) => same(e.blank)).map(copy));
+        ai.goods = ai.goods.filter((g) => !same(g.blank)).concat(prev.goods.filter((g) => same(g.blank)).map((g) => ({ ...g })));
       }
-      ed.aiPrev = { key: ed.key + ":" + ed.level, texts, errs: ai.errs.map(copy) };
+      ed.aiPrev = { key: ed.key + ":" + ed.level, texts, errs: ai.errs.map(copy), goods: ai.goods.map((g) => ({ ...g })) };
       ltErrs = ai.errs; ltFailed = false;
     }
     const st = styleCheck(text, ranges);
     // drop style marks that overlap a spelling/grammar mark
     ed.errors = ltErrs.concat(st.filter((s) => !ltErrs.some((e) => e.blank === s.blank && s.off < e.off + e.len && e.off < s.off + s.len)));
+    ed.checks = (ed.checks || 0) + 1;
     if (!ed.checked) { ed.checked = true; ed.draftText = text; ed.errorsFirst = realErrors(); }
     saveDraft();
     paintErrors();
@@ -497,8 +567,16 @@
     const n = (k) => ed.errors.filter((e) => e.kind === k).length;
     const sg = n("spell") + n("grammar"), sy = n("style"), bt = n("better");
     const aiBox = ai ? `${ai.praise ? `<p class="good"><b>Well done:</b> ${esc(ai.praise)}</p>` : ""}${ai.tip ? `<p><b>Next step:</b> ${esc(ai.tip)}</p>` : ""}${ai.missed.length ? `<p><b>Also look at:</b></p><ul class="ai-missed">${ai.missed.map((e) => `<li>"${esc(e.quote)}": ${esc(e.why || "")}${e.kind === "natural" && e.better ? ` Try: <b>${esc(e.better)}</b>` : ""}</li>`).join("")}</ul>` : ""}` : "";
-    $("check-result").innerHTML = (ltFailed
-      ? `<p class="warn">The spelling and grammar checker is not available right now. Formal style: <b>${sy}</b> to look at.</p>`
+    let scoreBox = "";
+    if (!ltFailed) {
+      const sc = scoreColumn(values, ai ? ai.goods : []);
+      if (ed.scoreFirst == null) ed.scoreFirst = sc.total;
+      ed.scoreNow = sc.total;
+      saveDraft();
+      scoreBox = scoreHtml(sc);
+    }
+    $("check-result").innerHTML = scoreBox + (ltFailed
+      ? `<p class="warn">The spelling and grammar checker is not available right now, so there is no score this time. Formal style: <b>${sy}</b> to look at.</p>`
       : ed.errors.length
         ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>${bt ? ` <span class="dot better"></span>Better expressions: <b>${bt}</b>` : ""}. Tap an underlined word to see why, then fix it yourself.</p>`
         : `<p class="good">No problems found. Your column is ready to publish.</p>`) + aiBox;
@@ -548,7 +626,19 @@
           e.parts.push(part);
         } else missed.push(it);
       }
-      return { errs, missed, praise: j.praise, tip: j.tip };
+      // strong words the AI liked (bonus points): only inside the student's words and never on top of a mistake
+      const goods = [];
+      for (const g of j.good || []) {
+        const q = String(g.quote || "").trim(); if (!q) continue;
+        let from = 0, at;
+        while ((at = text.indexOf(q, from)) !== -1) {
+          const rg = ranges.find((x) => at >= x.start && at + q.length <= x.end);
+          if (rg && !errs.some((e) => e.kind !== "better" && overlaps(e, rg.i, at - rg.start, q.length))
+            && !goods.some((x) => x.quote.toLowerCase() === q.toLowerCase())) { goods.push({ blank: rg.i, quote: q, why: g.why || "" }); break; }
+          from = at + 1;
+        }
+      }
+      return { errs, goods, missed, praise: j.praise, tip: j.tip };
     } catch (err) { console.warn("AI feedback failed", err); return null; }
   }
 
