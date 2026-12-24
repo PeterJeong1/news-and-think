@@ -377,21 +377,49 @@
     return pre.toString().length;
   }
   function setCaret(el, off) {
-    const node = el.firstChild; if (!node) return;
+    // walk the text nodes (the blank may contain <mark> elements)
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node, last = null;
+    while ((node = w.nextNode())) {
+      last = node;
+      if (off <= node.length) break;
+      off -= node.length;
+    }
+    if (!last) return;
     const r = document.createRange();
-    r.setStart(node, Math.min(off, node.length)); r.collapse(true);
+    r.setStart(last, Math.min(off, last.length)); r.collapse(true);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+
+  // After the student edits a blank that has underlines: drop only the underline they changed,
+  // keep the others (with their new positions), and re-number every mark so each one still opens its own hint.
+  function refreshMarks(b) {
+    const i = +b.dataset.i;
+    const kept = [];
+    let pos = 0;
+    for (const node of b.childNodes) {
+      const t = node.textContent;
+      if (node.nodeName === "MARK") {
+        const e = ed.errors[+node.dataset.e];
+        const k = e && e.text ? t.indexOf(e.text) : -1;
+        if (e && k !== -1) { e.off = pos + k; kept.push(e); }
+      }
+      pos += t.length;
+    }
+    ed.errors = ed.errors.filter((e) => e.blank !== i).concat(kept);
+    paintErrors();
   }
 
   function paintErrors() {
     blankEls().forEach((b) => {
       const i = +b.dataset.i, txt = b.textContent;
       const errs = ed.errors.filter((e) => e.blank === i).sort((a, b2) => a.off - b2.off);
-      if (!errs.length) return;
+      if (!errs.length) { if (b.querySelector("mark")) b.textContent = txt; return; }
       let html = "", pos = 0;
       for (const e of errs) {
         if (e.off < pos) continue;
-        html += esc(txt.slice(pos, e.off)) + `<mark class="err ${e.kind}" data-e="${ed.errors.indexOf(e)}">${esc(txt.slice(e.off, e.off + e.len))}</mark>`;
+        e.text = txt.slice(e.off, e.off + e.len);
+        html += esc(txt.slice(pos, e.off)) + `<mark class="err ${e.kind}" data-e="${ed.errors.indexOf(e)}">${esc(e.text)}</mark>`;
         pos = e.off + e.len;
       }
       b.innerHTML = html + esc(txt.slice(pos));
@@ -610,9 +638,7 @@
     if (b) {
       if (b.querySelector("mark")) {
         const off = caretOffset(b);
-        const i = +b.dataset.i;
-        b.textContent = b.textContent;
-        ed.errors = ed.errors.map((x) => (x.blank === i ? null : x)).filter(Boolean);
+        refreshMarks(b);
         if (off != null) setCaret(b, off);
         $("pop").hidden = true;
       }
