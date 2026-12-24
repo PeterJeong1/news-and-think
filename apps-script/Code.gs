@@ -147,12 +147,24 @@ function feedback_(text) {
   text = String(text || "").slice(0, 8000);
   if (!text.trim()) return { ok: false, error: "empty" };
   var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+  // the free tier is sometimes busy (429/500/503): wait and try again, then try a backup model
+  var backupUrl = url.replace(encodeURIComponent(model), "gemini-3.1-flash-lite");
+  var busy = function (c) { return c === 429 || c >= 500; };
   var call = function (withSchema) {
+    var r;
+    for (var attempt = 0; attempt < 4; attempt++) {
+      r = call1_(attempt < 3 ? url : backupUrl, withSchema);
+      if (!busy(r.getResponseCode())) return r;
+      if (attempt < 3) Utilities.sleep(1500 * (attempt + 1));
+    }
+    return r;
+  };
+  var call1_ = function (u, withSchema) {
     var gen = { responseMimeType: "application/json" };
     if (withSchema) gen.responseJsonSchema = FEEDBACK_SCHEMA;
     var prompt = FEEDBACK_PROMPT + (withSchema ? "" :
       "\n\nReply with JSON only: {\"issues\":[{\"quote\":\"\",\"kind\":\"\",\"why\":\"\",\"better\":\"\"}],\"praise\":\"\",\"tip\":\"\"}");
-    return UrlFetchApp.fetch(url, {
+    return UrlFetchApp.fetch(u, {
       method: "post", contentType: "application/json", muteHttpExceptions: true,
       payload: JSON.stringify({
         systemInstruction: { parts: [{ text: prompt }] },
