@@ -411,6 +411,9 @@
     return out;
   }
 
+  // "Better expression" suggestions are not mistakes, so they do not count as issues left
+  const realErrors = () => ed.errors.filter((e) => e.kind !== "better").length;
+
   async function checkWriting() {
     const btn = $("btn-check");
     const values = collectValues();
@@ -439,18 +442,18 @@
     const st = styleCheck(text, ranges);
     // drop style marks that overlap a spelling/grammar mark
     ed.errors = ltErrs.concat(st.filter((s) => !ltErrs.some((e) => e.blank === s.blank && s.off < e.off + e.len && e.off < s.off + s.len)));
-    if (!ed.checked) { ed.checked = true; ed.draftText = text; ed.errorsFirst = ed.errors.length; }
+    if (!ed.checked) { ed.checked = true; ed.draftText = text; ed.errorsFirst = realErrors(); }
     saveDraft();
     paintErrors();
     btn.disabled = false; btn.textContent = "Check my writing";
 
     const n = (k) => ed.errors.filter((e) => e.kind === k).length;
-    const sg = n("spell") + n("grammar"), sy = n("style");
-    const aiBox = ai ? `${ai.praise ? `<p class="good"><b>Well done:</b> ${esc(ai.praise)}</p>` : ""}${ai.tip ? `<p><b>Next step:</b> ${esc(ai.tip)}</p>` : ""}${ai.missed.length ? `<p><b>Also look at:</b></p><ul class="ai-missed">${ai.missed.map((e) => `<li>"${esc(e.quote)}": ${esc(e.why || "")}</li>`).join("")}</ul>` : ""}` : "";
+    const sg = n("spell") + n("grammar"), sy = n("style"), bt = n("better");
+    const aiBox = ai ? `${ai.praise ? `<p class="good"><b>Well done:</b> ${esc(ai.praise)}</p>` : ""}${ai.tip ? `<p><b>Next step:</b> ${esc(ai.tip)}</p>` : ""}${ai.missed.length ? `<p><b>Also look at:</b></p><ul class="ai-missed">${ai.missed.map((e) => `<li>"${esc(e.quote)}": ${esc(e.why || "")}${e.kind === "natural" && e.better ? ` Try: <b>${esc(e.better)}</b>` : ""}</li>`).join("")}</ul>` : ""}` : "";
     $("check-result").innerHTML = (ltFailed
       ? `<p class="warn">The spelling and grammar checker is not available right now. Formal style: <b>${sy}</b> to look at.</p>`
       : ed.errors.length
-        ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>. Tap an underlined word to see why, then fix it yourself.</p>`
+        ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>${bt ? ` <span class="dot better"></span>Better expressions: <b>${bt}</b>` : ""}. Tap an underlined word to see why, then fix it yourself.</p>`
         : `<p class="good">No problems found. Your column is ready to publish.</p>`) + aiBox;
   }
 
@@ -469,10 +472,12 @@
       clearTimeout(timer);
       const j = await r.json();
       if (!j.ok) { console.warn("AI feedback:", j.error, j.detail || ""); return null; }
-      const kinds = { spelling: "spell", grammar: "grammar", word: "grammar", style: "style" };
-      const labels = { spelling: "Spelling", grammar: "Grammar", word: "Word choice", style: "Formal style" };
+      const kinds = { spelling: "spell", grammar: "grammar", word: "grammar", style: "style", natural: "better" };
+      const labels = { spelling: "Spelling", grammar: "Grammar", word: "Word choice", style: "Formal style", natural: "Better expression" };
       const errs = [], missed = [];
-      for (const it of j.issues || []) {
+      // errors first, so a longer "natural" suggestion never hides an error
+      const issues = (j.issues || []).slice().sort((a, b) => (a.kind === "natural") - (b.kind === "natural"));
+      for (const it of issues) {
         const q = String(it.quote || "").trim(); if (!q) continue;
         let found = null, from = 0, at;
         while (!found && (at = text.indexOf(q, from)) !== -1) {
@@ -511,7 +516,7 @@
     if (empty) issues.push(`Fill in every blank (${empty} left).`);
     if (!ed.checked) issues.push("Check your writing at least once.");
     if (issues.length) { box.innerHTML = `<p class="warn">${issues.join(" ")}</p>`; box.hidden = false; return; }
-    const left = ed.errors.length;
+    const left = realErrors();
     box.innerHTML = left
       ? `<p class="warn">There ${left === 1 ? "is still 1 underlined word" : `are still ${left} underlined words`}. You can fix them or publish now.</p><button class="btn primary" id="btn-confirm">Publish anyway</button>`
       : `<p>Your column will appear in <b>My Newspaper</b>.</p><button class="btn primary" id="btn-confirm">Publish my column</button>`;
@@ -533,7 +538,7 @@
       headline: values[0] || "",
       text: columnBody(values),
       draft: ed.draftText,
-      errorsFirst: ed.errorsFirst, errorsLeft: ed.errors.length,
+      errorsFirst: ed.errorsFirst, errorsLeft: realErrors(),
       words: Object.values(values).reduce((n, s) => n + words(s), 0),
       wordBank: used.join(", "),
       comment: "",
