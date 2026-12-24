@@ -184,3 +184,18 @@ mark.err.better { text-decoration-color: var(--better); }
 .score-how { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
 .score-how summary { cursor: pointer; }
 @media (max-width: 520px) { .score-row, .score-row.bonus { grid-template-columns: 1fr 56px; } .score-row .score-bar { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Score chart on a published column */
+.score-chart { margin: 28px 0 8px; padding: 16px 18px 10px; border: 1px solid var(--line); }
+.score-chart h2 { font: 700 1.05rem/1.3 var(--sans); margin: 0 0 2px; }
+.sc-sum { margin: 0 0 6px; font-size: 0.95rem; }
+.sc-sum .up { color: var(--ok); font-weight: 700; } .sc-sum .down { color: var(--spell); font-weight: 700; }
+.score-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sc-grid { stroke: var(--line); stroke-width: 1; }
+.sc-axis { fill: var(--muted); font: 12px var(--sans); }
+.sc-line { fill: none; stroke: var(--bonus); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sc-dot { fill: var(--bonus); stroke: var(--bg); stroke-width: 2; }
+.sc-hit { fill: transparent; cursor: default; }
+.sc-pt:hover .sc-dot { r: 7; }
+.sc-val { fill: var(--ink); font: 700 13px var(--sans); }
+.sc-table { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }

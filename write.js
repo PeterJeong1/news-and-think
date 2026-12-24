@@ -279,7 +279,8 @@
     const lvl = saved && saved.level ? saved.level : level; // a draft keeps the level it was started at
     ed = { l, q, key, level: preview ? level : lvl, parts: [], errors: [], checked: saved ? saved.checked : false,
       draftText: saved ? saved.draftText : "", errorsFirst: saved ? saved.errorsFirst : 0, values: saved ? saved.values : {},
-      scoreFirst: saved && saved.scoreFirst != null ? saved.scoreFirst : null, checks: saved ? saved.checks || 0 : 0 };
+      scoreFirst: saved && saved.scoreFirst != null ? saved.scoreFirst : null, checks: saved ? saved.checks || 0 : 0,
+      scores: saved && Array.isArray(saved.scores) ? saved.scores : [] };
     if (preview) ed.values = saved && saved.level === level ? saved.values : {};
 
     const c = cats[l.category] || { name: l.category, color: "#545658" };
@@ -330,7 +331,7 @@
   function saveDraft() {
     ed.values = collectValues();
     store.set(ed.key, { level: ed.level, values: ed.values, checked: ed.checked, draftText: ed.draftText, errorsFirst: ed.errorsFirst,
-      scoreFirst: ed.scoreFirst, checks: ed.checks, at: Date.now() });
+      scoreFirst: ed.scoreFirst, checks: ed.checks, scores: ed.scores, at: Date.now() });
   }
 
   // Build the full column. Returns text + where each blank sits in it.
@@ -572,6 +573,7 @@
       const sc = scoreColumn(values, ai ? ai.goods : []);
       if (ed.scoreFirst == null) ed.scoreFirst = sc.total;
       ed.scoreNow = sc.total;
+      ed.scores.push(sc.total);
       saveDraft();
       scoreBox = scoreHtml(sc);
     }
@@ -696,6 +698,7 @@
       errorsFirst: ed.errorsFirst, errorsLeft: realErrors(),
       words: Object.values(values).reduce((n, s) => n + words(s), 0),
       wordBank: used.join(", "),
+      scores: ed.scores.join(","),
       comment: "",
     };
     let sent = false;
@@ -723,10 +726,41 @@
         <span class="label">${esc(cat.name)}</span>
         <h3>${esc(c.headline || "Untitled")}</h3>
         <p>${esc(String(c.text).split("\n")[0].slice(0, 160))}…</p>
-        <span class="story-tags"><span class="tag muted">${esc(fmtDate(new Date(c.date + "T00:00:00")))}</span><span class="tag muted">Level ${esc(c.level)}</span>${c.comment ? '<span class="tag ok">Teacher\'s note</span>' : ""}</span>
+        <span class="story-tags"><span class="tag muted">${esc(fmtDate(new Date(c.date + "T00:00:00")))}</span><span class="tag muted">Level ${esc(c.level)}</span>${parseScores(c.scores).length ? `<span class="tag muted">Score ${parseScores(c.scores).slice(-1)[0]}</span>` : ""}${c.comment ? '<span class="tag ok">Teacher\'s note</span>' : ""}</span>
       </a>`;
     }).join("") : `<p class="muted">No columns yet. <a class="text-link" href="#">Write your first one →</a></p>`;
     show("paper");
+  }
+
+  const parseScores = (s) => String(s == null ? "" : s).split(",").filter((x) => x.trim() !== "").map(Number).filter((x) => !isNaN(x));
+
+  // Line chart of the score at every "Check my writing" before the column was published.
+  function scoreChart(scores) {
+    if (!scores.length) return "";
+    const W = 560, H = 210, L = 40, R = 24, T = 30, B = 34;
+    const lo = Math.max(0, Math.floor((Math.min(...scores) - 10) / 10) * 10);
+    const P = 28; // keep the first and last points away from the axis labels
+    const x = (i) => scores.length === 1 ? L + (W - L - R) / 2 : L + P + (i * (W - L - R - 2 * P)) / (scores.length - 1);
+    const y = (v) => T + ((100 - v) * (H - T - B)) / (100 - lo);
+    const step = 100 - lo > 40 ? 20 : 10;
+    let grid = "";
+    for (let v = 100; v >= lo; v -= step) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="sc-grid"/><text x="${L - 8}" y="${y(v) + 4}" class="sc-axis" text-anchor="end">${v}</text>`;
+    const pts = scores.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    const best = Math.max(...scores), bestI = scores.lastIndexOf(best);
+    const show = new Set([0, scores.length - 1, bestI]); // label first, last and best only
+    const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    const dots = scores.map((v, i) => `<g class="sc-pt"><title>${ord(i + 1)} check: ${v} points</title>
+        <circle cx="${x(i)}" cy="${y(v)}" r="14" class="sc-hit"/><circle cx="${x(i)}" cy="${y(v)}" r="5" class="sc-dot"/>
+        ${show.has(i) ? `<text x="${x(i)}" y="${y(v) - 12}" class="sc-val" text-anchor="middle">${v}</text>` : ""}
+        <text x="${x(i)}" y="${H - 10}" class="sc-axis" text-anchor="middle">${ord(i + 1)}</text></g>`).join("");
+    const first = scores[0], last = scores[scores.length - 1], d = last - first;
+    return `<section class="score-chart">
+      <h2>My score while editing</h2>
+      <p class="sc-sum">${scores.length === 1 ? `Checked once: <b>${last}</b> points.` : `<b>${first}</b> → <b>${last}</b>${d > 0 ? ` <span class="up">+${d}</span>` : d < 0 ? ` <span class="down">${d}</span>` : ""} in ${scores.length} checks.${d > 0 ? " Every fix counted!" : ""}`}</p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Score at each check: ${scores.join(", ")}">${grid}
+        ${scores.length > 1 ? `<polyline points="${pts}" class="sc-line"/>` : ""}${dots}</svg>
+      <p class="sc-table">${scores.map((v, i) => `${ord(i + 1)} check: ${v}`).join(" · ")}</p>
+    </section>`;
   }
 
   function renderColumn(n) {
@@ -740,6 +774,7 @@
       <div class="col-body">${String(c.text).split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       <aside class="col-q"><span>Written in response to</span><p>${esc(c.question)}</p><a class="text-link" href="index.html#lesson-${esc(c.lessonId)}">${esc(c.lessonTitle)}</a></aside>
       ${c.comment ? `<aside class="col-note"><span>Teacher's note</span><p>${esc(c.comment)}</p></aside>` : ""}
+      ${scoreChart(parseScores(c.scores))}
       <p class="col-stats">${c.errorsFirst !== undefined && c.errorsFirst !== "" ? `Fixed ${Math.max(0, c.errorsFirst - c.errorsLeft)} of ${c.errorsFirst} issues found in the first check · ` : ""}${esc(c.words)} words written</p>`;
     show("column");
   }

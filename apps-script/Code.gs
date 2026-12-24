@@ -9,7 +9,7 @@
  *   B2 = level override (1-5). Leave B2 empty to use the monthly schedule.
  */
 var HEADERS = ["Date", "Name", "Level", "Story", "Category", "Question", "Headline", "Column (final)",
-  "First draft", "Issues at first check", "Issues left", "Words written", "Word bank used", "Teacher comment", "ID", "Lesson ID"];
+  "First draft", "Issues at first check", "Issues left", "Words written", "Word bank used", "Teacher comment", "ID", "Lesson ID", "Scores"];
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
@@ -56,7 +56,7 @@ function doGet(e) {
       return {
         date: r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd") : String(r[0]),
         name: r[1], level: r[2], lessonTitle: r[3], category: r[4], question: r[5], headline: r[6],
-        text: r[7], errorsFirst: r[9], errorsLeft: r[10], words: r[11], comment: r[13], id: r[14], lessonId: r[15]
+        text: r[7], errorsFirst: r[9], errorsLeft: r[10], words: r[11], comment: r[13], id: r[14], lessonId: r[15], scores: String(r[16] || "")
       };
     }).reverse();
     return json_({ ok: true, level: s.level, start: s.start, manual: s.manual, columns: columns });
@@ -77,7 +77,11 @@ function doPost(e) {
     var sh = SpreadsheetApp.getActive().getSheetByName("Columns");
     sh.appendRow([cut(c.date, 10), cut(c.name, 40), Number(c.level) || "", cut(c.lessonTitle, 200), cut(c.category, 30),
       cut(c.question, 500), cut(c.headline, 200), cut(c.text), cut(c.draft), Number(c.errorsFirst) || 0,
-      Number(c.errorsLeft) || 0, Number(c.words) || 0, cut(c.wordBank, 500), "", cut(c.id, 200), cut(c.lessonId, 200)]);
+      Number(c.errorsLeft) || 0, Number(c.words) || 0, cut(c.wordBank, 500), "", cut(c.id, 200), cut(c.lessonId, 200), cut(c.scores, 300)]);
+    // sheets made before the "Scores" column existed: add its header once
+    var last = HEADERS[HEADERS.length - 1];
+    if (sh.getRange(1, HEADERS.length).getValue() !== last)
+      sh.getRange(1, HEADERS.length).setValue(last).setFontWeight("bold").setBackground("#141414").setFontColor("#ffffff");
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
