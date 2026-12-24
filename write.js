@@ -1,7 +1,8 @@
 // My Column: the weekly column-writing page of News & Think.
 // The student picks a story they have read, picks one of its Think & Talk questions,
 // and writes a formal opinion column inside a frame. The frame gets lighter every month (5 levels).
-// "Check my writing" sends the text to LanguageTool (spelling/grammar) and runs a local formal-style check.
+// "Check my writing" asks the AI teacher-bot (Gemini, via the Apps Script) for explained feedback, falls back to
+// LanguageTool (spelling/grammar) if that is not available, and runs a local formal-style check.
 // "Publish" sends the column to a Google Sheet (Apps Script web app, see apps-script/Code.gs).
 // Views (by location.hash): ""  -> home,  #story-<id> -> choose a question,  #write-<id>-<q> -> editor,
 //                           #paper -> My Newspaper,  #column-<n> -> one published column.
@@ -416,6 +417,8 @@
     const { text, ranges } = buildText(values);
     if (!Object.values(values).some(Boolean)) { $("check-result").innerHTML = '<p class="warn">Write something first.</p>'; return; }
     btn.disabled = true; btn.textContent = "Checking…";
+    $("check-result").innerHTML = '<p>Your teacher-bot is reading your column… (about 10 seconds)</p>';
+    const aiPromise = aiFeedback(text, ranges);
     let ltErrs = [], ltFailed = false;
     try {
       const body = new URLSearchParams({ text, language: "en-US", disabledRules: "WHITESPACE_RULE,EN_QUOTES,DASH_RULE" });
@@ -431,6 +434,8 @@
           hint: LT_HINTS[cat] || LT_HINTS.GRAMMAR, more: m.message, fixes: (m.replacements || []).slice(0, 3).map((x) => x.value) });
       }
     } catch { ltFailed = true; }
+    const ai = await aiPromise;
+    if (ai) { ltErrs = ai.errs; ltFailed = false; }
     const st = styleCheck(text, ranges);
     // drop style marks that overlap a spelling/grammar mark
     ed.errors = ltErrs.concat(st.filter((s) => !ltErrs.some((e) => e.blank === s.blank && s.off < e.off + e.len && e.off < s.off + s.len)));
@@ -441,20 +446,55 @@
 
     const n = (k) => ed.errors.filter((e) => e.kind === k).length;
     const sg = n("spell") + n("grammar"), sy = n("style");
-    $("check-result").innerHTML = ltFailed
+    const aiBox = ai ? `${ai.praise ? `<p class="good"><b>Well done:</b> ${esc(ai.praise)}</p>` : ""}${ai.tip ? `<p><b>Next step:</b> ${esc(ai.tip)}</p>` : ""}${ai.missed.length ? `<p><b>Also look at:</b></p><ul class="ai-missed">${ai.missed.map((e) => `<li>"${esc(e.quote)}": ${esc(e.why || "")}</li>`).join("")}</ul>` : ""}` : "";
+    $("check-result").innerHTML = (ltFailed
       ? `<p class="warn">The spelling and grammar checker is not available right now. Formal style: <b>${sy}</b> to look at.</p>`
       : ed.errors.length
-        ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>. Tap an underlined word to see a hint, then fix it yourself.</p>`
-        : `<p class="good">No problems found. Your column is ready to publish.</p>`;
+        ? `<p><span class="dot spell"></span>Spelling &amp; grammar: <b>${sg}</b> <span class="dot style"></span>Formal style: <b>${sy}</b>. Tap an underlined word to see why, then fix it yourself.</p>`
+        : `<p class="good">No problems found. Your column is ready to publish.</p>`) + aiBox;
+  }
+
+  // AI feedback through the Apps Script (Gemini). Returns null if it is not available, so LanguageTool is used instead.
+  async function aiFeedback(text, ranges) {
+    if (!SHEET_URL) return null;
+    let marked = "", pos = 0;
+    for (const r of ranges) {
+      if (r.end <= r.start) continue;
+      marked += text.slice(pos, r.start) + "[[" + text.slice(r.start, r.end) + "]]"; pos = r.end;
+    }
+    marked += text.slice(pos);
+    try {
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 40000);
+      const r = await fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "feedback", text: marked }), signal: ctl.signal });
+      clearTimeout(timer);
+      const j = await r.json();
+      if (!j.ok) { console.warn("AI feedback:", j.error, j.detail || ""); return null; }
+      const kinds = { spelling: "spell", grammar: "grammar", word: "grammar", style: "style" };
+      const labels = { spelling: "Spelling", grammar: "Grammar", word: "Word choice", style: "Formal style" };
+      const errs = [], missed = [];
+      for (const it of j.issues || []) {
+        const q = String(it.quote || "").trim(); if (!q) continue;
+        let found = null, from = 0, at;
+        while (!found && (at = text.indexOf(q, from)) !== -1) {
+          const rg = ranges.find((x) => at >= x.start && at + q.length <= x.end);
+          if (rg && !errs.some((e) => e.blank === rg.i && at - rg.start < e.off + e.len && e.off < at - rg.start + q.length)) found = { rg, at };
+          from = at + 1;
+        }
+        if (!found) { missed.push(it); continue; }
+        errs.push({ blank: found.rg.i, off: found.at - found.rg.start, len: q.length, kind: kinds[it.kind] || "grammar", label: labels[it.kind] || "Grammar",
+          hint: it.why || "Look at this part again.", more: "", fixes: it.better && it.better !== q ? [it.better] : [] });
+      }
+      return { errs, missed, praise: j.praise, tip: j.tip };
+    } catch (err) { console.warn("AI feedback failed", err); return null; }
   }
 
   function openPop(mark) {
     const e = ed.errors[+mark.dataset.e]; if (!e) return;
     const pop = $("pop");
-    const label = { spell: "Spelling", grammar: "Grammar", style: "Formal style" }[e.kind];
+    const label = e.label || { spell: "Spelling", grammar: "Grammar", style: "Formal style" }[e.kind];
     pop.innerHTML = `<span class="pop-kind ${e.kind}">${label}</span><p>${esc(e.hint)}</p>
-      <button type="button" class="pop-more">Show me more</button>
-      <div class="pop-answer" hidden><p>${esc(e.more || "")}</p>${e.fixes && e.fixes.length ? `<p>Try: ${e.fixes.map((f) => `<b>${esc(f)}</b>`).join(" / ")}</p>` : ""}</div>`;
+      <button type="button" class="pop-more">${e.label ? "Show a better version" : "Show me more"}</button>
+      <div class="pop-answer" hidden>${e.more ? `<p>${esc(e.more)}</p>` : ""}${e.fixes && e.fixes.length ? `<p>${e.label ? "Better" : "Try"}: ${e.fixes.map((f) => `<b>${esc(f)}</b>`).join(" / ")}</p>` : ""}</div>`;
     pop.hidden = false;
     const r = mark.getBoundingClientRect();
     pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8)) + "px";
