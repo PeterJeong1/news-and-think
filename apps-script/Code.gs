@@ -170,7 +170,8 @@ function feedback_(text) {
     return r;
   };
   var call1_ = function (u, withSchema) {
-    var gen = { responseMimeType: "application/json" };
+    // temperature 0 and a fixed seed: the same column gets (almost) the same feedback every time
+    var gen = { responseMimeType: "application/json", temperature: 0, seed: 7 };
     if (withSchema) gen.responseJsonSchema = FEEDBACK_SCHEMA;
     var prompt = FEEDBACK_PROMPT + (withSchema ? "" :
       "\n\nReply with JSON only: {\"issues\":[{\"quote\":\"\",\"kind\":\"\",\"why\":\"\",\"better\":\"\"}],\"praise\":\"\",\"tip\":\"\"}");

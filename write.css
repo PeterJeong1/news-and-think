@@ -103,7 +103,8 @@ mark.err.better { text-decoration-color: var(--better); }
 
 .btn { min-height: 44px; padding: 8px 18px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-weight: 700; cursor: pointer; }
 .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn.busy:disabled { cursor: wait; }
 .ed-bar { align-items: center; gap: 8px; padding: 8px 8px 8px 16px; width: min(760px, calc(100% - 24px)); }
 .ed-bar .count { flex: 1; font-size: 0.88rem; color: #d4d4d4; }
 .ed-bar .count b { color: #fff; font-size: 1rem; }

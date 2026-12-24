@@ -360,6 +360,12 @@
     const written = Object.values(v).reduce((n, s) => n + words(s), 0);
     const empty = Object.values(v).filter((s) => !s).length;
     $("count").innerHTML = `<b>${written}</b> words written by you${empty ? ` · <span>${empty} blank${empty > 1 ? "s" : ""} left</span>` : ""}`;
+    // "Check my writing" opens only when every blank is filled
+    const btn = $("btn-check");
+    if (!btn.classList.contains("busy")) {
+      btn.disabled = empty > 0;
+      btn.title = empty ? `Fill in every blank first (${empty} left).` : "";
+    }
     const all = Object.values(v).join(" ").toLowerCase();
     document.querySelectorAll("#word-bank .wb").forEach((w) => {
       const stem = w.dataset.w.toLowerCase().replace(/(es|s|ed|d)$/, "");
@@ -446,8 +452,9 @@
     const btn = $("btn-check");
     const values = collectValues();
     const { text, ranges } = buildText(values);
-    if (!Object.values(values).some(Boolean)) { $("check-result").innerHTML = '<p class="warn">Write something first.</p>'; return; }
-    btn.disabled = true; btn.textContent = "Checking…";
+    const left = Object.values(values).filter((s) => !s).length;
+    if (left) { $("check-result").innerHTML = `<p class="warn">Fill in every blank first (${left} left).</p>`; return; }
+    btn.disabled = true; btn.classList.add("busy"); btn.textContent = "Checking…";
     $("check-result").innerHTML = '<p>Your teacher-bot is reading your column… (about 10 seconds)</p>';
     const aiPromise = aiFeedback(text, ranges);
     let ltErrs = [], ltFailed = false;
@@ -466,14 +473,26 @@
       }
     } catch { ltFailed = true; }
     const ai = await aiPromise;
-    if (ai) { ltErrs = ai.errs; ltFailed = false; }
+    if (ai) {
+      // keep the earlier feedback for blanks the student has not changed, so the rules do not seem to move between checks
+      const copy = (e) => ({ ...e, fixes: (e.fixes || []).slice(), parts: (e.parts || []).map((p) => ({ ...p })) });
+      const texts = {};
+      ranges.forEach((r) => { texts[r.i] = text.slice(r.start, r.end); });
+      const prev = ed.aiPrev && ed.aiPrev.key === ed.key + ":" + ed.level ? ed.aiPrev : null;
+      if (prev) {
+        const same = (i) => prev.texts[i] === texts[i];
+        ai.errs = ai.errs.filter((e) => !same(e.blank)).concat(prev.errs.filter((e) => same(e.blank)).map(copy));
+      }
+      ed.aiPrev = { key: ed.key + ":" + ed.level, texts, errs: ai.errs.map(copy) };
+      ltErrs = ai.errs; ltFailed = false;
+    }
     const st = styleCheck(text, ranges);
     // drop style marks that overlap a spelling/grammar mark
     ed.errors = ltErrs.concat(st.filter((s) => !ltErrs.some((e) => e.blank === s.blank && s.off < e.off + e.len && e.off < s.off + s.len)));
     if (!ed.checked) { ed.checked = true; ed.draftText = text; ed.errorsFirst = realErrors(); }
     saveDraft();
     paintErrors();
-    btn.disabled = false; btn.textContent = "Check my writing";
+    btn.classList.remove("busy"); btn.textContent = "Check my writing"; updateCounts();
 
     const n = (k) => ed.errors.filter((e) => e.kind === k).length;
     const sg = n("spell") + n("grammar"), sy = n("style"), bt = n("better");
