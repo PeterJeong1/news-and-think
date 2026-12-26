@@ -1,0 +1,206 @@
+{
+  "id": "2026-12-26-glasses-that-can-film-you-a-dutch-court-stops-meta",
+  "date": "2026-12-26",
+  "category": "internet",
+  "source_name": "BBC News",
+  "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+  "source_title": "Sale of Meta smart glasses banned in Netherlands",
+  "title": "Glasses That Can Film You: A Dutch Court Stops Meta's Smart Glasses",
+  "summary": "A court in the Netherlands has banned the sale of Meta's AI glasses, which have a built-in camera, saying they do not protect other people's privacy. Meta says the court is wrong and will appeal.",
+  "parts": [
+    {
+      "heading": "A tough decision",
+      "paragraphs": [
+        "A court in Amsterdam has banned the sale of Meta's AI-powered smart glasses in the Netherlands. The court said the tech giant had sold the glasses \"without sufficiently effective [[safeguards]] to protect the privacy of others\". The ruling also stops Meta from using videos of people living in the Netherlands to train its AI.",
+        "The glasses have a camera inside them, and [[consumer]] groups around the world have raised privacy concerns about them. However, this is one of the toughest [[restrictions]] on the product so far.",
+        "Meta said it would [[appeal]] against the [[interim]] decision. It said the ruling was \"based on an incorrect assessment\" of how its products work. The company also said its glasses have privacy safeguards that go far beyond what any smartphone offers, and that they follow the rules, including GDPR, the EU law that controls how companies use people's data."
+      ]
+    },
+    {
+      "heading": "Who took Meta to court?",
+      "paragraphs": [
+        "The case was brought by a consumer association, Consumentenbond, together with two rights groups. A spokeswoman for Consumentenbond called the ruling \"fantastic news\". \"It tells us that the camera glasses are a threat to society, to the privacy of everybody,\" she told the Reuters news agency.",
+        "According to Reuters, Meta could be [[fined]] €100,000 a day from 18 January if it does not follow the decision, up to a limit of €10m. People who already own the glasses are not thought to be breaking the law by using them."
+      ]
+    },
+    {
+      "heading": "Growing worries about smart glasses",
+      "paragraphs": [
+        "Tom Ffiske, who edits a newsletter about smart glasses, said the ruling shows growing public feeling against them because of privacy. He said that this feeling had grown all year, and that more glasses with privacy features appeared in the second half of 2026. He is curious to see how the decision affects places beyond the Netherlands.",
+        "In November, the Dutch privacy [[watchdog]] told people not to buy smart glasses, although it did not name Meta. In its tests of six pairs of glasses, the devices [[misread]] medicine instructions and even claimed to have called an [[ambulance]] when they had not.",
+        "Meta's glasses, made with the Ray-Ban and Oakley brands, have been [[advertised]] by stars such as Chris Hemsworth. But people have [[misused]] them to film others without their [[consent]], or to record in places where filming is not usually allowed, such as hospitals."
+      ]
+    },
+    {
+      "heading": "Useful for some",
+      "paragraphs": [
+        "Meta recently released a version without a camera, which some people think was a response to the [[backlash]]. On the other hand, some people, especially those who are blind or cannot see well, say the glasses are very useful, because the camera and AI can describe what is around them or read text out loud.",
+        "Snap and Google also released their own smart glasses this year, and Apple is [[rumoured]] to be planning a product for 2027."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "personal data",
+      "pos": "noun",
+      "definition": "information about a person, such as their name, face, voice or address",
+      "example": "Apps should not share your personal data without asking."
+    },
+    {
+      "word": "safeguards",
+      "pos": "noun",
+      "definition": "things that protect people from harm or danger",
+      "example": "The website has safeguards to keep children's accounts safe."
+    },
+    {
+      "word": "consumer",
+      "pos": "noun",
+      "definition": "a person who buys and uses products",
+      "example": "Consumer groups test products to check they are safe."
+    },
+    {
+      "word": "restrictions",
+      "pos": "noun",
+      "definition": "rules that limit what people can do",
+      "example": "There are restrictions on using phones during exams."
+    },
+    {
+      "word": "appeal",
+      "pos": "verb",
+      "definition": "to ask a higher court to change a decision",
+      "example": "The player will appeal against the ban."
+    },
+    {
+      "word": "interim",
+      "pos": "adjective",
+      "definition": "for a short time, until a final decision is made",
+      "example": "The club named an interim coach until the season ends."
+    },
+    {
+      "word": "fined",
+      "pos": "verb",
+      "definition": "made to pay money as a punishment",
+      "example": "He was fined for parking in the wrong place."
+    },
+    {
+      "word": "watchdog",
+      "pos": "noun",
+      "definition": "an organisation that checks that companies follow the rules",
+      "example": "The food watchdog warned people about the unsafe snack."
+    },
+    {
+      "word": "misread",
+      "pos": "verb",
+      "definition": "read or understood something wrongly",
+      "example": "I misread the time and missed the bus."
+    },
+    {
+      "word": "ambulance",
+      "pos": "noun",
+      "definition": "a vehicle that takes sick or hurt people to hospital",
+      "example": "They called an ambulance after the accident."
+    },
+    {
+      "word": "advertised",
+      "pos": "verb",
+      "definition": "shown or talked about in public to make people want to buy it",
+      "example": "The new game was advertised on TV."
+    },
+    {
+      "word": "misused",
+      "pos": "verb",
+      "definition": "used something in a wrong or harmful way",
+      "example": "Some people misused the app to send mean messages."
+    },
+    {
+      "word": "consent",
+      "pos": "noun",
+      "definition": "permission to do something",
+      "example": "You need your parents' consent to go on the school trip."
+    },
+    {
+      "word": "backlash",
+      "pos": "noun",
+      "definition": "a strong negative reaction from many people",
+      "example": "The price rise caused a backlash from fans."
+    },
+    {
+      "word": "rumoured",
+      "pos": "adjective",
+      "definition": "said by people to be true, but not confirmed",
+      "example": "The singer is rumoured to be starting a world tour."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What did the court in Amsterdam decide?",
+      "options": [
+        "Meta must give its glasses away for free",
+        "Everyone who owns the glasses must return them",
+        "Meta can no longer sell its smart glasses in the Netherlands",
+        "All smartphones with cameras are banned"
+      ],
+      "answer": 2,
+      "explanation": "The court banned the sale of Meta's smart glasses in the Netherlands."
+    },
+    {
+      "question": "What is Meta's response to the ruling?",
+      "options": [
+        "It will appeal because it thinks the decision is wrong",
+        "It will stop making glasses",
+        "It agrees with the court",
+        "It will move to another country"
+      ],
+      "answer": 0,
+      "explanation": "Meta said it would appeal, calling the decision an incorrect assessment."
+    },
+    {
+      "question": "How much could Meta be fined each day if it does not follow the decision?",
+      "options": [
+        "€10m",
+        "€1,000",
+        "€100",
+        "€100,000"
+      ],
+      "answer": 3,
+      "explanation": "Reuters said Meta could face fines of €100,000 a day, up to €10m."
+    },
+    {
+      "question": "In the story, what does \"consent\" mean?",
+      "options": [
+        "a loud noise",
+        "permission",
+        "a type of camera",
+        "a punishment"
+      ],
+      "answer": 1,
+      "explanation": "People were filmed without giving their permission."
+    },
+    {
+      "question": "Why do some blind people find the glasses useful?",
+      "options": [
+        "The camera and AI can describe their surroundings and read text",
+        "The glasses help them see colours",
+        "The glasses call taxis for free",
+        "The glasses make things look bigger"
+      ],
+      "answer": 0,
+      "explanation": "The camera and AI can describe the wearer's environment or read text."
+    }
+  ],
+  "questions": [
+    {
+      "question": "The glasses help some blind people, but they can also be used to film others secretly. Should a product be banned if it helps some people but harms others?",
+      "follow_up": "How would you decide whose needs matter more in a case like this?"
+    },
+    {
+      "question": "Phones can also film people, yet the court focused on glasses. Why might a camera on someone's face feel different from a camera in their hand?",
+      "follow_up": "Would you act differently if you knew the person talking to you might be recording?"
+    },
+    {
+      "question": "Should you have the right to say no to being filmed in public places, or does going outside mean giving up some privacy?",
+      "follow_up": "Think of a time someone posted a photo of you. Did they ask first, and how did you feel?"
+    }
+  ],
+  "background": "The Netherlands is a small country in north-western Europe, and its capital is Amsterdam. It is a member of the European Union (EU), a group of European countries that share many laws. The EU has strict rules about how companies can collect and use people's [[personal data]], such as photos, videos and voices. In the Netherlands, groups of citizens can take a company to court if they think it is breaking these rules."
+}
